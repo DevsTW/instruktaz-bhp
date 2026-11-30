@@ -277,6 +277,7 @@ details.rodo p { margin-top: 8px; }
 .save-err { border-radius: 12px; padding: 12px 14px; background: var(--bad-soft); color: var(--bad); font-weight: 600; font-size: 15px; }
 .saved { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; color: var(--ok); font-size: 15px; }
 .saved svg { width: 20px; height: 20px; flex-shrink: 0; }
+.credit { margin: 0; text-align: center; font-size: 12px; letter-spacing: .02em; color: var(--muted); opacity: .75; }
 
 /* Lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(6,9,13,.94); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); }
@@ -367,6 +368,7 @@ details.rodo p { margin-top: 8px; }
 "use strict";
 /* ---------- Ikony i rysunki ---------- */
 const ICON = {
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
   arrowR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   arrowL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
@@ -408,6 +410,7 @@ const T = {
     lCompany: 'Firma', lRole: 'Stanowisko', lDate: 'Data i godzina', lScore: 'Wynik', lNo: 'Numer', none: '—',
     liveNote: 'Ekran na żywo – pokaż go przedstawicielowi budowy przed wejściem na teren budowy.',
     saveNote: 'Wynik zapiszemy w rejestrze budowy razem z Twoimi danymi.', savedNote: 'Zapisano w rejestrze budowy',
+    pdfBtn: 'Pobierz PDF', pdfMaking: 'Przygotowuję PDF…', pdfErr: 'Nie udało się przygotować pliku PDF. Spróbuj ponownie.', pdfHint: 'Pobierz potwierdzenie jako PDF, zanim klikniesz „Zakończ” – potem zniknie z ekranu.',
     saveErr: { net: 'Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.', kod: 'Kod dostępu nie został przyjęty. Odśwież stronę i wpisz kod z zaproszenia.', limit: 'Za dużo prób zapisu z tego adresu e-mail. Spróbuj ponownie za kilka minut.', niezaliczony: 'Serwer nie potwierdził zaliczenia testu. Rozwiąż test ponownie.', dane: 'Serwer nie przyjął Twoich danych. Wróć do początku i sprawdź je.', inny: 'Nie udało się zapisać wyniku. Spróbuj ponownie za chwilę.' },
     finish: 'Zakończ', photoNote: 'Zdjęcia są przykładowe – pokazują typowe zagrożenia, a nie aktualny stan budowy.', bandTest: 'Test wiedzy', sideTitle: 'Twój postęp', sidePass: 'Potwierdzenie', sideCard: (i, n) => `Karta ${i} z ${n}`, sideDone: 'Ukończony', sideBack: 'Wróć do modułu'
   },
@@ -438,6 +441,7 @@ const T = {
     lCompany: 'Company', lRole: 'Job title', lDate: 'Date and time', lScore: 'Score', lNo: 'Number', none: '—',
     liveNote: 'Live screen – show it to the site representative before entering the site.',
     saveNote: 'We will save your result and details in the site register.', savedNote: 'Saved in the site register',
+    pdfBtn: 'Download PDF', pdfMaking: 'Preparing the PDF…', pdfErr: 'The PDF could not be prepared. Please try again.', pdfHint: 'Download your confirmation as a PDF before you click “Finish” – it will then disappear from the screen.',
     saveErr: { net: 'Cannot reach the server. Check your internet connection and try again.', kod: 'The access code was not accepted. Reload the page and enter the code from your invitation.', limit: 'Too many attempts from this e-mail address. Try again in a few minutes.', niezaliczony: 'The server did not confirm that you passed. Please retake the test.', dane: 'The server did not accept your details. Go back to the start and check them.', inny: 'Your result could not be saved. Please try again in a moment.' },
     finish: 'Finish', photoNote: 'The photos are examples of typical hazards and do not show the current state of the site.', bandTest: 'Knowledge test', sideTitle: 'Your progress', sidePass: 'Confirmation', sideCard: (i, n) => `Card ${i} of ${n}`, sideDone: 'Completed', sideBack: 'Back to module'
   }
@@ -725,6 +729,7 @@ function viewStart() {
         <div class="partner-logos"><img src="img/logo-zue.png" alt="Grupa ZUE"><img src="img/logo-fabe.png" alt="FABE Polska"></div>
       </div>
       <p class="note">${esc(x.protoFoot)}</p>
+      <p class="credit">powered by Tramwaje Warszawskie · Patryk Czyżewski</p>
     </div>
     <div class="actions"><button class="btn btn-primary" type="button" data-act="toDetails">${esc(x.start)} ${ICON.arrowR}</button></div>
   </section>`;
@@ -893,8 +898,11 @@ function viewPass() {
         </div>
       </article>
       <p class="saved">${ICON.check}${esc(x.savedNote)}</p>
+      <p class="note">${esc(x.pdfHint)}</p>
+      <p class="save-err" id="pdf-err" role="alert" hidden>${esc(x.pdfErr)}</p>
+      <p class="credit">powered by Tramwaje Warszawskie · Patryk Czyżewski</p>
     </div>
-    <div class="actions"><button class="btn btn-primary" type="button" data-act="finish">${esc(x.finish)}</button></div></section>`;
+    <div class="actions"><button class="btn btn-ghost" type="button" data-act="finish">${esc(x.finish)}</button><button class="btn btn-primary" type="button" data-act="pdf" id="pdfBtn">${ICON.download}${esc(x.pdfBtn)}</button></div></section>`;
 }
 
 /* Panel postępu (widoczny tylko na dużych ekranach) */
@@ -963,6 +971,119 @@ async function saveResult() {
   return d;
 }
 
+/* ---------- Potwierdzenie w PDF ----------
+   Strona A4 (PL/EN) rysowana na kanwie i zapisana jako PDF z jednym obrazem JPEG – bez zewnętrznych bibliotek. */
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+function wrapLines(c, text, maxW) {
+  const lines = []; let line = '';
+  for (const w of String(text).replace(/\b(Sp\.) (z) (o\.o\.)/g, '$1\u00a0$2\u00a0$3').split(/[ \t\n]+/)) { const tt = line ? line + ' ' + w : w; if (c.measureText(tt).width > maxW && line) { lines.push(line); line = w; } else line = tt; }
+  if (line) lines.push(line);
+  return lines;
+}
+function drawLines(c, text, x, y, maxW, lh) { const ls = wrapLines(c, text, maxW); ls.forEach((l, i) => c.fillText(l, x, y + i * lh)); return y + ls.length * lh; }
+function rrect(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+
+async function drawConfirmation(p) {
+  try { await Promise.all(['800 64px "Barlow Condensed"', '700 40px "Barlow Condensed"', '700 20px Barlow', '600 30px Barlow', '400 24px Barlow', '500 32px "IBM Plex Mono"'].map(f => document.fonts.load(f, 'ĄĘŁŚŻŹĆŃÓąęłśżźćńó'))); } catch (e) {}
+  const [logoFull, logoTw, logoZue, logoFabe] = await Promise.all(['img/logo-tw-full.png', 'img/logo-tw.svg', 'img/logo-zue.png', 'img/logo-fabe.png'].map(s => loadImg(s).catch(() => null)));
+  const W = 1240, H = 1754, M = 84, CW = W - 2 * M;
+  const INK = '#12161C', MUT = '#5B6470', LINE = '#D7DCE2', OK = '#12925A', HIV = '#FFD60A';
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  // Nagłówek i pas ostrzegawczy
+  c.fillStyle = INK; c.fillRect(0, 0, W, 196);
+  if (logoFull) c.drawImage(logoFull, M, 40, 116 * logoFull.width / logoFull.height, 116);
+  c.fillStyle = HIV; c.font = '700 22px Barlow'; c.textAlign = 'right';
+  c.fillText('INSTRUKTAŻ BHP DLA GOŚCI BUDOWY', W - M, 92); c.fillStyle = '#C9CED6'; c.font = '500 20px Barlow'; c.fillText('OHS induction for site visitors', W - M, 124);
+  c.textAlign = 'left';
+  c.save(); c.beginPath(); c.rect(0, 196, W, 20); c.clip(); c.fillStyle = HIV; c.fillRect(0, 196, W, 20); c.fillStyle = INK;
+  for (let x = -40; x < W + 40; x += 40) { c.beginPath(); c.moveTo(x, 216); c.lineTo(x + 20, 196); c.lineTo(x + 40, 196); c.lineTo(x + 20, 216); c.closePath(); c.fill(); }
+  c.restore();
+  // Tytuł
+  let y = 300;
+  c.fillStyle = INK; c.font = '800 64px "Barlow Condensed"'; y = drawLines(c, 'Potwierdzenie ukończenia instruktażu BHP', M, y, CW, 68);
+  c.fillStyle = MUT; c.font = '600 30px Barlow'; c.fillText('Confirmation of completed OHS induction', M, y + 2); y += 46;
+  c.font = '400 22px Barlow'; y = drawLines(c, 'Budowa tunelu tramwajowego Dworzec Zachodni – ul. Grójecka · Tram tunnel construction site', M, y + 4, CW, 30);
+  // Pasek „zaliczony”
+  y += 26;
+  c.fillStyle = OK; rrect(c, M, y, CW, 84, 16); c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(M + 32, y + 44); c.lineTo(M + 50, y + 61); c.lineTo(M + 80, y + 27); c.stroke();
+  c.fillStyle = '#fff'; c.font = '700 40px "Barlow Condensed"'; c.fillText('INSTRUKTAŻ ZALICZONY', M + 104, y + 56);
+  c.font = '600 24px Barlow'; c.textAlign = 'right'; c.fillText('Induction passed', W - M - 30, y + 53); c.textAlign = 'left';
+  y += 84 + 58;
+  // Imię i nazwisko
+  c.fillStyle = MUT; c.font = '700 20px Barlow'; c.fillText('IMIĘ I NAZWISKO / FULL NAME', M, y); y += 58;
+  c.fillStyle = INK; c.font = '800 64px "Barlow Condensed"'; y = drawLines(c, p.name, M, y, CW, 66);
+  // Dane
+  y += 8; c.strokeStyle = LINE; c.lineWidth = 2; c.beginPath(); c.moveTo(M, y); c.lineTo(W - M, y); c.stroke(); y += 46;
+  const at = new Date(p.at).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const fields = [
+    ['FIRMA / COMPANY', p.company], ['STANOWISKO / JOB TITLE', p.role],
+    ['ZALICZONO / PASSED ON', at], ['WYNIK TESTU / TEST SCORE', `${p.score}/${p.max} (próg / pass mark: ${PASS_MARK}/${p.max})`],
+    ['NUMER POTWIERDZENIA / CONFIRMATION NO.', p.no, true], ['JĘZYK INSTRUKTAŻU / LANGUAGE', p.lang === 'EN' ? 'angielski / English' : 'polski / Polish']
+  ];
+  const colW = (CW - 48) / 2;
+  for (let i = 0; i < fields.length; i += 2) {
+    let end = y;
+    fields.slice(i, i + 2).forEach(([lab, val, mono], j) => {
+      const x = M + j * (colW + 48);
+      c.fillStyle = MUT; c.font = '700 18px Barlow'; const ly = drawLines(c, lab, x, y, colW, 24);
+      c.fillStyle = INK; c.font = mono ? '500 32px "IBM Plex Mono"' : '600 30px Barlow';
+      end = Math.max(end, drawLines(c, val, x, ly + 16, colW, 38));
+    });
+    y = end + 24;
+  }
+  // Oświadczenie
+  c.strokeStyle = LINE; c.beginPath(); c.moveTo(M, y); c.lineTo(W - M, y); c.stroke(); y += 40;
+  c.fillStyle = INK; c.font = '400 24px Barlow';
+  y = drawLines(c, `Osoba wymieniona powyżej odbyła instruktaż BHP dla gości budowy i zaliczyła test wiedzy. Wynik został zapisany w elektronicznym rejestrze instruktażu BHP pod numerem ${p.no}.`, M, y, CW, 33);
+  c.fillStyle = MUT; c.font = '400 21px Barlow';
+  y = drawLines(c, `The person named above has completed the OHS induction for site visitors and passed the knowledge test. The result is recorded in the electronic OHS induction register under number ${p.no}.`, M, y + 6, CW, 29);
+  // Przypomnienie
+  y += 22;
+  const remPl = 'Pokaż to potwierdzenie przedstawicielowi budowy przed wejściem na teren budowy. Na budowie obowiązują: kask ochronny, kamizelka odblaskowa i obuwie ochronne S3.';
+  const remEn = 'Show this confirmation to the site representative before entering the site. A protective helmet, a reflective vest and S3 safety footwear are required on site.';
+  c.font = '600 22px Barlow'; const l1 = wrapLines(c, remPl, CW - 64); c.font = '400 20px Barlow'; const l2 = wrapLines(c, remEn, CW - 64);
+  const bh = 30 + l1.length * 30 + 8 + l2.length * 27 + 16;
+  c.save(); rrect(c, M, y, CW, bh, 14); c.clip(); c.fillStyle = '#FFF6CC'; c.fillRect(M, y, CW, bh); c.fillStyle = HIV; c.fillRect(M, y, 10, bh); c.restore();
+  let ty = y + 40; c.fillStyle = INK; c.font = '600 22px Barlow'; l1.forEach(l => { c.fillText(l, M + 34, ty); ty += 30; });
+  ty += 6; c.fillStyle = MUT; c.font = '400 20px Barlow'; l2.forEach(l => { c.fillText(l, M + 34, ty); ty += 27; });
+  // Logo i stopka
+  const fy = H - 196;
+  c.strokeStyle = LINE; c.beginPath(); c.moveTo(M, fy); c.lineTo(W - M, fy); c.stroke();
+  let lx = M;
+  for (const img of [logoTw, logoZue, logoFabe]) { if (!img) continue; const h = 66, w = h * (img.naturalWidth || img.width) / (img.naturalHeight || img.height); c.drawImage(img, lx, fy + 34, w, h); lx += w + 56; }
+  c.fillStyle = '#9AA3AD'; c.font = '500 17px Barlow'; c.textAlign = 'right'; c.fillText('powered by Tramwaje Warszawskie · Patryk Czyżewski', W - M, fy + 74); c.textAlign = 'left';
+  c.fillStyle = MUT; c.font = '400 18px Barlow';
+  drawLines(c, `Dokument wygenerowany automatycznie przez aplikację instruktażu BHP, ${new Date().toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}. Numer potwierdzenia można sprawdzić w rejestrze instruktażu BHP.`, M, H - 66, CW, 24);
+  return cv;
+}
+function jpegToPdf(jpeg, wPx, hPx) {
+  const W = 595.28, H = 841.89, enc = new TextEncoder(), parts = [], off = [];
+  let len = 0;
+  const put = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (n, f) => { off[n] = len; put(`${n} 0 obj\n`); f(); put('\nendobj\n'); };
+  const draw = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+  put('%PDF-1.4\n%âãÏÓ\n');
+  obj(1, () => put('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => put('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+  obj(3, () => put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+  obj(4, () => { put(`<< /Type /XObject /Subtype /Image /Width ${wPx} /Height ${hPx} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`); put(jpeg); put('\nendstream'); });
+  obj(5, () => put(`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`));
+  obj(6, () => put('<< /Title (Potwierdzenie instruktazu BHP) /Producer (Instruktaz BHP - Tramwaje Warszawskie) >>'));
+  const xref = len;
+  put('xref\n0 7\n0000000000 65535 f \n' + off.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
+  put(`trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, { type: 'application/pdf' });
+}
+async function confirmationPdf(p) {
+  const cv = await drawConfirmation(p);
+  const jpg = await new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('jpeg')), 'image/jpeg', 0.9));
+  return jpegToPdf(new Uint8Array(await jpg.arrayBuffer()), cv.width, cv.height);
+}
+
 const ACT = {
   lang: b => { state.lang = b.dataset.lang; render(false); },
   toStart: () => go('start'),
@@ -990,13 +1111,26 @@ const ACT = {
     state.saving = true; state.saveErr = null; render(false);
     try {
       const d = await saveResult();
-      state.pass = { ...state.person, score: d.wynik, max: d.max, at: d.utworzono, no: d.numer };
+      state.pass = { ...state.person, score: d.wynik, max: d.max, at: d.utworzono, no: d.numer, lang: state.lang.toUpperCase() };
       state.saving = false; go('pass');
     } catch (e) {
       state.saving = false;
       state.saveErr = e instanceof TypeError ? 'net' : e.message;
       render(false); const a = $('.save-err'); if (a) a.scrollIntoView({ block: 'center' });
     }
+  },
+  pdf: async b => {
+    if (!state.pass || b.disabled) return;
+    const x = t(), label = b.innerHTML, err = $('#pdf-err');
+    b.disabled = true; b.textContent = x.pdfMaking; if (err) err.hidden = true;
+    try {
+      const blob = await confirmationPdf(state.pass);
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = `Potwierdzenie-BHP-${state.pass.no}.pdf`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (e) { if (err) err.hidden = false; }
+    b.disabled = false; b.innerHTML = label;
   },
   finish: () => {
     state.person = { name: '', company: '', role: '', email: '', rodo: false }; state.errors = {};
