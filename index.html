@@ -276,6 +276,62 @@ details.rodo p { margin-top: 8px; }
 .lightbox img { max-height: 88vh; max-width: 100%; border-radius: 8px; object-fit: contain; background: #fff; }
 .lightbox button { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; padding: 9px 14px; font-weight: 700; cursor: pointer; }
 .proto-pill { position: absolute; top: 10px; right: 10px; z-index: 6; }
+
+/* Panel postępu */
+.side { display: none; }
+.side-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; }
+.side-item > div, .side-item > button { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 10px; border-radius: 12px; border: 0; background: transparent; font: inherit; color: var(--muted); }
+.side-item > button { cursor: pointer; }
+.side-item > button:hover { background: var(--surface); }
+.side-n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-display); font-weight: 700; font-size: 16px; background: var(--surface); border: 1.5px solid var(--line); color: var(--muted); }
+.side-n svg { width: 16px; height: 16px; }
+.side-t b { display: block; font-weight: 600; font-size: 15px; line-height: 1.25; }
+.side-t small { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.side-item.now > * { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(18,22,28,.08); }
+.side-item.now .side-n { background: var(--hivis); border-color: var(--hivis); color: var(--hivis-ink); }
+.side-item.done > *, .side-item.seen > * { color: var(--ink); }
+.side-item.done .side-n { background: var(--ok); border-color: var(--ok); color: #fff; }
+
+/* Układ na dużych ekranach (komputer) */
+@media (min-width: 1000px) {
+  .shell { padding: 28px 24px; }
+  .app { max-width: 1280px; min-height: calc(100vh - 56px); }
+  .band:not([hidden]) { display: none; }
+  .layout { flex: 1; display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+  .side { display: block; background: var(--surface-2); border-right: 1px solid var(--line); padding: 26px 18px; }
+  .content { display: flex; flex-direction: column; min-width: 0; }
+  .actions { justify-content: flex-end; }
+  .actions .btn-primary { flex: 0 0 auto; min-width: 240px; }
+
+  /* Start i kod dostępu: zdjęcie obok treści */
+  .screen.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .screen.split > .hero { grid-row: 1 / span 2; min-height: max(620px, calc(100vh - 140px)); }
+  .screen.split .hero-in { padding: 48px; }
+  .screen.split .hero h1 { font-size: 58px; }
+  .screen.split .hero p { font-size: 17px; }
+  .hero img.hero-logo { top: 34px; left: 48px; height: 58px; }
+  .screen.split > .section { grid-column: 2; align-self: center; padding: 44px 48px; }
+  .screen.split > .actions { grid-column: 2; position: static; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 20px 48px 28px; }
+  .screen.split > .actions .btn-primary { flex: 1; }
+
+  /* Formularz, test, wynik, potwierdzenie: wyśrodkowana kolumna */
+  .screen.narrow > .section { width: 100%; max-width: 760px; margin: 0 auto; padding-top: 40px; }
+  .screen.narrow > .actions { padding-left: max(24px, calc((100% - 760px) / 2 + 18px)); padding-right: max(24px, calc((100% - 760px) / 2 + 18px)); }
+
+  /* Moduły: grafika po lewej, tekst po prawej */
+  .story .card-anim { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .story .media { border-bottom: 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; min-height: 540px; }
+  .story .media.photo img { flex: 1; height: auto; min-height: 540px; aspect-ratio: auto; }
+  .story .media.diagram img { max-height: 72vh; padding: 28px; }
+  .story .card-body { padding: 44px 44px 32px; align-content: start; }
+  .story .card-body h2 { font-size: 36px; }
+  .story .gallery { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; align-content: center; gap: 12px; padding: 20px; border-bottom: 0; border-right: 1px solid var(--line); }
+  .story .gallery.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .story .ppe { padding: 36px; gap: 16px; }
+  .story .ppe svg { width: 84px; height: 84px; }
+  .story .evac { grid-template-columns: 1fr; justify-items: center; gap: 28px; padding: 40px; }
+  .story .evac svg { width: 170px; height: 170px; }
+}
 </style>
 </head>
 <body>
@@ -350,7 +406,7 @@ const T = {
     lRole: 'Stanowisko', lDate: 'Data i godzina', lScore: 'Wynik', lNo: 'Numer', none: '—',
     liveNote: 'Ekran na żywo – pokaż go przedstawicielowi budowy przed wejściem na teren budowy.',
     protoNote: 'Prototyp: w wersji docelowej dane, wynik i oświadczenie trafią automatycznie do rejestru w Microsoft 365 (Forms / Excel).',
-    finish: 'Zakończ', photoNote: 'Zdjęcia są przykładowe – pokazują typowe zagrożenia, a nie aktualny stan budowy.', bandTest: 'Test wiedzy'
+    finish: 'Zakończ', photoNote: 'Zdjęcia są przykładowe – pokazują typowe zagrożenia, a nie aktualny stan budowy.', bandTest: 'Test wiedzy', sideTitle: 'Twój postęp', sidePass: 'Potwierdzenie', sideCard: (i, n) => `Karta ${i} z ${n}`, sideDone: 'Ukończony', sideBack: 'Wróć do modułu'
   },
   en: {
     brand: 'OHS induction', sub: 'Tram tunnel construction · Warszawa Zachodnia – Grójecka',
@@ -379,7 +435,7 @@ const T = {
     lRole: 'Job title', lDate: 'Date and time', lScore: 'Score', lNo: 'Number', none: '—',
     liveNote: 'Live screen – show it to the site representative before entering the site.',
     protoNote: 'Prototype: in the final version, your details, score and declaration are sent automatically to the register in Microsoft 365 (Forms / Excel).',
-    finish: 'Finish', photoNote: 'The photos are examples of typical hazards and do not show the current state of the site.', bandTest: 'Knowledge test'
+    finish: 'Finish', photoNote: 'The photos are examples of typical hazards and do not show the current state of the site.', bandTest: 'Knowledge test', sideTitle: 'Your progress', sidePass: 'Confirmation', sideCard: (i, n) => `Card ${i} of ${n}`, sideDone: 'Completed', sideBack: 'Back to module'
   }
 };
 
@@ -569,7 +625,7 @@ function setUnlocked() { try { sessionStorage.setItem('bhp-dostep', ACCESS_HASH)
 const state = {
   lang: 'pl', view: 'gate', gateErr: null, gateFails: 0, gateUntil: 0,
   person: { name: '', role: '', email: '', rodo: false }, errors: {},
-  mod: 0, card: 0,
+  mod: 0, card: 0, reached: 0,
   quiz: null, result: null, declared: false, pass: null
 };
 const $ = (s, el = document) => el.querySelector(s);
@@ -605,7 +661,7 @@ function renderBand() {
 /* ---------- Ekrany ---------- */
 function viewGate() {
   const x = t(), locked = state.gateUntil && Date.now() < state.gateUntil;
-  return `<section class="screen">
+  return `<section class="screen split">
     <div class="hero">
       <img src="img/tunel-wjazd.jpg" alt="">
       <img class="hero-logo" src="img/logo-tw-full.png" alt="Tramwaje Warszawskie" onerror="this.remove()">
@@ -627,7 +683,7 @@ function viewGate() {
 }
 function viewStart() {
   const x = t();
-  return `<section class="screen">
+  return `<section class="screen split">
     <div class="hero">
       <img src="img/budowa-z-lotu.jpg" alt="">
       <img class="hero-logo" src="img/logo-tw-full.png" alt="Tramwaje Warszawskie" onerror="this.remove()">
@@ -666,7 +722,7 @@ function viewStart() {
 
 function viewDetails() {
   const x = t(), p = state.person, e = state.errors;
-  return `<section class="screen">
+  return `<section class="screen narrow">
     <form id="details" class="pad section stack-lg" novalidate>
       <div class="stack" style="gap:8px">
         <p class="kicker" style="color:var(--brand)">${esc(x.detailsKicker)}</p>
@@ -704,7 +760,7 @@ function mediaHTML(m) {
     </div>`;
   }
   if (m.type === 'gallery') {
-    return `<div class="gallery ${m.tall ? 'tall' : ''} ${m.contain ? 'contain' : ''}">${m.items.map(it => `<figure data-zoom="${it.src}"><img src="${it.src}" alt="${esc(L(it.cap))}" loading="lazy"><figcaption>${esc(L(it.cap))}</figcaption></figure>`).join('')}</div>`;
+    return `<div class="gallery g${m.items.length} ${m.tall ? 'tall' : ''} ${m.contain ? 'contain' : ''}">${m.items.map(it => `<figure data-zoom="${it.src}"><img src="${it.src}" alt="${esc(L(it.cap))}" loading="lazy"><figcaption>${esc(L(it.cap))}</figcaption></figure>`).join('')}</div>`;
   }
   if (m.type === 'ppe') {
     const n = state.lang === 'pl' ? ['Kask ochronny', 'Kamizelka odblaskowa', 'Obuwie ochronne S3'] : ['Protective helmet', 'Reflective vest', 'S3 safety footwear'];
@@ -759,7 +815,7 @@ function viewQuiz() {
   }).join('');
   const fb = answered ? `<div class="fb ${picked === 0 ? 'ok' : 'bad'}" role="status"><b>${esc(picked === 0 ? x.ok : x.bad)}</b><span>${esc(L(q.x))}</span></div>` : '';
   const last = z.idx === QUESTIONS.length - 1;
-  return `<section class="screen">
+  return `<section class="screen narrow">
     <div class="pad section stack-lg">
       <div class="stack" style="gap:10px">
         <p class="kicker" style="color:var(--brand)">${esc(x.qOf(z.idx + 1, QUESTIONS.length))}</p>
@@ -779,13 +835,13 @@ function viewResult() {
   const C = 2 * Math.PI * 70, frac = r.score / QUESTIONS.length;
   const ring = `<div class="ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="80" cy="80" r="70" fill="none" stroke="${pass ? 'var(--ok)' : 'var(--bad)'}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - frac)).toFixed(1)}"/></svg><div class="num"><b>${r.score}</b><span>${esc(x.of)} ${QUESTIONS.length}</span></div></div>`;
   if (!pass) {
-    return `<section class="screen"><div class="pad section stack-lg center">
+    return `<section class="screen narrow"><div class="pad section stack-lg center">
       ${ring}
       <div class="stack" style="gap:8px"><h2 data-focus tabindex="-1">${esc(x.failTitle)}</h2><p class="muted">${esc(x.correctOf(r.score, QUESTIONS.length))}. ${esc(x.need)}</p></div>
     </div>
     <div class="actions"><button class="btn btn-ghost" type="button" data-act="review">${esc(x.review)}</button><button class="btn btn-primary" type="button" data-act="retry">${esc(x.retry)}</button></div></section>`;
   }
-  return `<section class="screen"><div class="pad section stack-lg">
+  return `<section class="screen narrow"><div class="pad section stack-lg">
       <div class="center stack">${ring}<h2 data-focus tabindex="-1">${esc(x.passTitle)}</h2><p class="muted">${esc(x.correctOf(r.score, QUESTIONS.length))}</p></div>
       <div class="stack" style="gap:10px">
         <h3>${esc(x.declTitle)}</h3>
@@ -798,7 +854,7 @@ function viewResult() {
 function viewPass() {
   const x = t(), p = state.pass;
   const dt = new Date(p.at).toLocaleString(state.lang === 'pl' ? 'pl-PL' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  return `<section class="screen"><div class="pad section stack-lg">
+  return `<section class="screen narrow"><div class="pad section stack-lg">
       <article class="pass" aria-labelledby="pass-name">
         <div class="pass-top"><p class="kicker">${esc(x.passKicker)}</p><h2 data-focus tabindex="-1">${ICON.badge}${esc(x.passTitleCard)}</h2></div>
         <div class="pass-body">
@@ -818,6 +874,24 @@ function viewPass() {
     <div class="actions"><button class="btn btn-primary" type="button" data-act="finish">${esc(x.finish)}</button></div></section>`;
 }
 
+/* Panel postępu (widoczny tylko na dużych ekranach) */
+function sideHTML() {
+  const x = t(), v = state.view, inMod = v === 'module';
+  const row = (num, title, meta, st, act) => `<li class="side-item ${st}">${act ? `<button type="button" ${act}>` : '<div>'}<span class="side-n">${st === 'done' ? ICON.check : num}</span><span class="side-t"><b>${esc(title)}</b>${meta ? `<small>${esc(meta)}</small>` : ''}</span>${act ? '</button>' : '</div>'}</li>`;
+  const mods = MODULES.map((m, i) => {
+    let st = 'todo', meta = '', act = '';
+    if (!inMod || i < state.mod) { st = 'done'; meta = x.sideDone; }
+    else if (i === state.mod) { st = 'now'; meta = x.sideCard(state.card + 1, m.cards.length); }
+    else if (i <= state.reached) st = 'seen';
+    if (inMod && i !== state.mod && i <= state.reached) act = `data-act="goModule" data-m="${i}" aria-label="${esc(x.sideBack + ' ' + (i + 1))}"`;
+    return row(i + 1, L(m.title), meta, st, act);
+  }).join('');
+  const failed = v === 'result' && state.result && state.result.score < PASS_MARK;
+  const testSt = v === 'quiz' || failed ? 'now' : (v === 'result' || v === 'pass') ? 'done' : 'todo';
+  const testMeta = v === 'quiz' ? x.qOf(state.quiz.idx + 1, QUESTIONS.length) : '';
+  return `<aside class="side" aria-label="${esc(x.sideTitle)}"><p class="kicker">${esc(x.sideTitle)}</p><ol class="side-list">${mods}${row(MODULES.length + 1, x.bandTest, testMeta, testSt)}${row(MODULES.length + 2, x.sidePass, '', v === 'pass' ? 'done' : 'todo')}</ol></aside>`;
+}
+
 /* ---------- Render ---------- */
 function render(focus = true) {
   document.documentElement.lang = state.lang;
@@ -827,7 +901,8 @@ function render(focus = true) {
   $('#lb-close').textContent = x.close;
   const views = { gate: viewGate, start: viewStart, details: viewDetails, module: viewModule, quiz: viewQuiz, result: viewResult, pass: viewPass };
   $('#main').classList.toggle('still', !focus);
-  $('#main').innerHTML = views[state.view]();
+  const flow = ['module', 'quiz', 'result', 'pass'].includes(state.view);
+  $('#main').innerHTML = flow ? `<div class="layout">${sideHTML()}<div class="content">${views[state.view]()}</div></div>` : views[state.view]();
   renderBand();
   if (focus) { window.scrollTo({ top: 0 }); $('#app').scrollTop = 0; const f = $('[data-focus]'); if (f) f.focus({ preventScroll: true }); }
 }
@@ -837,7 +912,7 @@ function go(view) { state.view = view; render(); }
 function nextCard() {
   const m = MODULES[state.mod];
   if (state.card < m.cards.length - 1) state.card++;
-  else if (state.mod < MODULES.length - 1) { state.mod++; state.card = 0; }
+  else if (state.mod < MODULES.length - 1) { state.mod++; state.card = 0; state.reached = Math.max(state.reached, state.mod); }
   else { startQuiz(); }
   render();
 }
@@ -860,6 +935,7 @@ const ACT = {
   toDetails: () => go('details'),
   next: nextCard,
   prev: prevCard,
+  goModule: b => { state.mod = Number(b.dataset.m); state.card = 0; go('module'); },
   answer: b => {
     const z = state.quiz, qi = z.order[z.idx];
     if (z.answers[qi] !== undefined) return;
@@ -883,7 +959,7 @@ const ACT = {
   },
   finish: () => {
     state.person = { name: '', role: '', email: '', rodo: false }; state.errors = {};
-    state.mod = 0; state.card = 0; state.quiz = null; state.result = null; state.pass = null; state.declared = false;
+    state.mod = 0; state.card = 0; state.reached = 0; state.quiz = null; state.result = null; state.pass = null; state.declared = false;
     go('start');
   }
 };
