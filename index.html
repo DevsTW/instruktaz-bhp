@@ -270,12 +270,11 @@ details.rodo p { margin-top: 8px; }
 .pass-logos { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line); }
 .pass-logos img { height: 34px; width: auto; max-width: 30%; object-fit: contain; background: #fff; border-radius: 6px; }
 .proto { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
-.reg { border: 2px solid var(--brand); background: var(--brand-soft); border-radius: 16px; padding: 16px 18px; display: grid; gap: 6px; }
-.reg.done { border-color: var(--ok); background: var(--ok-soft); }
-.reg-title { font-family: var(--f-display); font-weight: 800; font-size: 22px; line-height: 1.1; }
-.reg p { margin: 0; }
-.reg a { color: var(--brand); font-weight: 700; justify-self: start; margin-top: 4px; }
-.reg.done a { color: var(--ok); }
+.reg-frame { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; height: 70vh; min-height: 460px; }
+.reg-frame iframe { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border: 0; }
+.reg-frame .reg-loading { position: absolute; inset: 0; display: grid; place-items: center; color: #5B6470; font-size: 15px; }
+.reg-alt { font-size: 14px; color: var(--muted); margin: 0; }
+.reg-alt a { color: var(--brand); font-weight: 700; }
 
 /* Lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(6,9,13,.94); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); }
@@ -408,11 +407,12 @@ const T = {
     passTitle: 'Test zaliczony', failTitle: 'Jeszcze nie tym razem', of: 'z', correctOf: (s, n) => `${s} z ${n} poprawnych odpowiedzi`,
     need: 'Do zaliczenia potrzebujesz co najmniej 8 poprawnych odpowiedzi.', retry: 'Rozwiąż test ponownie', review: 'Wróć do modułów',
     declTitle: 'Oświadczenie', declText: 'Oświadczam, że zapoznałem/zapoznałam się z instruktażem BHP, znam przedstawione zasady i zobowiązuję się ich przestrzegać podczas pobytu na budowie.',
-    getPass: 'Odbierz potwierdzenie', passKicker: 'Potwierdzenie instruktażu BHP', passTitleCard: 'Instruktaż zaliczony',
+    getPass: 'Dalej: zapis w rejestrze', passKicker: 'Potwierdzenie instruktażu BHP', passTitleCard: 'Instruktaż zaliczony',
     lCompany: 'Firma', lRole: 'Stanowisko', lDate: 'Data i godzina', lScore: 'Wynik', lNo: 'Numer', none: '—',
     liveNote: 'Ekran na żywo – pokaż go przedstawicielowi budowy przed wejściem na teren budowy.',
-    regTitle: 'Ostatni krok: zapisz się w rejestrze', regText: 'Otworzy się formularz Tramwajów Warszawskich z Twoimi danymi i wynikiem. Sprawdź je i kliknij „Prześlij”.', regBtn: 'Zapisz w rejestrze',
-    regDoneTitle: 'Formularz rejestru otwarty w nowej karcie', regDoneText: 'Kliknij w nim „Prześlij” – bez tego wizyta nie trafi do rejestru. Potem wróć tutaj.', regAgain: 'Otwórz formularz ponownie',
+    regKicker: 'Ostatni krok', regTitle: 'Zapisz się w rejestrze', regText: 'Twoje dane i wynik są już wpisane w formularzu. Sprawdź je, przewiń do końca i kliknij „Prześlij”.',
+    regFrame: 'Formularz rejestru instruktażu BHP', regLoading: 'Ładowanie formularza…', regFallback: 'Formularz się nie wyświetla?', regOpen: 'Otwórz go w nowej karcie',
+    regDone: 'Wysłane – pokaż potwierdzenie', regBack: 'Formularz rejestru nie został wysłany?', regBackLink: 'Wróć do niego', sideReg: 'Rejestr',
     finish: 'Zakończ', photoNote: 'Zdjęcia są przykładowe – pokazują typowe zagrożenia, a nie aktualny stan budowy.', bandTest: 'Test wiedzy', sideTitle: 'Twój postęp', sidePass: 'Potwierdzenie', sideCard: (i, n) => `Karta ${i} z ${n}`, sideDone: 'Ukończony', sideBack: 'Wróć do modułu'
   },
   en: {
@@ -438,11 +438,12 @@ const T = {
     passTitle: 'Test passed', failTitle: 'Not this time', of: 'of', correctOf: (s, n) => `${s} of ${n} correct answers`,
     need: 'You need at least 8 correct answers to pass.', retry: 'Retake the test', review: 'Back to the modules',
     declTitle: 'Declaration', declText: 'I declare that I have completed the OHS induction, understand the rules presented and undertake to follow them while on the construction site.',
-    getPass: 'Get your confirmation', passKicker: 'OHS induction confirmation', passTitleCard: 'Induction passed',
+    getPass: 'Next: sign the register', passKicker: 'OHS induction confirmation', passTitleCard: 'Induction passed',
     lCompany: 'Company', lRole: 'Job title', lDate: 'Date and time', lScore: 'Score', lNo: 'Number', none: '—',
     liveNote: 'Live screen – show it to the site representative before entering the site.',
-    regTitle: 'Last step: sign the register', regText: 'A Tramwaje Warszawskie form will open with your details and score. Check them and click “Submit”.', regBtn: 'Sign the register',
-    regDoneTitle: 'The register form is open in a new tab', regDoneText: 'Click “Submit” there – otherwise your visit will not be recorded. Then come back here.', regAgain: 'Open the form again',
+    regKicker: 'Last step', regTitle: 'Sign the register', regText: 'Your details and score are already filled in. Check them, scroll to the end and click “Submit”.',
+    regFrame: 'OHS induction register form', regLoading: 'Loading the form…', regFallback: 'Form not showing?', regOpen: 'Open it in a new tab',
+    regDone: 'Submitted – show my confirmation', regBack: 'Haven’t submitted the register form?', regBackLink: 'Go back to it', sideReg: 'Register',
     finish: 'Finish', photoNote: 'The photos are examples of typical hazards and do not show the current state of the site.', bandTest: 'Knowledge test', sideTitle: 'Your progress', sidePass: 'Confirmation', sideCard: (i, n) => `Card ${i} of ${n}`, sideDone: 'Completed', sideBack: 'Back to module'
   }
 };
@@ -634,7 +635,7 @@ const state = {
   lang: 'pl', view: 'gate', gateErr: null, gateFails: 0, gateUntil: 0,
   person: { name: '', company: '', role: '', email: '', rodo: false }, errors: {},
   mod: 0, card: 0, reached: 0,
-  quiz: null, result: null, declared: false, pass: null, regOpened: false
+  quiz: null, result: null, declared: false, pass: null
 };
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -645,7 +646,7 @@ const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i-
 /* ---------- Pasek postępu ---------- */
 function renderBand() {
   const band = $('#band');
-  const inFlow = ['module', 'quiz', 'result', 'pass'].includes(state.view);
+  const inFlow = ['module', 'quiz', 'result', 'reg', 'pass'].includes(state.view);
   band.hidden = !inFlow;
   if (!inFlow) return;
   const segs = [];
@@ -657,12 +658,12 @@ function renderBand() {
   }
   let qw = 0;
   if (state.view === 'quiz') qw = Math.round((state.quiz.idx / QUESTIONS.length) * 100);
-  if (state.view === 'result' || state.view === 'pass') qw = 100;
+  if (['result', 'reg', 'pass'].includes(state.view)) qw = 100;
   segs.push(`<div class="band-seg"><i style="width:${qw}%"></i></div>`);
   $('#band-row').innerHTML = segs.join('');
   let left = '', right = '';
   if (state.view === 'module') { left = `<b>${esc(t().moduleOf(state.mod + 1, MODULES.length))}</b> · ${esc(L(MODULES[state.mod].title))}`; right = `${state.card + 1}/${MODULES[state.mod].cards.length}`; }
-  else { left = `<b>${esc(t().bandTest)}</b>`; right = state.view === 'quiz' ? `${state.quiz.idx + 1}/${QUESTIONS.length}` : ''; }
+  else { left = `<b>${esc(state.view === 'reg' ? t().sideReg : state.view === 'pass' ? t().sidePass : t().bandTest)}</b>`; right = state.view === 'quiz' ? `${state.quiz.idx + 1}/${QUESTIONS.length}` : ''; }
   $('#band-label').innerHTML = `<span>${left}</span><span>${right}</span>`;
 }
 
@@ -863,7 +864,7 @@ function viewResult() {
 }
 
 function viewPass() {
-  const x = t(), p = state.pass, link = regLink(p);
+  const x = t(), p = state.pass;
   const dt = new Date(p.at).toLocaleString(state.lang === 'pl' ? 'pl-PL' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   return `<section class="screen narrow"><div class="pad section stack-lg">
       <article class="pass" aria-labelledby="pass-name">
@@ -881,13 +882,25 @@ function viewPass() {
           <div class="pass-logos"><img src="img/logo-tw.svg" alt="Tramwaje Warszawskie"><img src="img/logo-zue.png" alt="Grupa ZUE"><img src="img/logo-fabe.png" alt="FABE Polska"></div>
         </div>
       </article>
-      ${state.regOpened
-        ? `<div class="reg done" role="status"><p class="reg-title">${esc(x.regDoneTitle)}</p><p>${esc(x.regDoneText)}</p><a href="${esc(link)}" target="_blank" rel="noopener" data-act="reg">${esc(x.regAgain)}</a></div>`
-        : `<div class="reg"><p class="reg-title">${esc(x.regTitle)}</p><p>${esc(x.regText)}</p></div>`}
+      <p class="reg-alt">${esc(x.regBack)} <a href="#" data-act="toReg">${esc(x.regBackLink)}</a></p>
     </div>
-    <div class="actions">${state.regOpened
-      ? `<button class="btn btn-primary" type="button" data-act="finish">${esc(x.finish)}</button>`
-      : `<a class="btn btn-primary" href="${esc(link)}" target="_blank" rel="noopener" data-act="reg">${esc(x.regBtn)} ${ICON.arrowR}</a>`}</div></section>`;
+    <div class="actions"><button class="btn btn-primary" type="button" data-act="finish">${esc(x.finish)}</button></div></section>`;
+}
+
+/* Rejestr: formularz Forms wbudowany w aplikację, z wpisanymi danymi */
+function viewReg() {
+  const x = t(), p = state.pass;
+  return `<section class="screen narrow"><div class="pad section stack-lg">
+      <div class="stack" style="gap:8px">
+        <p class="kicker" style="color:var(--brand)">${esc(x.regKicker)}</p>
+        <h2 data-focus tabindex="-1">${esc(x.regTitle)}</h2>
+        <p class="muted">${esc(x.regText)}</p>
+      </div>
+      <div class="reg-frame"><p class="reg-loading">${esc(x.regLoading)}</p>
+        <iframe src="${esc(regLink(p, true))}" title="${esc(x.regFrame)}" loading="eager" referrerpolicy="no-referrer"></iframe></div>
+      <p class="reg-alt">${esc(x.regFallback)} <a href="${esc(regLink(p))}" target="_blank" rel="noopener">${esc(x.regOpen)}</a></p>
+    </div>
+    <div class="actions"><button class="btn btn-primary" type="button" data-act="regDone">${esc(x.regDone)} ${ICON.arrowR}</button></div></section>`;
 }
 
 /* Panel postępu (widoczny tylko na dużych ekranach) */
@@ -903,9 +916,10 @@ function sideHTML() {
     return row(i + 1, L(m.title), meta, st, act);
   }).join('');
   const failed = v === 'result' && state.result && state.result.score < PASS_MARK;
-  const testSt = v === 'quiz' || failed ? 'now' : (v === 'result' || v === 'pass') ? 'done' : 'todo';
+  const testSt = v === 'quiz' || failed ? 'now' : ['result', 'reg', 'pass'].includes(v) ? 'done' : 'todo';
   const testMeta = v === 'quiz' ? x.qOf(state.quiz.idx + 1, QUESTIONS.length) : '';
-  return `<aside class="side" aria-label="${esc(x.sideTitle)}"><p class="kicker">${esc(x.sideTitle)}</p><ol class="side-list">${mods}${row(MODULES.length + 1, x.bandTest, testMeta, testSt)}${row(MODULES.length + 2, x.sidePass, '', v === 'pass' ? 'done' : 'todo')}</ol></aside>`;
+  const regSt = v === 'reg' ? 'now' : v === 'pass' ? 'done' : 'todo';
+  return `<aside class="side" aria-label="${esc(x.sideTitle)}"><p class="kicker">${esc(x.sideTitle)}</p><ol class="side-list">${mods}${row(MODULES.length + 1, x.bandTest, testMeta, testSt)}${row(MODULES.length + 2, x.sideReg, '', regSt)}${row(MODULES.length + 3, x.sidePass, '', v === 'pass' ? 'done' : 'todo')}</ol></aside>`;
 }
 
 /* ---------- Render ---------- */
@@ -915,9 +929,9 @@ function render(focus = true) {
   $('#t-brand').textContent = x.brand; $('#t-sub').textContent = x.sub;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
   $('#lb-close').textContent = x.close;
-  const views = { gate: viewGate, start: viewStart, details: viewDetails, module: viewModule, quiz: viewQuiz, result: viewResult, pass: viewPass };
+  const views = { gate: viewGate, start: viewStart, details: viewDetails, module: viewModule, quiz: viewQuiz, result: viewResult, reg: viewReg, pass: viewPass };
   $('#main').classList.toggle('still', !focus);
-  const flow = ['module', 'quiz', 'result', 'pass'].includes(state.view);
+  const flow = ['module', 'quiz', 'result', 'reg', 'pass'].includes(state.view);
   $('#main').innerHTML = flow ? `<div class="layout">${sideHTML()}<div class="content">${views[state.view]()}</div></div>` : views[state.view]();
   renderBand();
   if (focus) { window.scrollTo({ top: 0 }); $('#app').scrollTop = 0; const f = $('[data-focus]'); if (f) f.focus({ preventScroll: true }); }
@@ -951,7 +965,7 @@ const REG = {
     decl: 'r9e323eef7f67428a8e4aba878226d136'
   }
 };
-function regLink(p) {
+function regLink(p, embed = false) {
   const d = new Date(p.at), z = n => String(n).padStart(2, '0');
   const at = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
   const v = {
@@ -959,7 +973,7 @@ function regLink(p) {
     [REG.q.at]: at, [REG.q.score]: `${p.score}/${QUESTIONS.length}`, [REG.q.no]: p.no,
     [REG.q.lang]: state.lang.toUpperCase(), [REG.q.decl]: '"Tak / Yes"'
   };
-  return REG.url + '?id=' + REG.id + Object.entries(v).map(([k, s]) => `&${k}=${encodeURIComponent(s)}`).join('');
+  return REG.url + '?id=' + REG.id + Object.entries(v).map(([k, s]) => `&${k}=${encodeURIComponent(s)}`).join('') + (embed ? '&embed=true' : '');
 }
 function newNumber(d) {
   const p = n => String(n).padStart(2, '0');
@@ -994,14 +1008,13 @@ const ACT = {
     if (!state.declared) return;
     const at = new Date();
     state.pass = { ...state.person, score: state.result.score, at: at.toISOString(), no: newNumber(at) };
-    state.regOpened = false;
-    go('pass');
+    go('reg');
   },
-  // Link otwiera formularz w nowej karcie (domyślne działanie <a>); widok odświeżamy po kliknięciu.
-  reg: () => { setTimeout(() => { state.regOpened = true; render(false); }, 0); },
+  regDone: () => go('pass'),
+  toReg: (b, e) => { e.preventDefault(); go('reg'); },
   finish: () => {
     state.person = { name: '', company: '', role: '', email: '', rodo: false }; state.errors = {};
-    state.mod = 0; state.card = 0; state.reached = 0; state.quiz = null; state.result = null; state.pass = null; state.declared = false; state.regOpened = false;
+    state.mod = 0; state.card = 0; state.reached = 0; state.quiz = null; state.result = null; state.pass = null; state.declared = false;
     go('start');
   }
 };
