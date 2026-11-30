@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instruktaż BHP – goście budowy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one app column (phone-first, framed as a device-like card on desktop); a reflective-band progress bar ties the whole flow together */
+:root {
+  --bg: #E7EAEE;          /* concrete */
+  --surface: #FFFFFF;
+  --surface-2: #F3F5F7;
+  --ink: #12161C;
+  --muted: #5B6470;
+  --line: #D7DCE2;
+  --brand: #174A9C;       /* helmet blue */
+  --brand-ink: #FFFFFF;
+  --brand-soft: #E4ECF8;
+  --hivis: #FFD60A;       /* reflective vest yellow */
+  --hivis-ink: #12161C;
+  --ok: #12925A;  --ok-soft: #E2F3EA;
+  --bad: #D2382D; --bad-soft: #FBE6E4;
+  --zone-green: #2FA35B; --zone-orange: #F08A1C; --zone-red: #D93A2E;
+  --iso-green: #00843D; --white: #FFFFFF;
+  --shadow: 0 1px 2px rgba(18,22,28,.06), 0 12px 32px -12px rgba(18,22,28,.22);
+  --f-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "Barlow", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0C1015; --surface: #151A21; --surface-2: #1C222A; --ink: #E8ECF1; --muted: #9AA4B1; --line: #29313B;
+    --brand: #6C9DF0; --brand-ink: #0A1220; --brand-soft: #1A2A44;
+    --ok: #3CC384; --ok-soft: #14301F; --bad: #F2685D; --bad-soft: #3A1C1A;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -16px rgba(0,0,0,.7);
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 17px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+[data-focus]:focus { outline: none; }
+
+.shell { min-height: 100%; display: flex; justify-content: center; }
+.app {
+  width: 100%; max-width: 560px; min-height: 100vh; min-height: 100dvh;
+  background: var(--surface); display: flex; flex-direction: column; position: relative;
+}
+@media (min-width: 700px) {
+  .shell { padding: 32px 16px; align-items: flex-start; }
+  .app { min-height: calc(100vh - 64px); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; }
+}
+
+/* Top bar */
+.top {
+  position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  display: flex; align-items: center; gap: 12px;
+}
+.mark {
+  width: 34px; height: 34px; border-radius: 9px; background: var(--hivis); color: var(--hivis-ink);
+  display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 15px; letter-spacing: .02em; flex: none;
+}
+.top-title { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; flex: 1; }
+.logo { height: 40px; width: auto; max-width: 132px; object-fit: contain; flex: none; }
+.logo:not([hidden]) + .mark + .top-title { padding-left: 12px; border-left: 1px solid var(--line); }
+@media (prefers-color-scheme: dark) { .logo { background: #fff; border-radius: 8px; padding: 4px 8px; } }
+.top-title b { font-family: var(--f-display); font-weight: 700; font-size: 19px; letter-spacing: .01em; }
+.top-title span { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lang { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; flex: none; }
+.lang button { border: 0; background: transparent; padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; letter-spacing: .04em; cursor: pointer; color: var(--muted); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+
+/* Reflective progress band */
+.band { padding: 10px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.band-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.band-seg { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; position: relative; }
+.band-seg i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--hivis); transition: width .35s ease; }
+.band-seg i::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(255,255,255,.55) 10px 13px); }
+.band-label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 8px; font-weight: 500; }
+.band-label b { color: var(--ink); font-weight: 700; }
+
+main { flex: 1; display: flex; flex-direction: column; }
+.pad { padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.screen { flex: 1; display: flex; flex-direction: column; animation: enter .32s ease-out; }
+@keyframes enter { from { transform: translateY(10px); opacity: .5; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .screen, .card-anim { animation: none !important; } .band-seg i { transition: none; } }
+.still .screen, .still .card-anim { animation: none; }
+
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(34px, 8.5vw, 44px); line-height: 1; letter-spacing: -.005em; }
+h2 { font-family: var(--f-display); font-weight: 700; font-size: 30px; line-height: 1.05; }
+h3 { font-size: 18px; font-weight: 700; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Hero */
+.hero { position: relative; min-height: 360px; display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero img.hero-logo { inset: auto; top: 20px; left: max(18px, env(safe-area-inset-left, 0px)); width: auto; height: 50px; z-index: 2; filter: drop-shadow(0 1px 8px rgba(0,0,0,.45)); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8,14,26,.78) 0%, rgba(8,14,26,.45) 26%, rgba(8,14,26,.6) 50%, rgba(8,14,26,.94) 100%); }
+.hero-in > * { text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.hero::after { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 8px; background: repeating-linear-gradient(-45deg, var(--hivis) 0 14px, #12161C 14px 28px); }
+.hero-in { position: relative; z-index: 2; padding-top: 28px; padding-bottom: 30px; display: grid; gap: 10px; }
+.hero .kicker { color: var(--hivis); }
+.hero p { color: rgba(255,255,255,.86); font-size: 15.5px; max-width: 40ch; }
+
+.stack { display: grid; gap: 16px; }
+.stack-lg { display: grid; gap: 24px; }
+.section { padding-top: 22px; padding-bottom: 22px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.chip svg { width: 16px; height: 16px; }
+
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.seg button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 14px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.seg button small { display: block; color: var(--muted); font-weight: 500; font-size: 13px; }
+.seg button[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); }
+.seg .flag { width: 28px; height: 20px; border-radius: 4px; overflow: hidden; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; font-weight: 500; }
+.steps li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); font-weight: 700; font-family: var(--f-display); font-size: 17px; }
+
+/* Bottom action bar */
+.actions {
+  position: sticky; bottom: 0; z-index: 4; margin-top: auto;
+  background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  padding: 12px max(18px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+  display: flex; gap: 10px;
+}
+.btn { border: 0; border-radius: 12px; padding: 14px 18px; font-weight: 700; font-size: 16.5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; text-decoration: none; }
+.btn svg { width: 20px; height: 20px; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); flex: 1; }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--muted); }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+/* Form */
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; font-size: 15px; }
+.field label small { color: var(--muted); font-weight: 500; }
+.field .hint { font-size: 13.5px; color: var(--muted); }
+input[type="text"], input[type="email"] { font: inherit; font-size: 17px; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink); width: 100%; }
+input[type="text"]:focus, input[type="email"]:focus { outline: none; border-color: var(--brand); background: var(--surface); box-shadow: 0 0 0 4px var(--brand-soft); }
+.err { color: var(--bad); font-size: 14px; font-weight: 600; }
+.check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; cursor: pointer; font-size: 15.5px; }
+.check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--brand); }
+#f-code { font-family: var(--f-mono); font-size: 20px; letter-spacing: .14em; text-transform: uppercase; }
+details.rodo { font-size: 14px; color: var(--muted); background: var(--surface-2); border-radius: 12px; padding: 10px 14px; }
+details.rodo summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+details.rodo p { margin-top: 8px; }
+.rodo-title { font-weight: 600; color: var(--ink); }
+.rodo-list { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 6px; }
+.rodo-foot { font-size: 12.5px; }
+
+/* Story cards */
+.story { flex: 1; display: flex; flex-direction: column; }
+.media { position: relative; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.media.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.media.diagram { background: #fff; }
+.media.diagram img { width: 100%; max-height: 420px; object-fit: contain; padding: 10px; }
+.media .zoom { position: absolute; right: 12px; bottom: 12px; border: 0; border-radius: 999px; background: rgba(12,16,21,.72); color: #fff; font-size: 13px; font-weight: 600; padding: 7px 12px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.media .zoom svg { width: 15px; height: 15px; }
+.media .tag { position: absolute; left: 12px; top: 12px; background: var(--hivis); color: var(--hivis-ink); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 6px; }
+.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.gallery figure { margin: 0; scroll-snap-align: start; position: relative; border-radius: 12px; overflow: hidden; background: #000; cursor: zoom-in; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery.tall { grid-auto-columns: 58%; }
+.gallery.contain figure { background: #fff; }
+.gallery.contain img { object-fit: contain; }
+.gallery.tall img { aspect-ratio: 3 / 4; }
+.gallery figcaption { position: absolute; left: 8px; bottom: 8px; background: rgba(12,16,21,.75); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
+.card-body { padding-top: 20px; padding-bottom: 24px; display: grid; gap: 14px; }
+.card-anim { animation: cardIn .3s ease-out; }
+@keyframes cardIn { from { transform: translateX(18px); opacity: .4; } to { transform: none; opacity: 1; } }
+.card-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.dots i.on { background: var(--ink); width: 22px; border-radius: 4px; }
+.lead { font-size: 17.5px; }
+.bullets { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.bullets li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+.bullets li::before { content: ""; width: 10px; height: 10px; margin: 8px 0 0 6px; border-radius: 2px; background: var(--hivis); box-shadow: 0 0 0 2px var(--ink) inset; }
+.ticks li::before, .crosses li::before { width: 22px; height: 22px; margin: 1px 0 0; border-radius: 50%; box-shadow: none; background-repeat: no-repeat; background-position: center; background-size: 14px; }
+.ticks li::before { background-color: var(--ok-soft); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312925A' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.crosses li::before { background-color: var(--bad-soft); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D2382D' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
+.callout { border-radius: 12px; padding: 12px 14px; background: var(--surface-2); border-left: 4px solid var(--hivis); font-size: 15.5px; }
+.callout.danger { border-left-color: var(--bad); background: var(--bad-soft); }
+.note { font-size: 13.5px; color: var(--muted); }
+
+.ppe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 18px; }
+.ppe div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 8px 12px; display: grid; justify-items: center; gap: 8px; text-align: center; font-weight: 600; font-size: 14.5px; line-height: 1.2; }
+.ppe svg { width: 64px; height: 64px; }
+
+.evac { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; padding: 20px 18px; }
+.evac svg { width: 120px; height: 120px; }
+.seq { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: q; }
+.seq li { counter-increment: q; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-weight: 600; font-size: 15.5px; line-height: 1.3; }
+.seq li::before { content: counter(q); width: 26px; height: 26px; border-radius: 50%; background: var(--iso-green); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+
+.zones { display: grid; gap: 8px; }
+.zone { display: grid; grid-template-columns: 14px 1fr; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 15.5px; }
+.zone::before { content: ""; width: 14px; border-radius: 4px; background: var(--c); }
+.zone b { display: block; }
+
+/* Quiz */
+.q-title { font-family: var(--f-display); font-weight: 700; font-size: 27px; line-height: 1.1; text-wrap: balance; }
+.opts { display: grid; gap: 10px; }
+.opt { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: center; text-align: left; width: 100%; padding: 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); cursor: pointer; font-size: 16.5px; font-weight: 500; line-height: 1.35; }
+.opt:hover:not(:disabled) { border-color: var(--brand); }
+.opt .k { width: 32px; height: 32px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; font-weight: 700; font-family: var(--f-display); font-size: 17px; }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ok .k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt.is-bad { border-color: var(--bad); background: var(--bad-soft); }
+.opt.is-bad .k { background: var(--bad); color: #fff; border-color: var(--bad); }
+.opt.dim { opacity: .55; }
+.fb { border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; font-size: 15.5px; }
+.fb b { font-size: 16.5px; }
+.fb.ok { background: var(--ok-soft); } .fb.ok b { color: var(--ok); }
+.fb.bad { background: var(--bad-soft); } .fb.bad b { color: var(--bad); }
+
+/* Result */
+.ring { width: 168px; height: 168px; position: relative; margin: 0 auto; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring .num b { font-family: var(--f-display); font-size: 54px; line-height: 1; font-variant-numeric: tabular-nums; }
+.ring .num span { font-size: 14px; color: var(--muted); font-weight: 600; }
+.center { text-align: center; }
+
+/* Pass (certificate) */
+.pass { border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.pass-top { background: var(--ok); color: #fff; padding: 20px 20px 18px; display: grid; gap: 6px; position: relative; }
+.pass-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: repeating-linear-gradient(-45deg, var(--hivis) 0 12px, #12161C 12px 24px); }
+.pass-top .kicker { color: rgba(255,255,255,.85); }
+.pass-top h2 { color: #fff; font-size: 32px; display: flex; align-items: center; gap: 10px; }
+.pass-top h2 svg { width: 34px; height: 34px; flex: none; }
+.pass-body { padding: 26px 20px 20px; display: grid; gap: 16px; }
+.pass-name { font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1.02; overflow-wrap: anywhere; }
+.kv { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.kv dt { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+.kv dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.mono { font-family: var(--f-mono); font-size: 15px; }
+.live { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); }
+.live i { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.partners { display: grid; gap: 10px; }
+.partner-logos { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.partner-logos img { height: 54px; width: auto; max-width: 46%; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.pass-logos { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line); }
+.pass-logos img { height: 34px; width: auto; max-width: 30%; object-fit: contain; background: #fff; border-radius: 6px; }
+.proto { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
+
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(6,9,13,.94); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); }
+.lightbox img { max-height: 88vh; max-width: 100%; border-radius: 8px; object-fit: contain; background: #fff; }
+.lightbox button { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+.proto-pill { position: absolute; top: 10px; right: 10px; z-index: 6; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="app" id="app">
+    <header class="top">
+      <img class="logo" id="logo" alt="Tramwaje Warszawskie" hidden>
+      <div class="mark" id="mark" aria-hidden="true">BHP</div>
+      <div class="top-title"><b id="t-brand"></b><span id="t-sub"></span></div>
+      <div class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+    <div class="band" id="band" hidden>
+      <div class="band-row" id="band-row"></div>
+      <div class="band-label" id="band-label"></div>
+    </div>
+    <main id="main"></main>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+  <img id="lb-img" alt="">
+  <button type="button" id="lb-close"></button>
+</div>
+
+<script>
+"use strict";
+/* ---------- Ikony i rysunki ---------- */
+const ICON = {
+  arrowR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  arrowL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>',
+  badge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>',
+  flagPL: '<svg class="flag" viewBox="0 0 3 2"><rect width="3" height="1" fill="#fff"/><rect y="1" width="3" height="1" fill="#DC143C"/></svg>',
+  flagEN: '<svg class="flag" viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>',
+  helmet: '<svg viewBox="0 0 64 64"><path d="M11 42C11 25 20 15 32 15s21 10 21 27z" fill="#1F5BC0"/><path d="M29 15.3h6V42h-6z" fill="#4E82DA"/><rect x="5" y="41" width="54" height="7" rx="3.5" fill="#174A9C"/></svg>',
+  vest: '<svg viewBox="0 0 64 64"><path d="M21 9h7l4 10 4-10h7l10 10-4 8-2-2v31H17V25l-2 2-4-8z" fill="#FFD60A" stroke="#C9A800" stroke-width="1.2" stroke-linejoin="round"/><rect x="17" y="37" width="30" height="4.5" fill="#B8C0C9"/><rect x="17" y="46" width="30" height="4.5" fill="#B8C0C9"/></svg>',
+  boot: '<svg viewBox="0 0 64 64"><path d="M12 14h17l2 20 17 4c6 1.4 9 5.4 9 10v3H12z" fill="#2E353E"/><path d="M41 37.5c5 1.3 8 4 8.6 8.5H38z" fill="#F08A1C"/><rect x="10" y="50" width="49" height="7" rx="2" fill="#12161C"/><path d="M14 20h14M14 25h14" stroke="#5B6470" stroke-width="2"/><text x="17" y="44" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="10" fill="#FFD60A">S3</text></svg>',
+  assembly: '<svg viewBox="0 0 120 120" role="img" aria-label="Znak miejsca zbiórki"><rect width="120" height="120" rx="10" fill="#00843D"/><g fill="#fff"><circle cx="60" cy="50" r="7"/><path d="M50 60h20v24H50z"/><circle cx="43" cy="56" r="5.5"/><path d="M36 64h14v18H36z"/><circle cx="77" cy="56" r="5.5"/><path d="M70 64h14v18H70z"/></g><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14l16 16M14 26V14h12"/><path d="M106 14L90 30M94 14h12v12"/><path d="M14 106l16-16M14 94v12h12"/><path d="M106 106L90 90M94 106h12V94"/></g></svg>'
+};
+
+/* ---------- Teksty interfejsu ---------- */
+const T = {
+  pl: {
+    brand: 'Instruktaż BHP', sub: 'Budowa tunelu tramwajowego · Dworzec Zachodni – Grójecka',
+    gateKicker: 'Dostęp dla zaproszonych gości', gateTitle: 'Wpisz kod dostępu', gateSub: 'Instruktaż BHP jest dostępny tylko dla osób zaproszonych na budowę.',
+    gateLabel: 'Kod dostępu', gateHint: 'Kod znajdziesz w zaproszeniu. Możesz go też otrzymać od przedstawiciela budowy.', gateBtn: 'Wejdź',
+    gateErr: 'Nieprawidłowy kod. Sprawdź zaproszenie albo zapytaj przedstawiciela budowy.', gateWait: 'Zbyt wiele prób. Spróbuj ponownie za 30 sekund.',
+    kicker: 'Dla gości budowy', heroTitle: 'Bezpiecznie na budowie tunelu tramwajowego',
+    heroSub: 'Trasa tramwajowa do Wilanowa, odcinek od Dworca Zachodniego do skrzyżowania z ul. Grójecką.',
+    chooseLang: 'Wybierz język instruktażu', plName: 'Polski', plSub: 'Instruktaż po polsku', enName: 'English', enSub: 'Induction in English',
+    meta: ['ok. 10 minut', '5 krótkich modułów', 'Test: 10 pytań'],
+    howTitle: 'Jak to działa', steps: ['Podajesz swoje dane', 'Przechodzisz 5 krótkich modułów ze zdjęciami z budowy', 'Rozwiązujesz test – zaliczenie od 8/10', 'Pokazujesz potwierdzenie przedstawicielowi budowy'],
+    partnersLabel: 'Na podstawie szkolenia informacyjnego BHP przygotowanego przez:',
+    start: 'Zaczynamy', protoFoot: 'Prototyp aplikacji – wersja do prezentacji',
+    detailsKicker: 'Krok 1', detailsTitle: 'Twoje dane', detailsSub: 'Potrzebujemy ich do rejestru osób przeszkolonych.',
+    fName: 'Imię i nazwisko', fRole: 'Stanowisko', fEmail: 'Adres e-mail', fEmailHint: 'Np. jan.kowalski@firma.pl',
+    rodoCheck: 'Potwierdzam zapoznanie się z klauzulą informacyjną o przetwarzaniu danych osobowych.', rodoShow: 'Klauzula informacyjna RODO',
+    rodoTitle: "Klauzula informacyjna Tramwaje Warszawskie sp. z o. o. kierowana do osób zaproszonych na Szkolenie BHP w ramach wizyty studyjnej dotyczącej projektu \"Budowa trasy tramwajowej do Wilanowa wraz z zakupem taboru oraz infrastrukturą towarzyszącą – Faza II\" (FENX.03.01-IP.02-0071/24)", rodoItems: ["administratorem danych osobowych jest Tramwaje Warszawskie sp. z o. o., ul. Siedmiogrodzka 20, 01-232 Warszawa, dane kontaktowe: e-mail: tw@tw.waw.pl, tel.: 22 534 43 30;", "w Tramwaje Warszawskie sp. z o. o. wyznaczono Inspektora ochrony danych, dane kontaktowe: e-mail: abi@tw.waw.pl;", "pozyskane dane osobowe przetwarzane będą przez administratora na podstawie art. 6. ust. 1 lit. c) RODO¹ w celu dopełnienia przepisów prawa, w tym dotyczących archiwizacji dokumentacji, oraz na podstawie art. 6. ust. 1 lit. f) Rozporządzenia RODO w celu organizacji Szkolenie BHP w ramach wizyty studyjnej w ramach projektu \"Budowa trasy tramwajowej do Wilanowa wraz z zakupem taboru oraz infrastrukturą towarzyszącą – Faza II\" (FENX.03.01-IP.02-0071/24). Prawnie uzasadniony interesy administratora stanowią: konieczność sprawnej realizacji szkolenia i późniejszej wizyty;", "dane osobowe w postaci imienia i nazwiska, stanowiska oraz danych kontaktowych w postaci adresu poczty elektronicznej, zostały pozyskane od osób których dane dotyczą;", "odbiorcami pozyskanych danych osobowych poza upoważnionymi pracownikami Administratora mogą być wyłącznie osoby lub podmioty, którym zgodnie z obowiązującymi przepisami prawa może być udostępniona odpowiednia dokumentacja;", "pozyskane dane osobowe o których mowa w pkt. 4) będą przechowywane przez okres określony w przepisach dotyczący archiwizacji dokumentów tj. nie mniej niż ……;", "podanie danych osobowych w zakresie niezbędnym do przeprowadzenia szkolenia BHP i organizacji wizyty jest dobrowolne a niepodanie danych może uniemożliwić uczestnictwo w szkoleniu i wizycie;", "osoby, których dane są przetwarzane mają prawa: prawo dostępu do treści swoich danych oraz prawo żądania ich: sprostowania, usunięcia, ograniczenia przetwarzania, oraz prawo do przenoszenia danych, a także prawo wniesienia skargi do krajowego organu nadzorczego ds. ochrony danych osobowych (Prezes Urzędu Ochrony Danych Osobowych), gdy uznają, że przetwarzanie danych osobowych ich dotyczących narusza obowiązujące przepisy prawa;", "osoby, których dane są przetwarzane mają również prawo wnieść sprzeciw – z przyczyn związanych z ich szczególną sytuacją – wobec przetwarzania dotyczących ich danych osobowych;", "w związku z przetwarzaniem danych osobowych nie będą podejmowane zautomatyzowane decyzje dotyczące osób, ani też nie będą one profilowane."], rodoFoot: "¹ Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o ochronie danych).",
+    errName: 'Wpisz imię i nazwisko.', errRole: 'Wpisz swoje stanowisko.', errEmail: 'Wpisz poprawny adres e-mail.', errRodo: 'Zaznacz potwierdzenie, aby przejść dalej.',
+    next: 'Dalej', back: 'Wstecz', nextModule: 'Następny moduł', toTest: 'Przejdź do testu',
+    moduleOf: (i, n) => `Moduł ${i} z ${n}`, test: 'Test', zoom: 'Powiększ', close: 'Zamknij',
+    qOf: (i, n) => `Pytanie ${i} z ${n}`, ok: 'Dobrze!', bad: 'Niestety nie.', seeResult: 'Zobacz wynik',
+    passTitle: 'Test zaliczony', failTitle: 'Jeszcze nie tym razem', of: 'z', correctOf: (s, n) => `${s} z ${n} poprawnych odpowiedzi`,
+    need: 'Do zaliczenia potrzebujesz co najmniej 8 poprawnych odpowiedzi.', retry: 'Rozwiąż test ponownie', review: 'Wróć do modułów',
+    declTitle: 'Oświadczenie', declText: 'Oświadczam, że zapoznałem/zapoznałam się z instruktażem BHP, znam przedstawione zasady i zobowiązuję się ich przestrzegać podczas pobytu na budowie.',
+    getPass: 'Odbierz potwierdzenie', passKicker: 'Potwierdzenie instruktażu BHP', passTitleCard: 'Instruktaż zaliczony',
+    lRole: 'Stanowisko', lDate: 'Data i godzina', lScore: 'Wynik', lNo: 'Numer', none: '—',
+    liveNote: 'Ekran na żywo – pokaż go przedstawicielowi budowy przed wejściem na teren budowy.',
+    protoNote: 'Prototyp: w wersji docelowej dane, wynik i oświadczenie trafią automatycznie do rejestru w Microsoft 365 (Forms / Excel).',
+    finish: 'Zakończ', photoNote: 'Zdjęcia są przykładowe – pokazują typowe zagrożenia, a nie aktualny stan budowy.', bandTest: 'Test wiedzy'
+  },
+  en: {
+    brand: 'OHS induction', sub: 'Tram tunnel construction · Warszawa Zachodnia – Grójecka',
+    gateKicker: 'Access for invited guests', gateTitle: 'Enter your access code', gateSub: 'The OHS induction is available only to people invited to the construction site.',
+    gateLabel: 'Access code', gateHint: 'You will find the code in your invitation, or the site representative can give it to you.', gateBtn: 'Enter',
+    gateErr: 'Incorrect code. Check your invitation or ask the site representative.', gateWait: 'Too many attempts. Try again in 30 seconds.',
+    kicker: 'For site visitors', heroTitle: 'Stay safe on the tram tunnel construction site',
+    heroSub: 'Wilanów tram route, section from Warszawa Zachodnia (West Station) to the junction with Grójecka Street.',
+    chooseLang: 'Choose your language', plName: 'Polski', plSub: 'Instruktaż po polsku', enName: 'English', enSub: 'Induction in English',
+    meta: ['about 10 minutes', '5 short modules', 'Test: 10 questions'],
+    howTitle: 'How it works', steps: ['Enter your details', 'Go through 5 short modules with photos from the site', 'Take the test – pass mark 8/10', 'Show your confirmation to the site representative'],
+    partnersLabel: 'Based on the OHS information training prepared by:',
+    start: "Let's start", protoFoot: 'App prototype – presentation version',
+    detailsKicker: 'Step 1', detailsTitle: 'Your details', detailsSub: 'We need them for the register of trained visitors.',
+    fName: 'Full name', fRole: 'Job title', fEmail: 'E-mail address', fEmailHint: 'E.g. john.smith@company.com',
+    rodoCheck: 'I confirm that I have read the personal data information notice.', rodoShow: 'GDPR information notice',
+    rodoTitle: "Information notice of Tramwaje Warszawskie sp. z o.o. for persons invited to the OHS training as part of the study visit concerning the project “Construction of the tram route to Wilanów, including the purchase of rolling stock and associated infrastructure – Phase II” (FENX.03.01-IP.02-0071/24)", rodoItems: ["the controller of personal data is Tramwaje Warszawskie sp. z o.o., ul. Siedmiogrodzka 20, 01-232 Warszawa, Poland, contact details: e-mail: tw@tw.waw.pl, tel.: +48 22 534 43 30;", "Tramwaje Warszawskie sp. z o.o. has appointed a Data Protection Officer, contact details: e-mail: abi@tw.waw.pl;", "the personal data obtained will be processed by the controller on the basis of Article 6(1)(c) GDPR¹ in order to comply with legal obligations, including those concerning the archiving of documentation, and on the basis of Article 6(1)(f) GDPR in order to organise the OHS training as part of the study visit under the project “Construction of the tram route to Wilanów, including the purchase of rolling stock and associated infrastructure – Phase II” (FENX.03.01-IP.02-0071/24). The legitimate interests of the controller are: the need to carry out the training and the subsequent visit efficiently;", "personal data in the form of name and surname, job title and contact details in the form of an e-mail address have been obtained from the data subjects;", "apart from authorised employees of the Controller, the recipients of the personal data obtained may only be persons or entities to whom the relevant documentation may be disclosed in accordance with applicable law;", "the personal data referred to in point 4) will be stored for the period specified in the regulations on document archiving, i.e. not less than ……;", "providing personal data to the extent necessary to conduct the OHS training and organise the visit is voluntary, but failure to provide the data may prevent participation in the training and the visit;", "data subjects have the right of access to their data and the right to request its rectification, erasure or restriction of processing, the right to data portability, and the right to lodge a complaint with the national data protection supervisory authority (President of the Personal Data Protection Office, UODO) if they consider that the processing of their personal data infringes applicable law;", "data subjects also have the right to object – on grounds relating to their particular situation – to the processing of their personal data;", "no automated decisions will be made concerning data subjects in connection with the processing of personal data, nor will they be profiled."], rodoFoot: "¹ Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation).",
+    errName: 'Enter your full name.', errRole: 'Enter your job title.', errEmail: 'Enter a valid e-mail address.', errRodo: 'Tick the confirmation to continue.',
+    next: 'Next', back: 'Back', nextModule: 'Next module', toTest: 'Go to the test',
+    moduleOf: (i, n) => `Module ${i} of ${n}`, test: 'Test', zoom: 'Enlarge', close: 'Close',
+    qOf: (i, n) => `Question ${i} of ${n}`, ok: 'Correct!', bad: 'Not quite.', seeResult: 'See your score',
+    passTitle: 'Test passed', failTitle: 'Not this time', of: 'of', correctOf: (s, n) => `${s} of ${n} correct answers`,
+    need: 'You need at least 8 correct answers to pass.', retry: 'Retake the test', review: 'Back to the modules',
+    declTitle: 'Declaration', declText: 'I declare that I have completed the OHS induction, understand the rules presented and undertake to follow them while on the construction site.',
+    getPass: 'Get your confirmation', passKicker: 'OHS induction confirmation', passTitleCard: 'Induction passed',
+    lRole: 'Job title', lDate: 'Date and time', lScore: 'Score', lNo: 'Number', none: '—',
+    liveNote: 'Live screen – show it to the site representative before entering the site.',
+    protoNote: 'Prototype: in the final version, your details, score and declaration are sent automatically to the register in Microsoft 365 (Forms / Excel).',
+    finish: 'Finish', photoNote: 'The photos are examples of typical hazards and do not show the current state of the site.', bandTest: 'Knowledge test'
+  }
+};
+
+/* ---------- Treść modułów (na podstawie szkolenia informacyjnego BHP dla gości budowy) ---------- */
+const MODULES = [
+  { title: { pl: 'Budowa i środki ochrony', en: 'The site and protective equipment' }, cards: [
+    { media: { type: 'photo', src: 'img/stacja-wizualizacja.jpg', tag: { pl: 'Wizualizacja', en: 'Visualisation' }, alt: { pl: 'Wizualizacja podziemnej stacji tramwajowej', en: 'Visualisation of the underground tram station' } },
+      title: { pl: 'Co tu budujemy', en: 'What we are building' },
+      lead: { pl: 'Trasę tramwajową od ul. Kasprzaka do Wilanowa. Na odcinku od Dworca Zachodniego do skrzyżowania z ul. Grójecką tramwaj pojedzie tunelem z podziemną stacją – tak ma wyglądać po zakończeniu budowy.', en: 'The tram route from Kasprzaka Street to Wilanów. On the section from Warszawa Zachodnia (West Station) to the junction with Grójecka Street, trams will run through a tunnel with an underground station – this is how it will look when finished.' } },
+    { media: { type: 'diagram', src: 'img/mapa-budowy.jpg', alt: { pl: 'Mapa terenu budowy tunelu przy Parku Pięciu Sióstr', en: 'Map of the tunnel construction site next to Park Pięciu Sióstr' } },
+      title: { pl: 'Gdzie jesteś', en: 'Where you are' },
+      lead: { pl: 'Tunel powstaje przy Parku Pięciu Sióstr, między Al. Jerozolimskimi a ul. Bitwy Warszawskiej 1920 r.', en: 'The tunnel is being built next to Park Pięciu Sióstr, between Aleje Jerozolimskie and Bitwy Warszawskiej 1920 r. Street.' },
+      bullets: { pl: ['pomarańczowy obszar – budowa tunelu tramwajowego,', 'pomarańczowe linie i znak z pieszym – zamknięte ścieżki,', 'czerwona linia – zamknięta jezdnia ul. Bitwy Warszawskiej 1920 r.,', 'niebieska linia – ruch dwukierunkowy na drugiej jezdni.'], en: ['orange area – tram tunnel construction,', 'orange lines and pedestrian sign – closed footpaths,', 'red line – closed carriageway of Bitwy Warszawskiej 1920 r. Street,', 'blue line – two-way traffic on the other carriageway.'] } },
+    { media: { type: 'photo', src: 'img/kable-wykop.jpg', tag: { pl: 'Budowa', en: 'On site' }, alt: { pl: 'Wykop z przewodami w tunelu', en: 'Excavation with cables in the tunnel' } },
+      title: { pl: 'Budowa ciągle się zmienia', en: 'A construction site changes constantly' },
+      lead: { pl: 'Warunki pracy i zagrożenia mogą zmieniać się z dnia na dzień.', en: 'Working conditions and hazards can change from day to day.' },
+      bullets: { pl: ['pojawiają się niezabezpieczone wykopy i otwory,', 'wystają przewody i kable,', 'zmienia się układ stref pracy.'], en: ['unprotected excavations and openings appear,', 'wires and cables stick out,', 'the layout of work areas changes.'] },
+      note: true },
+    { media: { type: 'ppe' },
+      title: { pl: 'Każdy gość musi mieć', en: 'Every visitor must have' },
+      lead: { pl: 'Kask, kamizelka odblaskowa i obuwie ochronne S3 obowiązują przez cały czas pobytu na budowie.', en: 'A helmet, a reflective vest and S3 safety footwear are required for the whole time you are on site.' } },
+    { media: { type: 'photo', src: 'img/nierowne-2.jpg', alt: { pl: 'Błotniste podłoże na budowie', en: 'Muddy ground on site' } },
+      title: { pl: 'Odzież i obuwie', en: 'Clothing and footwear' },
+      bullets: { pl: ['Noś solidne, zakryte obuwie z twardą, antypoślizgową podeszwą, zakrywające kostkę, bez obcasów.', 'Podłoże może być nierówne, błotniste, zakurzone albo pokryte świeżo nałożonymi powłokami.', 'Ubierz się odpowiednio do warunków na budowie.'], en: ['Wear sturdy, fully enclosed footwear with hard, non-slip soles that covers the ankle, with no heels.', 'The ground may be uneven, muddy, dusty or covered with freshly applied coatings.', 'Wear clothing suitable for site conditions.'] } }
+  ]},
+  { title: { pl: 'Ewakuacja', en: 'Evacuation' }, cards: [
+    { media: { type: 'diagram', src: 'img/mapa-ewakuacja.jpg', alt: { pl: 'Mapa z miejscem zbiórki przy wejściu na budowę', en: 'Map with the assembly point at the site entrance' } },
+      title: { pl: 'Miejsce zbiórki', en: 'Assembly point' },
+      lead: { pl: 'Miejsce zbiórki jest przy wejściu na teren budowy, od strony ul. Bitwy Warszawskiej 1920 r. Na mapie oznacza je zielony znak.', en: 'The assembly point is at the site entrance, on the Bitwy Warszawskiej 1920 r. Street side. It is marked with the green sign on the map.' } },
+    { media: { type: 'evac' },
+      title: { pl: 'Gdy ogłoszono ewakuację', en: 'When evacuation is announced' },
+      callout: { pl: 'Nie wracaj po swoje rzeczy i nie czekaj na potwierdzenie.', en: 'Do not go back for your belongings and do not wait for confirmation.' } },
+    { media: { type: 'diagram', src: 'img/mapa-wyjsc.jpg', alt: { pl: 'Zdjęcie satelitarne budowy z zaznaczonymi trzema wyjściami ewakuacyjnymi', en: 'Satellite view of the site with the three emergency exits marked' } },
+      title: { pl: 'Gdzie są wyjścia ewakuacyjne', en: 'Where the emergency exits are' },
+      lead: { pl: 'Z tunelu prowadzą trzy wyjścia ewakuacyjne – od strony Dworca Zachodniego, przy Al. Jerozolimskich i przy ul. Bitwy Warszawskiej 1920 r.', en: 'Three emergency exits lead out of the tunnel – on the Warszawa Zachodnia side, by Aleje Jerozolimskie and by Bitwy Warszawskiej 1920 r. Street.' } },
+    { media: { type: 'gallery', tall: true, items: [
+        { src: 'img/wyjscie-1.jpg', cap: { pl: 'Wyjście nr 1', en: 'Exit no. 1' } },
+        { src: 'img/wyjscie-2.jpg', cap: { pl: 'Wyjście nr 2', en: 'Exit no. 2' } },
+        { src: 'img/wyjscie-3.jpg', cap: { pl: 'Wyjście nr 3', en: 'Exit no. 3' } } ] },
+      title: { pl: 'Tak wyglądają wyjścia', en: 'What the exits look like' },
+      lead: { pl: 'Każde wyjście oznacza zielony znak „Wyjście ewakuacyjne”. Przedstawiciel budowy pokaże Ci najbliższe z nich.', en: 'Each exit is marked with a green “Wyjście ewakuacyjne” (Emergency exit) sign. The site representative will show you the nearest one.' } }
+  ]},
+  { title: { pl: 'Maszyny i pojazdy', en: 'Machinery and vehicles' }, cards: [
+    { media: { type: 'diagram', src: 'img/maszyny-rysunek-2.jpg', alt: { pl: 'Cofająca betonomieszarka i pieszy', en: 'A reversing concrete mixer and a pedestrian' } },
+      title: { pl: 'Maszyny i pojazdy w ruchu', en: 'Moving machinery and vehicles' },
+      lead: { pl: 'Pracujące maszyny budowlane stanowią poważne zagrożenie dla osób w pobliżu, zwłaszcza w strefie ich pracy i manewrowania.', en: 'Working construction machinery poses a serious hazard to people nearby, especially within its operating and manoeuvring areas.' } },
+    { media: { type: 'gallery', items: [
+        { src: 'img/maszyny-droga.jpg', cap: { pl: 'Rozkładarka asfaltu', en: 'Asphalt paver' } },
+        { src: 'img/maszyny-tunel.jpg', cap: { pl: 'Samochód z podnośnikiem', en: 'Truck with a work platform' } },
+        { src: 'img/tunel-tory.jpg', cap: { pl: 'Koparka przy pracach torowych', en: 'Excavator during track work' } },
+        { src: 'img/podnosnik-nozycowy.jpg', cap: { pl: 'Podnośnik nożycowy', en: 'Scissor lift' } },
+        { src: 'img/tunel-pojazdy.jpg', cap: { pl: 'Podnośnik i auta w tunelu', en: 'Lift and vans in the tunnel' } },
+        { src: 'img/maszyny-ogrodzenie.jpg', cap: { pl: 'Walec i koparka', en: 'Roller and excavator' } } ] },
+      title: { pl: 'Na budowie pracują', en: 'Machines working on site' },
+      lead: { pl: 'Maszyny i pojazdy pracują zarówno na powierzchni, jak i w tunelu – często tuż obok przejść dla pieszych.', en: 'Machines and vehicles work both on the surface and in the tunnel – often right next to walkways.' } },
+    { media: { type: 'photo', src: 'img/koparka-tunel.jpg', tag: { pl: 'Tunel', en: 'Tunnel' }, alt: { pl: 'Koparka pracująca w tunelu obok pracowników', en: 'An excavator working in the tunnel next to workers' } },
+      title: { pl: 'Zachowaj bezpieczną odległość', en: 'Keep a safe distance' },
+      bullets: { pl: ['Gdy napotkasz pracującą maszynę, zatrzymaj się w bezpiecznej odległości i nie wchodź w strefę jej pracy.', 'Nawiąż kontakt wzrokowy z operatorem.', 'Przejdź lub podejdź dopiero wtedy, gdy operator da wyraźny sygnał, a Ty sprawdzisz, że jest bezpiecznie.'], en: ['If you come across a working machine, stop at a safe distance and stay out of its operating area.', 'Make eye contact with the operator.', 'Pass or approach only after the operator gives a clear signal and you have checked that it is safe.'] } },
+    { media: { type: 'diagram', src: 'img/dzwig-strefa.jpg', alt: { pl: 'Strefa pracy dźwigu wygrodzona taśmą', en: 'Crane work area fenced off with tape' } },
+      title: { pl: 'Strefa pracy maszyny', en: 'Machine work area' },
+      lead: { pl: 'Strefę pracy dźwigu i innych maszyn wygradza się taśmą lub barierami. Zatrzymaj się przed wygrodzeniem i stosuj się do poleceń osoby, która kieruje pracą.', en: 'The work area of a crane or other machine is fenced off with tape or barriers. Stop at the barrier and follow the instructions of the person directing the work.' },
+      callout: { pl: 'Nigdy nie przechodź pod ładunkiem przenoszonym przez dźwig.', en: 'Never walk under a load carried by a crane.' }, danger: true },
+    { media: { type: 'diagram', src: 'img/maszyny-rysunek-1.jpg', alt: { pl: 'Operatorzy maszyn z ograniczonym polem widzenia', en: 'Machine operators with a limited field of view' } },
+      title: { pl: 'Martwe pole', en: 'Blind spot' },
+      callout: { pl: 'Operator może nie widzieć osoby w martwym polu maszyny. Nigdy nie zakładaj, że operator Cię zauważył albo że maszyna zatrzyma się sama.', en: "The operator may not see a person in the machine's blind spot. Never assume the operator has noticed you or that the machine will stop automatically." }, danger: true },
+    { media: { type: 'diagram', src: 'img/strefy-koparki.jpg', alt: { pl: 'Schemat stref wokół koparki', en: 'Diagram of the zones around an excavator' } },
+      title: { pl: 'Strefy wokół koparki', en: 'Zones around an excavator' },
+      zones: [
+        { c: 'var(--zone-green)', t: { pl: 'Pole widzenia operatora', en: "Operator's field of view" }, d: { pl: 'Stąd najbezpieczniej podchodzić. Daj znak i poczekaj, aż operator opuści ramię, podniesie dźwignię bezpieczeństwa i wyłączy silnik.', en: 'The safest way to approach. Signal and wait until the operator lowers the arm, raises the safety lever and switches off the engine.' } },
+        { c: 'var(--zone-orange)', t: { pl: 'Strefa 1', en: 'Zone 1' }, d: { pl: 'Zasygnalizuj zamiar operatorowi i poczekaj na potwierdzenie. Wchodź tylko, gdy nie możesz podejść w polu widzenia operatora.', en: "Signal your intention and wait for confirmation. Enter only if you cannot approach within the operator's field of view." } },
+        { c: 'var(--zone-red)', t: { pl: 'Strefa 2', en: 'Zone 2' }, d: { pl: 'Bezpośrednio przy maszynie i w zasięgu ramienia. Nie wchodź.', en: 'Right next to the machine and within reach of the arm. Do not enter.' } } ],
+      callout: { pl: 'W razie wątpliwości nie wchodź w strefę pracy koparki.', en: "If in doubt, do not enter the excavator's operating area." },
+      extra: { pl: 'Wyjątek od zakazu wejścia do strefy 2 jest możliwy tylko wtedy, gdy zasady wejścia w strefę pracy ciężkiego sprzętu określają wdrożone dokumenty ORZ (ocena ryzyka zawodowego) i IBWR (instrukcja bezpiecznego wykonywania robót).', en: 'An exception to the Zone 2 ban is possible only if the implemented ORZ (occupational risk assessment) and IBWR (safe work instructions) documents define rules for entering the operating area of heavy equipment.' } }
+  ]},
+  { title: { pl: 'Zagrożenia na budowie', en: 'Hazards on site' }, cards: [
+    { media: { type: 'gallery', contain: true, items: [
+        { src: 'img/drogi-dojscia.jpg', cap: { pl: 'Wyznaczone drogi dojścia', en: 'Designated access routes' } },
+        { src: 'img/droga-rysunek.jpg', cap: { pl: 'Materiały poza drogą dojścia', en: 'Materials kept off the route' } } ] },
+      title: { pl: 'Tylko wyznaczone drogi dojścia', en: 'Designated routes only' },
+      lead: { pl: 'Na budowie czekają m.in. nierówne podłoże, otwory i spadające przedmioty. Każdy, kto wchodzi na budowę, także gość, musi zachować szczególną ostrożność i korzystać wyłącznie z wyznaczonych, bezpiecznych dróg dojścia.', en: 'Site hazards include uneven ground, openings and falling objects. Everyone entering the site, including visitors, must take particular care and use only designated, safe access routes.' } },
+    { media: { type: 'gallery', tall: true, items: [
+        { src: 'img/otwor-1.jpg', cap: { pl: 'Wykop w jezdni', en: 'Excavation in the road' } },
+        { src: 'img/otwor-tunel-1.jpg', cap: { pl: 'Przykryty otwór', en: 'Covered opening' } },
+        { src: 'img/otwor-tunel-2.jpg', cap: { pl: 'Otwory przy torach', en: 'Openings by the tracks' } },
+        { src: 'img/otwor-2.jpg', cap: { pl: 'Wygrodzony wykop', en: 'Fenced excavation' } } ] },
+      title: { pl: 'Otwory i wykopy', en: 'Openings and excavations' },
+      bullets: { pl: ['Trzymaj się z daleka od niezabezpieczonych i oznakowanych otworów oraz wykopów.', 'Nie stawaj na deskach i płytach przykrywających otwory.'], en: ['Keep away from unprotected and marked openings and excavations.', 'Do not step on boards or plates covering openings.'] }, note: true },
+    { media: { type: 'gallery', tall: true, items: [
+        { src: 'img/nierowne-ulica.jpg', cap: { pl: 'Rozkopana jezdnia', en: 'Dug-up road' } },
+        { src: 'img/nierowne-1.jpg', cap: { pl: 'Błoto przy torach', en: 'Mud by the tracks' } },
+        { src: 'img/kable-1.jpg', cap: { pl: 'Krawężniki i gruz', en: 'Kerbs and rubble' } },
+        { src: 'img/tunel-tory-2.jpg', cap: { pl: 'Torowisko w tunelu', en: 'Track bed in the tunnel' } } ] },
+      title: { pl: 'Nierówne podłoże', en: 'Uneven ground' },
+      lead: { pl: 'Uważaj na nierówne, błotniste i śliskie podłoże oraz materiały składowane przy przejściach.', en: 'Watch out for uneven, muddy and slippery ground and for materials stored next to walkways.' } },
+    { media: { type: 'gallery', items: [
+        { src: 'img/rozjazdy.jpg', cap: { pl: 'Rozjazdy w tunelu', en: 'Switches in the tunnel' } },
+        { src: 'img/tunel-szyny.jpg', cap: { pl: 'Szyny w tunelu', en: 'Rails in the tunnel' } } ] },
+      title: { pl: 'Szyny i rozjazdy', en: 'Rails and switches' },
+      lead: { pl: 'W tunelu leżą szyny i rozjazdy – łatwo się o nie potknąć. Patrz pod nogi.', en: 'There are rails and switches in the tunnel – they are easy to trip over. Watch your step.' } },
+    { media: { type: 'gallery', items: [
+        { src: 'img/prety-zbrojeniowe.jpg', cap: { pl: 'Pręty zbrojeniowe', en: 'Reinforcing bars' } },
+        { src: 'img/kable-2.jpg', cap: { pl: 'Odsłonięte kable', en: 'Exposed cables' } },
+        { src: 'img/tunel-materialy.jpg', cap: { pl: 'Rury i przewody przy torach', en: 'Pipes and hoses by the tracks' } } ] },
+      title: { pl: 'Wystające pręty i kable', en: 'Protruding bars and cables' },
+      lead: { pl: 'Uważaj na wystające pręty zbrojeniowe oraz odsłonięte przewody i kable – patrz pod nogi i nad głowę.', en: 'Watch out for protruding reinforcing bars and exposed wires and cables – look down and look up.' } },
+    { media: { type: 'diagram', src: 'img/zakaz-wstepu.jpg', alt: { pl: 'Tablice „Zakaz wstępu – strefa niebezpieczna” na taśmach', en: '“Zakaz wstępu” (No entry – danger zone) signs on barrier tape' } },
+      title: { pl: 'Strefy wygrodzone', en: 'Fenced-off areas' },
+      bullets: { pl: ['Nie wchodź za taśmy i bariery z tablicą „Zakaz wstępu – strefa niebezpieczna”.', 'Bezwzględnie stosuj się do znaków ostrzegawczych, barier i poleceń kierowników robót.'], en: ['Do not cross tapes or barriers marked “Zakaz wstępu – strefa niebezpieczna” (No entry – danger zone).', 'Strictly follow warning signs, barriers and instructions from work supervisors.'] } }
+  ]},
+  { title: { pl: 'Zasady dla gości', en: 'Rules for visitors' }, cards: [
+    { media: { type: 'photo', src: 'img/stacja-budowa.jpg', tag: { pl: 'Stacja', en: 'Station' }, alt: { pl: 'Budowa stacji tramwajowej w tunelu', en: 'Construction of the underground tram station' } },
+      title: { pl: 'Na budowie musisz', en: 'On site you must' },
+      ticks: { pl: ['przebywać z przedstawicielem budowy i ściśle wykonywać jego polecenia,', 'stosować zalecone środki ochrony indywidualnej,', 'korzystać z wyznaczonych dróg dojścia,', 'poinformować przedstawiciela budowy, gdy opuszczasz teren budowy.'], en: ['stay with the site representative and strictly follow their instructions,', 'use the recommended personal protective equipment,', 'use designated access routes,', 'inform the site representative when you leave the site.'] },
+      callout: { pl: 'Gdy zagrożone jest zdrowie lub życie – ostrzeż osoby w niebezpieczeństwie i opuść strefę zagrożenia.', en: 'If health or life is at risk – warn those in danger and leave the area.' }, danger: true },
+    { media: { type: 'photo', src: 'img/tunel-wjazd.jpg', tag: { pl: 'Tunel', en: 'Tunnel' }, alt: { pl: 'Wjazd do tunelu tramwajowego w budowie', en: 'Entrance to the tram tunnel under construction' } },
+      title: { pl: 'Zabronione jest', en: 'It is prohibited to' },
+      crosses: { pl: ['wchodzenie na budowę bez powiadomienia przedstawiciela budowy,', 'poruszanie się po budowie bez opiekuna,', 'lekceważenie poleceń przedstawiciela budowy,', 'niestosowanie zaleconych środków ochrony indywidualnej,', 'palenie tytoniu i jedzenie w miejscach niedozwolonych,', 'wnoszenie alkoholu i materiałów powszechnie uznawanych za niebezpieczne.'], en: ['enter the site without notifying the site representative,', 'move around the site unaccompanied,', "ignore the site representative's instructions,", 'fail to use the recommended personal protective equipment,', 'smoke or eat in prohibited areas,', 'bring alcohol or materials generally considered hazardous onto the site.'] } }
+  ]}
+];
+
+/* ---------- Test (poprawna odpowiedź zawsze pierwsza w danych; kolejność jest losowana) ---------- */
+const QUESTIONS = [
+  { q: { pl: 'Jakie środki ochrony indywidualnej musi mieć każdy gość budowy?', en: 'What personal protective equipment must every site visitor have?' },
+    a: { pl: ['Kask ochronny, kamizelkę odblaskową i obuwie ochronne S3', 'Tylko kamizelkę odblaskową', 'Żadnych, jeśli jest z przedstawicielem budowy'], en: ['A protective helmet, a reflective vest and S3 safety footwear', 'Only a reflective vest', 'None, if accompanied by a site representative'] },
+    x: { pl: 'Kask, kamizelka i obuwie S3 obowiązują każdego gościa – także w towarzystwie przedstawiciela budowy.', en: 'A helmet, a vest and S3 footwear are required for every visitor – even when accompanied.' } },
+  { q: { pl: 'Ogłoszono ewakuację. Co robisz?', en: 'Evacuation has been announced. What do you do?' },
+    a: { pl: ['Natychmiast opuszczam strefę prac i idę na miejsce zbiórki', 'Czekam na przedstawiciela budowy tam, gdzie jestem', 'Wracam po swoje rzeczy, a potem wychodzę'], en: ['I immediately leave the work area and go to the assembly point', 'I wait for the site representative where I am', 'I go back for my belongings, then leave'] },
+    x: { pl: 'Po ogłoszeniu ewakuacji nie czekasz i nie wracasz po rzeczy – od razu idziesz na miejsce zbiórki.', en: 'When evacuation is announced, do not wait or go back for your things – go straight to the assembly point.' } },
+  { q: { pl: 'Jak długo zostajesz na miejscu zbiórki?', en: 'How long do you stay at the assembly point?' },
+    a: { pl: ['Do odwołania ewakuacji', 'Około 5 minut', 'Aż uznam, że jest już bezpiecznie'], en: ['Until the evacuation is called off', 'About 5 minutes', 'Until I decide it is safe'] },
+    x: { pl: 'Zostajesz do odwołania ewakuacji – tylko wtedy wiadomo, że wszyscy są bezpieczni.', en: 'Stay until the evacuation is called off – only then is everyone accounted for.' } },
+  { q: { pl: 'Gdzie jest miejsce zbiórki?', en: 'Where is the assembly point?' },
+    a: { pl: ['Przy wejściu na teren budowy, od strony ul. Bitwy Warszawskiej 1920 r.', 'W tunelu, przy wyjściu ewakuacyjnym nr 2', 'Na przystanku przy Dworcu Zachodnim'], en: ['At the site entrance, on the Bitwy Warszawskiej 1920 r. Street side', 'In the tunnel, at emergency exit no. 2', 'At the bus stop by Warszawa Zachodnia station'] },
+    x: { pl: 'Miejsce zbiórki jest przy wejściu na teren budowy, od strony ul. Bitwy Warszawskiej 1920 r.', en: 'The assembly point is at the site entrance, on the Bitwy Warszawskiej 1920 r. Street side.' } },
+  { q: { pl: 'Na swojej drodze widzisz pracującą koparkę. Co robisz?', en: 'You see a working excavator in your path. What do you do?' },
+    a: { pl: ['Zatrzymuję się w bezpiecznej odległości, nawiązuję kontakt wzrokowy z operatorem i czekam na jego wyraźny sygnał', 'Szybko przechodzę obok – operator na pewno mnie widzi', 'Przechodzę za maszyną, tam jest bezpieczniej'], en: ['I stop at a safe distance, make eye contact with the operator and wait for a clear signal', 'I walk past quickly – the operator surely sees me', 'I walk behind the machine – it is safer there'] },
+    x: { pl: 'Zatrzymaj się, nawiąż kontakt wzrokowy i poczekaj na wyraźny sygnał operatora.', en: "Stop, make eye contact and wait for the operator's clear signal." } },
+  { q: { pl: 'Do której strefy wokół koparki nie wolno Ci wchodzić?', en: 'Which zone around an excavator must you never enter?' },
+    a: { pl: ['Do strefy 2 – bezpośrednio przy maszynie i w zasięgu jej ramienia', 'Do pola widzenia operatora', 'Mogę wejść wszędzie, jeśli mam kask'], en: ['Zone 2 – right next to the machine and within reach of its arm', "The operator's field of view", 'I can enter any zone if I wear a helmet'] },
+    x: { pl: 'Strefa 2 to obszar tuż przy maszynie i w zasięgu jej ramienia – tam nie wchodzisz.', en: 'Zone 2 is right next to the machine and within reach of its arm – never enter it.' } },
+  { q: { pl: 'Czy możesz zakładać, że operator maszyny Cię widzi?', en: 'Can you assume that the machine operator sees you?' },
+    a: { pl: ['Nie – operator może nie widzieć osoby w martwym polu maszyny', 'Tak – maszyna sama się zatrzyma, gdy ktoś jest blisko', 'Tak, jeśli mam na sobie kamizelkę odblaskową'], en: ["No – the operator may not see a person in the machine's blind spot", 'Yes – the machine stops automatically when someone is close', 'Yes, if I am wearing a reflective vest'] },
+    x: { pl: 'Operator może Cię nie widzieć, a maszyna nie zatrzyma się sama.', en: 'The operator may not see you, and the machine will not stop by itself.' } },
+  { q: { pl: 'Którędy możesz się poruszać po budowie?', en: 'How may you move around the construction site?' },
+    a: { pl: ['Tylko wyznaczonymi drogami dojścia, razem z przedstawicielem budowy', 'Najkrótszą drogą, jeśli nikt w pobliżu nie pracuje', 'Dowolnie, jeśli mam środki ochrony indywidualnej'], en: ['Only along designated access routes, together with the site representative', 'By the shortest route, if nobody is working nearby', 'Anywhere, if I wear personal protective equipment'] },
+    x: { pl: 'Poruszasz się tylko wyznaczonymi drogami dojścia i zawsze z przedstawicielem budowy.', en: 'Use designated access routes only, and always with the site representative.' } },
+  { q: { pl: 'Co z poniższych jest zabronione na budowie?', en: 'Which of the following is prohibited on site?' },
+    a: { pl: ['Poruszanie się po budowie bez opiekuna', 'Informowanie opiekuna o wyjściu z budowy', 'Korzystanie z wyznaczonych dróg dojścia'], en: ['Moving around the site unaccompanied', 'Telling the site representative that I am leaving the site', 'Using designated access routes'] },
+    x: { pl: 'Samodzielne poruszanie się po budowie jest zabronione. Pozostałe odpowiedzi to obowiązki gościa.', en: 'Moving around unaccompanied is prohibited. The other answers are things a visitor must do.' } },
+  { q: { pl: 'Zauważasz sytuację, która zagraża zdrowiu lub życiu. Co robisz?', en: 'You notice a situation that puts health or life at risk. What do you do?' },
+    a: { pl: ['Ostrzegam osoby w niebezpieczeństwie i opuszczam strefę zagrożenia', 'Robię zdjęcie i idę dalej', 'Nic – to sprawa kierownika budowy'], en: ['I warn those in danger and leave the area', 'I take a photo and carry on', "Nothing – it is the site manager's job"] },
+    x: { pl: 'Ostrzeż osoby w niebezpieczeństwie i opuść strefę zagrożenia.', en: 'Warn those in danger and leave the area.' } }
+];
+const PASS_MARK = 8;
+
+/* ---------- Kod dostępu ----------
+   Utrudnienie dla przypadkowych osób, a nie zabezpieczenie: w pliku zapisany jest tylko skrót (SHA-256) kodu.
+   Prawdziwą ochronę zapewnia dopiero hasło na serwerze, na którym aplikacja zostanie opublikowana.
+   Kod podaje organizator w zaproszeniu. Wejście z linku: index.html?kod=<kod> */
+const ACCESS_HASH = '9dd0bc27084300bb3fa07844ceb087b5f9d6239e9f554dd86b4b559ca86bc27e';
+const normCode = v => String(v || '').trim().toUpperCase().replace(/\s+/g, '');
+function sha256hex(str) {
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const bytes = new TextEncoder().encode(str), l = bytes.length;
+  const n = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(n); m.set(bytes); m[l] = 0x80;
+  const dv = new DataView(m.buffer); dv.setUint32(n - 4, (l * 8) >>> 0); dv.setUint32(n - 8, Math.floor(l / 0x20000000));
+  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const w = new Uint32Array(64), r = (x, k) => (x >>> k) | (x << (32 - k));
+  for (let i = 0; i < n; i += 64) {
+    for (let t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4);
+    for (let t = 16; t < 64; t++) w[t] = (w[t-16] + (r(w[t-15], 7) ^ r(w[t-15], 18) ^ (w[t-15] >>> 3)) + w[t-7] + (r(w[t-2], 17) ^ r(w[t-2], 19) ^ (w[t-2] >>> 10))) >>> 0;
+    let [a, b, c, d, e, f, g, hh] = H;
+    for (let t = 0; t < 64; t++) {
+      const t1 = (hh + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + w[t]) >>> 0;
+      const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      hh = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H = H.map((v, k) => (v + [a, b, c, d, e, f, g, hh][k]) >>> 0);
+  }
+  return H.map(v => v.toString(16).padStart(8, '0')).join('');
+}
+const codeOk = v => sha256hex(normCode(v)) === ACCESS_HASH;
+function isUnlocked() { try { return sessionStorage.getItem('bhp-dostep') === ACCESS_HASH; } catch (e) { return false; } }
+function setUnlocked() { try { sessionStorage.setItem('bhp-dostep', ACCESS_HASH); } catch (e) {} }
+
+/* ---------- Stan ---------- */
+const state = {
+  lang: 'pl', view: 'gate', gateErr: null, gateFails: 0, gateUntil: 0,
+  person: { name: '', role: '', email: '', rodo: false }, errors: {},
+  mod: 0, card: 0,
+  quiz: null, result: null, declared: false, pass: null
+};
+const $ = (s, el = document) => el.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const t = () => T[state.lang];
+const L = o => (o && typeof o === 'object' && !Array.isArray(o) && ('pl' in o)) ? o[state.lang] : o;
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+/* ---------- Pasek postępu ---------- */
+function renderBand() {
+  const band = $('#band');
+  const inFlow = ['module', 'quiz', 'result', 'pass'].includes(state.view);
+  band.hidden = !inFlow;
+  if (!inFlow) return;
+  const segs = [];
+  for (let i = 0; i < MODULES.length; i++) {
+    let w = 0;
+    if (state.view !== 'module' || i < state.mod) w = 100;
+    else if (i === state.mod) w = Math.round(((state.card + 1) / MODULES[i].cards.length) * 100);
+    segs.push(`<div class="band-seg"><i style="width:${w}%"></i></div>`);
+  }
+  let qw = 0;
+  if (state.view === 'quiz') qw = Math.round((state.quiz.idx / QUESTIONS.length) * 100);
+  if (state.view === 'result' || state.view === 'pass') qw = 100;
+  segs.push(`<div class="band-seg"><i style="width:${qw}%"></i></div>`);
+  $('#band-row').innerHTML = segs.join('');
+  let left = '', right = '';
+  if (state.view === 'module') { left = `<b>${esc(t().moduleOf(state.mod + 1, MODULES.length))}</b> · ${esc(L(MODULES[state.mod].title))}`; right = `${state.card + 1}/${MODULES[state.mod].cards.length}`; }
+  else { left = `<b>${esc(t().bandTest)}</b>`; right = state.view === 'quiz' ? `${state.quiz.idx + 1}/${QUESTIONS.length}` : ''; }
+  $('#band-label').innerHTML = `<span>${left}</span><span>${right}</span>`;
+}
+
+/* ---------- Ekrany ---------- */
+function viewGate() {
+  const x = t(), locked = state.gateUntil && Date.now() < state.gateUntil;
+  return `<section class="screen">
+    <div class="hero">
+      <img src="img/tunel-wjazd.jpg" alt="">
+      <img class="hero-logo" src="img/logo-tw-full.png" alt="Tramwaje Warszawskie" onerror="this.remove()">
+      <div class="hero-in pad">
+        <p class="kicker">${esc(x.gateKicker)}</p>
+        <h1 data-focus tabindex="-1">${esc(x.gateTitle)}</h1>
+        <p>${esc(x.gateSub)}</p>
+      </div>
+    </div>
+    <form id="gate" class="pad section stack" novalidate>
+      <div class="field"><label for="f-code">${esc(x.gateLabel)}</label>
+        <input type="text" id="f-code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-invalid="${!!state.gateErr}">
+        <span class="hint">${esc(x.gateHint)}</span>
+        ${state.gateErr ? `<span class="err" role="alert">${esc(state.gateErr === 'wait' ? x.gateWait : x.gateErr)}</span>` : ''}
+      </div>
+    </form>
+    <div class="actions"><button class="btn btn-primary" type="submit" form="gate" ${locked ? 'disabled' : ''}>${esc(x.gateBtn)} ${ICON.arrowR}</button></div>
+  </section>`;
+}
+function viewStart() {
+  const x = t();
+  return `<section class="screen">
+    <div class="hero">
+      <img src="img/budowa-z-lotu.jpg" alt="">
+      <img class="hero-logo" src="img/logo-tw-full.png" alt="Tramwaje Warszawskie" onerror="this.remove()">
+      <div class="hero-in pad">
+        <p class="kicker">${esc(x.kicker)}</p>
+        <h1 data-focus tabindex="-1">${esc(x.heroTitle)}</h1>
+        <p>${esc(x.heroSub)}</p>
+      </div>
+    </div>
+    <div class="pad section stack-lg">
+      <div class="chips">
+        <span class="chip">${ICON.clock}${esc(x.meta[0])}</span>
+        <span class="chip">${ICON.layers}${esc(x.meta[1])}</span>
+        <span class="chip">${ICON.check}${esc(x.meta[2])}</span>
+      </div>
+      <div class="stack">
+        <h3>${esc(x.chooseLang)}</h3>
+        <div class="seg">
+          <button type="button" data-act="lang" data-lang="pl" aria-pressed="${state.lang === 'pl'}">${ICON.flagPL}<span>${esc(x.plName)}<small>${esc(x.plSub)}</small></span></button>
+          <button type="button" data-act="lang" data-lang="en" aria-pressed="${state.lang === 'en'}">${ICON.flagEN}<span>${esc(x.enName)}<small>${esc(x.enSub)}</small></span></button>
+        </div>
+      </div>
+      <div class="stack">
+        <h3>${esc(x.howTitle)}</h3>
+        <ol class="steps">${x.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      </div>
+      <div class="partners">
+        <p class="note">${esc(x.partnersLabel)}</p>
+        <div class="partner-logos"><img src="img/logo-zue.png" alt="Grupa ZUE"><img src="img/logo-fabe.png" alt="FABE Polska"></div>
+      </div>
+      <p class="note">${esc(x.protoFoot)}</p>
+    </div>
+    <div class="actions"><button class="btn btn-primary" type="button" data-act="toDetails">${esc(x.start)} ${ICON.arrowR}</button></div>
+  </section>`;
+}
+
+function viewDetails() {
+  const x = t(), p = state.person, e = state.errors;
+  return `<section class="screen">
+    <form id="details" class="pad section stack-lg" novalidate>
+      <div class="stack" style="gap:8px">
+        <p class="kicker" style="color:var(--brand)">${esc(x.detailsKicker)}</p>
+        <h2 data-focus tabindex="-1">${esc(x.detailsTitle)}</h2>
+        <p class="muted">${esc(x.detailsSub)}</p>
+      </div>
+      <div class="field"><label for="f-name">${esc(x.fName)}</label>
+        <input type="text" id="f-name" autocomplete="name" value="${esc(p.name)}" aria-invalid="${!!e.name}">
+        ${e.name ? `<span class="err">${esc(x.errName)}</span>` : ''}</div>
+      <div class="field"><label for="f-role">${esc(x.fRole)}</label>
+        <input type="text" id="f-role" autocomplete="organization-title" value="${esc(p.role)}" aria-invalid="${!!e.role}">
+        ${e.role ? `<span class="err">${esc(x.errRole)}</span>` : ''}</div>
+      <div class="field"><label for="f-email">${esc(x.fEmail)}</label>
+        <input type="email" id="f-email" autocomplete="email" inputmode="email" value="${esc(p.email)}" aria-invalid="${!!e.email}">
+        <span class="hint">${esc(x.fEmailHint)}</span>
+        ${e.email ? `<span class="err">${esc(x.errEmail)}</span>` : ''}</div>
+      <details class="rodo"><summary>${esc(x.rodoShow)}</summary><p class="rodo-title">${esc(x.rodoTitle)}</p><ol class="rodo-list">${x.rodoItems.map(i => `<li>${esc(i)}</li>`).join('')}</ol><p class="rodo-foot">${esc(x.rodoFoot)}</p></details>
+      <label class="check"><input type="checkbox" id="f-rodo" ${p.rodo ? 'checked' : ''}><span>${esc(x.rodoCheck)}</span></label>
+      ${e.rodo ? `<span class="err">${esc(x.errRodo)}</span>` : ''}
+    </form>
+    <div class="actions">
+      <button class="btn btn-ghost" type="button" data-act="toStart" aria-label="${esc(x.back)}">${ICON.arrowL}</button>
+      <button class="btn btn-primary" type="submit" form="details">${esc(x.next)} ${ICON.arrowR}</button>
+    </div>
+  </section>`;
+}
+
+function mediaHTML(m) {
+  const x = t();
+  if (m.type === 'photo' || m.type === 'diagram') {
+    return `<div class="media ${m.type}">
+      <img src="${m.src}" alt="${esc(L(m.alt))}" data-zoom="${m.src}">
+      ${m.tag ? `<span class="tag">${esc(L(m.tag))}</span>` : ''}
+      <button class="zoom" type="button" data-zoom="${m.src}">${ICON.zoom}${esc(x.zoom)}</button>
+    </div>`;
+  }
+  if (m.type === 'gallery') {
+    return `<div class="gallery ${m.tall ? 'tall' : ''} ${m.contain ? 'contain' : ''}">${m.items.map(it => `<figure data-zoom="${it.src}"><img src="${it.src}" alt="${esc(L(it.cap))}" loading="lazy"><figcaption>${esc(L(it.cap))}</figcaption></figure>`).join('')}</div>`;
+  }
+  if (m.type === 'ppe') {
+    const n = state.lang === 'pl' ? ['Kask ochronny', 'Kamizelka odblaskowa', 'Obuwie ochronne S3'] : ['Protective helmet', 'Reflective vest', 'S3 safety footwear'];
+    return `<div class="media"><div class="ppe"><div>${ICON.helmet}${n[0]}</div><div>${ICON.vest}${n[1]}</div><div>${ICON.boot}${n[2]}</div></div></div>`;
+  }
+  if (m.type === 'evac') {
+    const s = state.lang === 'pl' ? ['Natychmiast opuść strefę prac.', 'Idź na miejsce zbiórki przy wejściu na budowę.', 'Zostań tam do odwołania ewakuacji.'] : ['Leave the work area immediately.', 'Go to the assembly point at the site entrance.', 'Stay there until the evacuation is called off.'];
+    return `<div class="media"><div class="evac">${ICON.assembly}<ol class="seq">${s.map(v => `<li>${esc(v)}</li>`).join('')}</ol></div></div>`;
+  }
+  return '';
+}
+
+function viewModule() {
+  const x = t(), m = MODULES[state.mod], c = m.cards[state.card];
+  const lastCard = state.card === m.cards.length - 1, lastMod = state.mod === MODULES.length - 1;
+  const nextLabel = !lastCard ? x.next : (lastMod ? x.toTest : x.nextModule);
+  const list = (arr, cls) => arr ? `<ul class="bullets ${cls || ''}">${L(arr).map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : '';
+  return `<section class="screen story">
+    <div class="card-anim" id="card">
+      ${mediaHTML(c.media)}
+      <div class="pad card-body">
+        <div class="card-meta"><div class="dots" aria-hidden="true">${m.cards.map((_, i) => `<i class="${i === state.card ? 'on' : ''}"></i>`).join('')}</div></div>
+        <h2 data-focus tabindex="-1">${esc(L(c.title))}</h2>
+        ${c.lead ? `<p class="lead">${esc(L(c.lead))}</p>` : ''}
+        ${list(c.bullets)}${list(c.ticks, 'ticks')}${list(c.crosses, 'crosses')}
+        ${c.zones ? `<div class="zones">${c.zones.map(z => `<div class="zone" style="--c:${z.c}"><span><b>${esc(L(z.t))}</b>${esc(L(z.d))}</span></div>`).join('')}</div>` : ''}
+        ${c.callout ? `<div class="callout ${c.danger ? 'danger' : ''}">${esc(L(c.callout))}</div>` : ''}
+        ${c.extra ? `<p class="note">${esc(L(c.extra))}</p>` : ''}
+        ${c.note ? `<p class="note">${esc(x.photoNote)}</p>` : ''}
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" type="button" data-act="prev" aria-label="${esc(x.back)}">${ICON.arrowL}</button>
+      <button class="btn btn-primary" type="button" data-act="next">${esc(nextLabel)} ${ICON.arrowR}</button>
+    </div>
+  </section>`;
+}
+
+function startQuiz() {
+  state.quiz = { idx: 0, order: shuffle(QUESTIONS.map((_, i) => i)), perms: QUESTIONS.map(q => shuffle([0, 1, 2])), answers: {} };
+  state.result = null; state.declared = false;
+  state.view = 'quiz';
+}
+
+function viewQuiz() {
+  const x = t(), z = state.quiz, qi = z.order[z.idx], q = QUESTIONS[qi], picked = z.answers[qi];
+  const answered = picked !== undefined;
+  const opts = z.perms[qi].map((orig, i) => {
+    let cls = '';
+    if (answered) cls = orig === 0 ? 'is-ok' : (orig === picked ? 'is-bad' : 'dim');
+    return `<button type="button" class="opt ${cls}" data-act="answer" data-o="${orig}" ${answered ? 'disabled' : ''}><span class="k">${'ABC'[i]}</span><span>${esc(L(q.a)[orig])}</span></button>`;
+  }).join('');
+  const fb = answered ? `<div class="fb ${picked === 0 ? 'ok' : 'bad'}" role="status"><b>${esc(picked === 0 ? x.ok : x.bad)}</b><span>${esc(L(q.x))}</span></div>` : '';
+  const last = z.idx === QUESTIONS.length - 1;
+  return `<section class="screen">
+    <div class="pad section stack-lg">
+      <div class="stack" style="gap:10px">
+        <p class="kicker" style="color:var(--brand)">${esc(x.qOf(z.idx + 1, QUESTIONS.length))}</p>
+        <p class="q-title" data-focus tabindex="-1">${esc(L(q.q))}</p>
+      </div>
+      <div class="opts">${opts}</div>
+      ${fb}
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" type="button" data-act="nextQ" id="nextQ" ${answered ? '' : 'disabled'}>${esc(last ? x.seeResult : x.next)} ${ICON.arrowR}</button>
+    </div>
+  </section>`;
+}
+
+function viewResult() {
+  const x = t(), r = state.result, pass = r.score >= PASS_MARK;
+  const C = 2 * Math.PI * 70, frac = r.score / QUESTIONS.length;
+  const ring = `<div class="ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="80" cy="80" r="70" fill="none" stroke="${pass ? 'var(--ok)' : 'var(--bad)'}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - frac)).toFixed(1)}"/></svg><div class="num"><b>${r.score}</b><span>${esc(x.of)} ${QUESTIONS.length}</span></div></div>`;
+  if (!pass) {
+    return `<section class="screen"><div class="pad section stack-lg center">
+      ${ring}
+      <div class="stack" style="gap:8px"><h2 data-focus tabindex="-1">${esc(x.failTitle)}</h2><p class="muted">${esc(x.correctOf(r.score, QUESTIONS.length))}. ${esc(x.need)}</p></div>
+    </div>
+    <div class="actions"><button class="btn btn-ghost" type="button" data-act="review">${esc(x.review)}</button><button class="btn btn-primary" type="button" data-act="retry">${esc(x.retry)}</button></div></section>`;
+  }
+  return `<section class="screen"><div class="pad section stack-lg">
+      <div class="center stack">${ring}<h2 data-focus tabindex="-1">${esc(x.passTitle)}</h2><p class="muted">${esc(x.correctOf(r.score, QUESTIONS.length))}</p></div>
+      <div class="stack" style="gap:10px">
+        <h3>${esc(x.declTitle)}</h3>
+        <label class="check"><input type="checkbox" id="f-decl" ${state.declared ? 'checked' : ''}><span>${esc(x.declText)}</span></label>
+      </div>
+    </div>
+    <div class="actions"><button class="btn btn-primary" type="button" data-act="getPass" id="getPass" ${state.declared ? '' : 'disabled'}>${esc(x.getPass)} ${ICON.arrowR}</button></div></section>`;
+}
+
+function viewPass() {
+  const x = t(), p = state.pass;
+  const dt = new Date(p.at).toLocaleString(state.lang === 'pl' ? 'pl-PL' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  return `<section class="screen"><div class="pad section stack-lg">
+      <article class="pass" aria-labelledby="pass-name">
+        <div class="pass-top"><p class="kicker">${esc(x.passKicker)}</p><h2 data-focus tabindex="-1">${ICON.badge}${esc(x.passTitleCard)}</h2></div>
+        <div class="pass-body">
+          <div class="pass-name" id="pass-name">${esc(p.name)}</div>
+          <dl class="kv">
+            <div style="grid-column:1/-1"><dt>${esc(x.lRole)}</dt><dd>${esc(p.role)}</dd></div>
+            <div><dt>${esc(x.lDate)}</dt><dd>${esc(dt)}</dd></div>
+            <div><dt>${esc(x.lScore)}</dt><dd>${p.score}/${QUESTIONS.length}</dd></div>
+            <div style="grid-column:1/-1"><dt>${esc(x.lNo)}</dt><dd class="mono">${esc(p.no)}</dd></div>
+          </dl>
+          <p class="live"><i aria-hidden="true"></i><span>${esc(x.liveNote)}</span></p>
+          <div class="pass-logos"><img src="img/logo-tw.svg" alt="Tramwaje Warszawskie"><img src="img/logo-zue.png" alt="Grupa ZUE"><img src="img/logo-fabe.png" alt="FABE Polska"></div>
+        </div>
+      </article>
+      <p class="proto">${esc(x.protoNote)}</p>
+    </div>
+    <div class="actions"><button class="btn btn-primary" type="button" data-act="finish">${esc(x.finish)}</button></div></section>`;
+}
+
+/* ---------- Render ---------- */
+function render(focus = true) {
+  document.documentElement.lang = state.lang;
+  const x = t();
+  $('#t-brand').textContent = x.brand; $('#t-sub').textContent = x.sub;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+  $('#lb-close').textContent = x.close;
+  const views = { gate: viewGate, start: viewStart, details: viewDetails, module: viewModule, quiz: viewQuiz, result: viewResult, pass: viewPass };
+  $('#main').classList.toggle('still', !focus);
+  $('#main').innerHTML = views[state.view]();
+  renderBand();
+  if (focus) { window.scrollTo({ top: 0 }); $('#app').scrollTop = 0; const f = $('[data-focus]'); if (f) f.focus({ preventScroll: true }); }
+}
+
+/* ---------- Nawigacja ---------- */
+function go(view) { state.view = view; render(); }
+function nextCard() {
+  const m = MODULES[state.mod];
+  if (state.card < m.cards.length - 1) state.card++;
+  else if (state.mod < MODULES.length - 1) { state.mod++; state.card = 0; }
+  else { startQuiz(); }
+  render();
+}
+function prevCard() {
+  if (state.card > 0) state.card--;
+  else if (state.mod > 0) { state.mod--; state.card = MODULES[state.mod].cards.length - 1; }
+  else { state.view = 'details'; }
+  render();
+}
+function newNumber(d) {
+  const p = n => String(n).padStart(2, '0');
+  const abc = 'ABCDEFGHJKLMNPRSTUVWXYZ23456789'; let s = '';
+  const r = new Uint32Array(4); crypto.getRandomValues(r); r.forEach(n => s += abc[n % abc.length]);
+  return `BHP-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${s}`;
+}
+
+const ACT = {
+  lang: b => { state.lang = b.dataset.lang; render(false); },
+  toStart: () => go('start'),
+  toDetails: () => go('details'),
+  next: nextCard,
+  prev: prevCard,
+  answer: b => {
+    const z = state.quiz, qi = z.order[z.idx];
+    if (z.answers[qi] !== undefined) return;
+    z.answers[qi] = Number(b.dataset.o);
+    render(false);
+    const n = $('#nextQ'); if (n) n.focus();
+  },
+  nextQ: () => {
+    const z = state.quiz;
+    if (z.idx < QUESTIONS.length - 1) { z.idx++; render(); return; }
+    const score = Object.values(z.answers).filter(v => v === 0).length;
+    state.result = { score }; go('result');
+  },
+  retry: () => { startQuiz(); render(); },
+  review: () => { state.mod = 0; state.card = 0; go('module'); },
+  getPass: () => {
+    if (!state.declared) return;
+    const at = new Date();
+    state.pass = { ...state.person, score: state.result.score, at: at.toISOString(), no: newNumber(at) };
+    go('pass');
+  },
+  finish: () => {
+    state.person = { name: '', role: '', email: '', rodo: false }; state.errors = {};
+    state.mod = 0; state.card = 0; state.quiz = null; state.result = null; state.pass = null; state.declared = false;
+    go('start');
+  }
+};
+
+document.addEventListener('click', e => {
+  const z = e.target.closest('[data-zoom]');
+  if (z) { openLightbox(z.dataset.zoom); return; }
+  const b = e.target.closest('[data-act], .lang button');
+  if (!b) return;
+  if (b.matches('.lang button')) { state.lang = b.dataset.lang; render(false); return; }
+  const fn = ACT[b.dataset.act]; if (fn) fn(b, e);
+});
+document.addEventListener('input', e => {
+  const id = e.target.id, p = state.person;
+  if (id === 'f-name') p.name = e.target.value;
+  if (id === 'f-role') p.role = e.target.value;
+  if (id === 'f-email') p.email = e.target.value;
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'f-rodo') state.person.rodo = e.target.checked;
+  if (e.target.id === 'f-decl') { state.declared = e.target.checked; const b = $('#getPass'); if (b) b.disabled = !state.declared; }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'gate') return;
+  e.preventDefault();
+  if (state.gateUntil && Date.now() < state.gateUntil) { state.gateErr = 'wait'; render(false); return; }
+  if (codeOk($('#f-code').value)) { setUnlocked(); state.gateErr = null; state.gateFails = 0; go('start'); return; }
+  state.gateFails++; state.gateErr = 'bad';
+  if (state.gateFails >= 5) {
+    state.gateFails = 0; state.gateErr = 'wait'; state.gateUntil = Date.now() + 30000;
+    setTimeout(() => { state.gateErr = null; if (state.view === 'gate') render(false); }, 30000);
+  }
+  render(false); const f = $('#f-code'); if (f) f.focus();
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'details') return;
+  e.preventDefault();
+  const p = state.person, er = {};
+  if (p.name.trim().length < 3) er.name = true;
+  if (!p.role.trim()) er.role = true;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email.trim())) er.email = true;
+  if (!p.rodo) er.rodo = true;
+  state.errors = er;
+  if (Object.keys(er).length) { render(false); const f = $('[aria-invalid="true"]') || $('#f-rodo'); if (f) f.focus(); return; }
+  state.mod = 0; state.card = 0; go('module');
+});
+
+/* Gesty i klawiatura w modułach */
+let touchX = null;
+document.addEventListener('touchstart', e => { if (state.view === 'module' && e.target.closest('#card') && !e.target.closest('.gallery')) touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 60) (dx < 0 ? nextCard : prevCard)();
+});
+document.addEventListener('keydown', e => {
+  if (!$('#lightbox').hidden) { if (e.key === 'Escape') closeLightbox(); return; }
+  if (state.view !== 'module' || e.target.matches('input, textarea')) return;
+  if (e.key === 'ArrowRight') nextCard();
+  if (e.key === 'ArrowLeft') prevCard();
+});
+
+/* Podgląd zdjęć */
+let lastFocus = null;
+function openLightbox(src) { lastFocus = document.activeElement; $('#lb-img').src = src; $('#lightbox').hidden = false; $('#lb-close').focus(); }
+function closeLightbox() { $('#lightbox').hidden = true; $('#lb-img').removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+$('#lb-close').addEventListener('click', closeLightbox);
+$('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
+
+/* Logo TW: jeśli w folderze img jest plik logo-tw.svg albo logo-tw.png, pokazujemy go zamiast znaku „BHP” */
+(function loadLogo() {
+  const cands = ['img/logo-tw.svg', 'img/logo-tw.png'];
+  let i = 0;
+  const tryNext = () => {
+    if (i >= cands.length) return;
+    const src = cands[i++], probe = new Image();
+    probe.onload = () => { const el = $('#logo'); el.src = src; el.hidden = false; $('#mark').hidden = true; };
+    probe.onerror = tryNext;
+    probe.src = src;
+  };
+  tryNext();
+})();
+
+/* Kod z linku (np. z kodu QR w zaproszeniu) albo wcześniejsze odblokowanie w tej sesji */
+(function initAccess() {
+  const q = new URLSearchParams(location.search).get('kod') || (location.hash.match(/kod=([^&]+)/) || [])[1];
+  if (q && codeOk(decodeURIComponent(q))) setUnlocked();
+  if (q) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  state.view = isUnlocked() ? 'start' : 'gate';
+})();
+
+/* Język przeglądarki jako domyślny */
+if ((navigator.language || '').toLowerCase().startsWith('en')) state.lang = 'en';
+render(false);
+</script>
+</body>
+</html>
