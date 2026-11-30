@@ -274,11 +274,9 @@ details.rodo p { margin-top: 8px; }
 .pass-logos { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line); }
 .pass-logos img { height: 34px; width: auto; max-width: 30%; object-fit: contain; background: #fff; border-radius: 6px; }
 .proto { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
-.reg-frame { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; height: 70vh; min-height: 460px; }
-.reg-frame iframe { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border: 0; }
-.reg-frame .reg-loading { position: absolute; inset: 0; display: grid; place-items: center; color: #5B6470; font-size: 15px; }
-.reg-alt { font-size: 14px; color: var(--muted); margin: 0; }
-.reg-alt a { color: var(--brand); font-weight: 700; }
+.save-err { border-radius: 12px; padding: 12px 14px; background: var(--bad-soft); color: var(--bad); font-weight: 600; font-size: 15px; }
+.saved { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; color: var(--ok); font-size: 15px; }
+.saved svg { width: 20px; height: 20px; flex-shrink: 0; }
 
 /* Lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(6,9,13,.94); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); }
@@ -406,12 +404,11 @@ const T = {
     passTitle: 'Test zaliczony', failTitle: 'Jeszcze nie tym razem', of: 'z', correctOf: (s, n) => `${s} z ${n} poprawnych odpowiedzi`,
     need: 'Do zaliczenia potrzebujesz co najmniej 8 poprawnych odpowiedzi.', retry: 'Rozwiąż test ponownie', review: 'Wróć do modułów',
     declTitle: 'Oświadczenie', declText: 'Oświadczam, że zapoznałem/zapoznałam się z instruktażem BHP, znam przedstawione zasady i zobowiązuję się ich przestrzegać podczas pobytu na budowie.',
-    getPass: 'Dalej: zapis w rejestrze', passKicker: 'Potwierdzenie instruktażu BHP', passTitleCard: 'Instruktaż zaliczony',
+    getPass: 'Zapisz i pokaż potwierdzenie', saving: 'Zapisuję wynik…', passKicker: 'Potwierdzenie instruktażu BHP', passTitleCard: 'Instruktaż zaliczony',
     lCompany: 'Firma', lRole: 'Stanowisko', lDate: 'Data i godzina', lScore: 'Wynik', lNo: 'Numer', none: '—',
     liveNote: 'Ekran na żywo – pokaż go przedstawicielowi budowy przed wejściem na teren budowy.',
-    regKicker: 'Ostatni krok', regTitle: 'Zapisz się w rejestrze', regText: 'Twoje dane i wynik są już wpisane w formularzu. Niczego nie zmieniaj – przewiń do końca i kliknij „Prześlij”. Zmienione dane nie przejdą weryfikacji w rejestrze.',
-    regFrame: 'Formularz rejestru instruktażu BHP', regLoading: 'Ładowanie formularza…', regFallback: 'Formularz się nie wyświetla?', regOpen: 'Otwórz go w nowej karcie',
-    regDone: 'Wysłane – pokaż potwierdzenie', regBack: 'Formularz rejestru nie został wysłany?', regBackLink: 'Wróć do niego', sideReg: 'Rejestr',
+    saveNote: 'Wynik zapiszemy w rejestrze budowy razem z Twoimi danymi.', savedNote: 'Zapisano w rejestrze budowy',
+    saveErr: { net: 'Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.', kod: 'Kod dostępu nie został przyjęty. Odśwież stronę i wpisz kod z zaproszenia.', limit: 'Za dużo prób zapisu z tego adresu e-mail. Spróbuj ponownie za kilka minut.', niezaliczony: 'Serwer nie potwierdził zaliczenia testu. Rozwiąż test ponownie.', dane: 'Serwer nie przyjął Twoich danych. Wróć do początku i sprawdź je.', inny: 'Nie udało się zapisać wyniku. Spróbuj ponownie za chwilę.' },
     finish: 'Zakończ', photoNote: 'Zdjęcia są przykładowe – pokazują typowe zagrożenia, a nie aktualny stan budowy.', bandTest: 'Test wiedzy', sideTitle: 'Twój postęp', sidePass: 'Potwierdzenie', sideCard: (i, n) => `Karta ${i} z ${n}`, sideDone: 'Ukończony', sideBack: 'Wróć do modułu'
   },
   en: {
@@ -437,12 +434,11 @@ const T = {
     passTitle: 'Test passed', failTitle: 'Not this time', of: 'of', correctOf: (s, n) => `${s} of ${n} correct answers`,
     need: 'You need at least 8 correct answers to pass.', retry: 'Retake the test', review: 'Back to the modules',
     declTitle: 'Declaration', declText: 'I declare that I have completed the OHS induction, understand the rules presented and undertake to follow them while on the construction site.',
-    getPass: 'Next: sign the register', passKicker: 'OHS induction confirmation', passTitleCard: 'Induction passed',
+    getPass: 'Save and show my confirmation', saving: 'Saving your result…', passKicker: 'OHS induction confirmation', passTitleCard: 'Induction passed',
     lCompany: 'Company', lRole: 'Job title', lDate: 'Date and time', lScore: 'Score', lNo: 'Number', none: '—',
     liveNote: 'Live screen – show it to the site representative before entering the site.',
-    regKicker: 'Last step', regTitle: 'Sign the register', regText: 'Your details and score are already filled in. Do not change anything – scroll to the end and click “Submit”. Changed details will fail verification in the register.',
-    regFrame: 'OHS induction register form', regLoading: 'Loading the form…', regFallback: 'Form not showing?', regOpen: 'Open it in a new tab',
-    regDone: 'Submitted – show my confirmation', regBack: 'Haven’t submitted the register form?', regBackLink: 'Go back to it', sideReg: 'Register',
+    saveNote: 'We will save your result and details in the site register.', savedNote: 'Saved in the site register',
+    saveErr: { net: 'Cannot reach the server. Check your internet connection and try again.', kod: 'The access code was not accepted. Reload the page and enter the code from your invitation.', limit: 'Too many attempts from this e-mail address. Try again in a few minutes.', niezaliczony: 'The server did not confirm that you passed. Please retake the test.', dane: 'The server did not accept your details. Go back to the start and check them.', inny: 'Your result could not be saved. Please try again in a moment.' },
     finish: 'Finish', photoNote: 'The photos are examples of typical hazards and do not show the current state of the site.', bandTest: 'Knowledge test', sideTitle: 'Your progress', sidePass: 'Confirmation', sideCard: (i, n) => `Card ${i} of ${n}`, sideDone: 'Completed', sideBack: 'Back to module'
   }
 };
@@ -631,8 +627,9 @@ function sha256hex(str) {
   return H.map(v => v.toString(16).padStart(8, '0')).join('');
 }
 const codeOk = v => sha256hex(normCode(v)) === ACCESS_HASH;
-function isUnlocked() { try { return sessionStorage.getItem('bhp-dostep') === ACCESS_HASH; } catch (e) { return false; } }
-function setUnlocked() { try { sessionStorage.setItem('bhp-dostep', ACCESS_HASH); } catch (e) {} }
+function isUnlocked() { try { return sessionStorage.getItem('bhp-dostep') === ACCESS_HASH && !!sessionStorage.getItem('bhp-kod'); } catch (e) { return false; } }
+function setUnlocked(code) { state.code = normCode(code); try { sessionStorage.setItem('bhp-dostep', ACCESS_HASH); sessionStorage.setItem('bhp-kod', state.code); } catch (e) {} }
+function getCode() { if (state.code) return state.code; try { return sessionStorage.getItem('bhp-kod') || ''; } catch (e) { return ''; } }
 
 /* ---------- Stan ---------- */
 const state = {
@@ -650,7 +647,7 @@ const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i-
 /* ---------- Pasek postępu ---------- */
 function renderBand() {
   const band = $('#band');
-  const inFlow = ['module', 'quiz', 'result', 'reg', 'pass'].includes(state.view);
+  const inFlow = ['module', 'quiz', 'result', 'pass'].includes(state.view);
   band.hidden = !inFlow;
   if (!inFlow) return;
   const segs = [];
@@ -662,12 +659,12 @@ function renderBand() {
   }
   let qw = 0;
   if (state.view === 'quiz') qw = Math.round((state.quiz.idx / QUESTIONS.length) * 100);
-  if (['result', 'reg', 'pass'].includes(state.view)) qw = 100;
+  if (['result', 'pass'].includes(state.view)) qw = 100;
   segs.push(`<div class="band-seg"><i style="width:${qw}%"></i></div>`);
   $('#band-row').innerHTML = segs.join('');
   let left = '', right = '';
   if (state.view === 'module') { left = `<b>${esc(t().moduleOf(state.mod + 1, MODULES.length))}</b> · ${esc(L(MODULES[state.mod].title))}`; right = `${state.card + 1}/${MODULES[state.mod].cards.length}`; }
-  else { left = `<b>${esc(state.view === 'reg' ? t().sideReg : state.view === 'pass' ? t().sidePass : t().bandTest)}</b>`; right = state.view === 'quiz' ? `${state.quiz.idx + 1}/${QUESTIONS.length}` : ''; }
+  else { left = `<b>${esc(state.view === 'pass' ? t().sidePass : t().bandTest)}</b>`; right = state.view === 'quiz' ? `${state.quiz.idx + 1}/${QUESTIONS.length}` : ''; }
   $('#band-label').innerHTML = `<span>${left}</span><span>${right}</span>`;
 }
 
@@ -868,10 +865,12 @@ function viewResult() {
       <div class="center stack">${ring}<h2 data-focus tabindex="-1">${esc(x.passTitle)}</h2><p class="muted">${esc(x.correctOf(r.score, QUESTIONS.length))}</p></div>
       <div class="stack" style="gap:10px">
         <h3>${esc(x.declTitle)}</h3>
-        <label class="check"><input type="checkbox" id="f-decl" ${state.declared ? 'checked' : ''}><span>${esc(x.declText)}</span></label>
+        <label class="check"><input type="checkbox" id="f-decl" ${state.declared ? 'checked' : ''} ${state.saving ? 'disabled' : ''}><span>${esc(x.declText)}</span></label>
+        <p class="note">${esc(x.saveNote)}</p>
       </div>
+      ${state.saveErr ? `<p class="save-err" role="alert">${esc(x.saveErr[state.saveErr] || x.saveErr.inny)}</p>` : ''}
     </div>
-    <div class="actions"><button class="btn btn-primary" type="button" data-act="getPass" id="getPass" ${state.declared ? '' : 'disabled'}>${esc(x.getPass)} ${ICON.arrowR}</button></div></section>`;
+    <div class="actions"><button class="btn btn-primary" type="button" data-act="getPass" id="getPass" ${state.declared && !state.saving ? '' : 'disabled'}>${esc(state.saving ? x.saving : x.getPass)} ${state.saving ? '' : ICON.arrowR}</button></div></section>`;
 }
 
 function viewPass() {
@@ -886,32 +885,16 @@ function viewPass() {
             <div><dt>${esc(x.lCompany)}</dt><dd>${esc(p.company)}</dd></div>
             <div><dt>${esc(x.lRole)}</dt><dd>${esc(p.role)}</dd></div>
             <div><dt>${esc(x.lDate)}</dt><dd>${esc(dt)}</dd></div>
-            <div><dt>${esc(x.lScore)}</dt><dd>${p.score}/${QUESTIONS.length}</dd></div>
+            <div><dt>${esc(x.lScore)}</dt><dd>${p.score}/${p.max}</dd></div>
             <div style="grid-column:1/-1"><dt>${esc(x.lNo)}</dt><dd class="mono">${esc(p.no)}</dd></div>
           </dl>
           <p class="live"><i aria-hidden="true"></i><span>${esc(x.liveNote)}</span></p>
           <div class="pass-logos"><img src="img/logo-tw.svg" alt="Tramwaje Warszawskie"><img src="img/logo-zue.png" alt="Grupa ZUE"><img src="img/logo-fabe.png" alt="FABE Polska"></div>
         </div>
       </article>
-      <p class="reg-alt">${esc(x.regBack)} <a href="#" data-act="toReg">${esc(x.regBackLink)}</a></p>
+      <p class="saved">${ICON.check}${esc(x.savedNote)}</p>
     </div>
     <div class="actions"><button class="btn btn-primary" type="button" data-act="finish">${esc(x.finish)}</button></div></section>`;
-}
-
-/* Rejestr: formularz Forms wbudowany w aplikację, z wpisanymi danymi */
-function viewReg() {
-  const x = t(), p = state.pass;
-  return `<section class="screen narrow"><div class="pad section stack-lg">
-      <div class="stack" style="gap:8px">
-        <p class="kicker" style="color:var(--brand)">${esc(x.regKicker)}</p>
-        <h2 data-focus tabindex="-1">${esc(x.regTitle)}</h2>
-        <p class="muted">${esc(x.regText)}</p>
-      </div>
-      <div class="reg-frame"><p class="reg-loading">${esc(x.regLoading)}</p>
-        <iframe src="${esc(regLink(p, true))}" title="${esc(x.regFrame)}" loading="eager" referrerpolicy="no-referrer"></iframe></div>
-      <p class="reg-alt">${esc(x.regFallback)} <a href="${esc(regLink(p))}" target="_blank" rel="noopener">${esc(x.regOpen)}</a></p>
-    </div>
-    <div class="actions"><button class="btn btn-primary" type="button" data-act="regDone">${esc(x.regDone)} ${ICON.arrowR}</button></div></section>`;
 }
 
 /* Panel postępu (widoczny tylko na dużych ekranach) */
@@ -927,10 +910,9 @@ function sideHTML() {
     return row(i + 1, L(m.title), meta, st, act);
   }).join('');
   const failed = v === 'result' && state.result && state.result.score < PASS_MARK;
-  const testSt = v === 'quiz' || failed ? 'now' : ['result', 'reg', 'pass'].includes(v) ? 'done' : 'todo';
+  const testSt = v === 'quiz' || failed ? 'now' : ['result', 'pass'].includes(v) ? 'done' : 'todo';
   const testMeta = v === 'quiz' ? x.qOf(state.quiz.idx + 1, QUESTIONS.length) : '';
-  const regSt = v === 'reg' ? 'now' : v === 'pass' ? 'done' : 'todo';
-  return `<aside class="side" aria-label="${esc(x.sideTitle)}"><p class="kicker">${esc(x.sideTitle)}</p><ol class="side-list">${mods}${row(MODULES.length + 1, x.bandTest, testMeta, testSt)}${row(MODULES.length + 2, x.sideReg, '', regSt)}${row(MODULES.length + 3, x.sidePass, '', v === 'pass' ? 'done' : 'todo')}</ol></aside>`;
+  return `<aside class="side" aria-label="${esc(x.sideTitle)}"><p class="kicker">${esc(x.sideTitle)}</p><ol class="side-list">${mods}${row(MODULES.length + 1, x.bandTest, testMeta, testSt)}${row(MODULES.length + 2, x.sidePass, '', v === 'pass' ? 'done' : 'todo')}</ol></aside>`;
 }
 
 /* ---------- Render ---------- */
@@ -940,9 +922,9 @@ function render(focus = true) {
   $('#t-brand').textContent = x.brand; $('#t-sub').textContent = x.sub;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
   $('#lb-close').textContent = x.close;
-  const views = { gate: viewGate, start: viewStart, details: viewDetails, module: viewModule, quiz: viewQuiz, result: viewResult, reg: viewReg, pass: viewPass };
+  const views = { gate: viewGate, start: viewStart, details: viewDetails, module: viewModule, quiz: viewQuiz, result: viewResult, pass: viewPass };
   $('#main').classList.toggle('still', !focus);
-  const flow = ['module', 'quiz', 'result', 'reg', 'pass'].includes(state.view);
+  const flow = ['module', 'quiz', 'result', 'pass'].includes(state.view);
   $('#main').innerHTML = flow ? `<div class="layout">${sideHTML()}<div class="content">${views[state.view]()}</div></div>` : views[state.view]();
   renderBand();
   if (focus) { window.scrollTo({ top: 0 }); $('#app').scrollTop = 0; const f = $('[data-focus]'); if (f) f.focus({ preventScroll: true }); }
@@ -963,39 +945,22 @@ function prevCard() {
   else { state.view = 'details'; }
   render();
 }
-/* Rejestr: formularz Microsoft Forms „Rejestr instruktażu BHP – goście budowy” (konto TW).
-   Link z wpisanymi odpowiedziami; klucze r… to identyfikatory pytań z „Pobierz wstępnie wypełniony adres URL”. */
-const REG = {
-  url: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx',
-  id: 'vgTUQkYK6Ee0Iw_2SLVr5OSPOO85AUdPltTThqwi98lUQVhLRUxEOEdJWlM3VTVYNVhST05LVlBTQy4u',
-  q: {
-    name: 'r77a7d4ade7364236bb2eceb9ac5054c1', company: 'raa49c4f642934a70add048cec489ffa7',
-    role: 'r9d1f04322da84bd588bbe7531eeab106', email: 'rad16b06bb0b34c7ebed3a9d6e76f12be',
-    at: 'r8f84174e1c4e48bca8ff4cca5c83ed20', score: 'rc49c301943ba415ebc9a608a43db2af4',
-    no: 'rb3610759a415417fa4da78233a4c9b37', lang: 'rc800220d953f45cba5f1757a42b7510d',
-    decl: 'r9e323eef7f67428a8e4aba878226d136'
-  }
-};
-function regLink(p, embed = false) {
-  const v = {
-    [REG.q.name]: p.name.trim(), [REG.q.company]: p.company.trim(), [REG.q.role]: p.role.trim(), [REG.q.email]: p.email.trim(),
-    [REG.q.at]: p.atText, [REG.q.score]: p.scoreText, [REG.q.no]: p.no,
-    [REG.q.lang]: p.lang, [REG.q.decl]: '"Tak / Yes"'
-  };
-  return REG.url + '?id=' + REG.id + Object.entries(v).map(([k, s]) => `&${k}=${encodeURIComponent(s)}`).join('') + (embed ? '&embed=true' : '');
-}
-/* Numer potwierdzenia = data + kod kontrolny z imienia i nazwiska, czasu zaliczenia, wyniku i języka.
-   Pól wpisanych do Forms nie da się zablokować, więc raport (raport.html) liczy kod ponownie
-   i oznacza wpis, w którym ktoś zmienił te dane. To zabezpieczenie przed ręczną zmianą, nie przed
-   kimś, kto przeczyta kod strony – ten sam algorytm jest w raport.html. */
-const SIGN_SALT = 'TW-BHP-ZACH-GROJ-2026';
-const normName = v => String(v || '').toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[^a-z0-9]/g, '');
-function stamp(d) { const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
-function signNumber(name, at, score, lang) {
-  const h = sha256hex([SIGN_SALT, normName(name), at, score, lang].join('|'));
-  const abc = 'ABCDEFGHJKLMNPRSTUVWXYZ23456789'; let s = '';
-  for (let i = 0; i < 6; i++) s += abc[parseInt(h.substr(i * 2, 2), 16) % abc.length];
-  return `BHP-${at.slice(0, 10).replace(/-/g, '')}-${s}`;
+/* Rejestr: serwer (Supabase, Frankfurt) sam ocenia odpowiedzi z testu, zapisuje wpis i nadaje numer potwierdzenia.
+   Kod serwera: folder supabase/ w tym repozytorium. */
+const API = 'https://hoyuriqjrwqkberelpuz.supabase.co/functions/v1';
+async function saveResult() {
+  const p = state.person, z = state.quiz;
+  const res = await fetch(API + '/zapisz', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      kod: getCode(), lang: state.lang, oswiadczenie: true,
+      osoba: { name: p.name.trim(), company: p.company.trim(), role: p.role.trim(), email: p.email.trim(), rodo: p.rodo === true },
+      odpowiedzi: QUESTIONS.map((_, i) => z.answers[i])
+    })
+  });
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok || !d.numer) throw new Error(d.error || 'inny');
+  return d;
 }
 
 const ACT = {
@@ -1020,17 +985,22 @@ const ACT = {
   },
   retry: () => { startQuiz(); render(); },
   review: () => { state.mod = 0; state.card = 0; go('module'); },
-  getPass: () => {
-    if (!state.declared) return;
-    const d = new Date(), atText = stamp(d), scoreText = `${state.result.score}/${QUESTIONS.length}`, lang = state.lang.toUpperCase();
-    state.pass = { ...state.person, score: state.result.score, at: d.toISOString(), atText, scoreText, lang, no: signNumber(state.person.name, atText, scoreText, lang) };
-    go('reg');
+  getPass: async () => {
+    if (!state.declared || state.saving) return;
+    state.saving = true; state.saveErr = null; render(false);
+    try {
+      const d = await saveResult();
+      state.pass = { ...state.person, score: d.wynik, max: d.max, at: d.utworzono, no: d.numer };
+      state.saving = false; go('pass');
+    } catch (e) {
+      state.saving = false;
+      state.saveErr = e instanceof TypeError ? 'net' : e.message;
+      render(false); const a = $('.save-err'); if (a) a.scrollIntoView({ block: 'center' });
+    }
   },
-  regDone: () => go('pass'),
-  toReg: (b, e) => { e.preventDefault(); go('reg'); },
   finish: () => {
     state.person = { name: '', company: '', role: '', email: '', rodo: false }; state.errors = {};
-    state.mod = 0; state.card = 0; state.reached = 0; state.quiz = null; state.result = null; state.pass = null; state.declared = false;
+    state.mod = 0; state.card = 0; state.reached = 0; state.quiz = null; state.result = null; state.pass = null; state.declared = false; state.saveErr = null;
     go('start');
   }
 };
@@ -1058,7 +1028,7 @@ document.addEventListener('submit', e => {
   if (e.target.id !== 'gate') return;
   e.preventDefault();
   if (state.gateUntil && Date.now() < state.gateUntil) { state.gateErr = 'wait'; render(false); return; }
-  if (codeOk($('#f-code').value)) { setUnlocked(); state.gateErr = null; state.gateFails = 0; go('start'); return; }
+  if (codeOk($('#f-code').value)) { setUnlocked($('#f-code').value); state.gateErr = null; state.gateFails = 0; go('start'); return; }
   state.gateFails++; state.gateErr = 'bad';
   if (state.gateFails >= 5) {
     state.gateFails = 0; state.gateErr = 'wait'; state.gateUntil = Date.now() + 30000;
@@ -1119,7 +1089,7 @@ $('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') 
 /* Kod z linku (np. z kodu QR w zaproszeniu) albo wcześniejsze odblokowanie w tej sesji */
 (function initAccess() {
   const q = new URLSearchParams(location.search).get('kod') || (location.hash.match(/kod=([^&]+)/) || [])[1];
-  if (q && codeOk(decodeURIComponent(q))) setUnlocked();
+  if (q && codeOk(decodeURIComponent(q))) setUnlocked(decodeURIComponent(q));
   if (q) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   state.view = isUnlocked() ? 'start' : 'gate';
 })();

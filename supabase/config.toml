@@ -1,0 +1,8 @@
+project_id = "instruktaz-bhp"
+
+# Funkcje są wywoływane anonimowo z aplikacji i raportu; same sprawdzają kod dostępu / hasło.
+[functions.zapisz]
+verify_jwt = false
+
+[functions.raport]
+verify_jwt = false
