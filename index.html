@@ -270,6 +270,12 @@ details.rodo p { margin-top: 8px; }
 .pass-logos { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line); }
 .pass-logos img { height: 34px; width: auto; max-width: 30%; object-fit: contain; background: #fff; border-radius: 6px; }
 .proto { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
+.reg { border: 2px solid var(--brand); background: var(--brand-soft); border-radius: 16px; padding: 16px 18px; display: grid; gap: 6px; }
+.reg.done { border-color: var(--ok); background: var(--ok-soft); }
+.reg-title { font-family: var(--f-display); font-weight: 800; font-size: 22px; line-height: 1.1; }
+.reg p { margin: 0; }
+.reg a { color: var(--brand); font-weight: 700; justify-self: start; margin-top: 4px; }
+.reg.done a { color: var(--ok); }
 
 /* Lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(6,9,13,.94); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); }
@@ -392,10 +398,10 @@ const T = {
     partnersLabel: 'Na podstawie szkolenia informacyjnego BHP przygotowanego przez:',
     start: 'Zaczynamy', protoFoot: 'Prototyp aplikacji – wersja do prezentacji',
     detailsKicker: 'Krok 1', detailsTitle: 'Twoje dane', detailsSub: 'Potrzebujemy ich do rejestru osób przeszkolonych.',
-    fName: 'Imię i nazwisko', fRole: 'Stanowisko', fEmail: 'Adres e-mail', fEmailHint: 'Np. jan.kowalski@firma.pl',
+    fName: 'Imię i nazwisko', fCompany: 'Firma', fRole: 'Stanowisko', fEmail: 'Adres e-mail', fEmailHint: 'Np. jan.kowalski@firma.pl',
     rodoCheck: 'Potwierdzam zapoznanie się z klauzulą informacyjną o przetwarzaniu danych osobowych.', rodoShow: 'Klauzula informacyjna RODO',
     rodoTitle: "Klauzula informacyjna Tramwaje Warszawskie sp. z o. o. kierowana do osób zaproszonych na Szkolenie BHP w ramach wizyty studyjnej dotyczącej projektu \"Budowa trasy tramwajowej do Wilanowa wraz z zakupem taboru oraz infrastrukturą towarzyszącą – Faza II\" (FENX.03.01-IP.02-0071/24)", rodoItems: ["administratorem danych osobowych jest Tramwaje Warszawskie sp. z o. o., ul. Siedmiogrodzka 20, 01-232 Warszawa, dane kontaktowe: e-mail: tw@tw.waw.pl, tel.: 22 534 43 30;", "w Tramwaje Warszawskie sp. z o. o. wyznaczono Inspektora ochrony danych, dane kontaktowe: e-mail: abi@tw.waw.pl;", "pozyskane dane osobowe przetwarzane będą przez administratora na podstawie art. 6. ust. 1 lit. c) RODO¹ w celu dopełnienia przepisów prawa, w tym dotyczących archiwizacji dokumentacji, oraz na podstawie art. 6. ust. 1 lit. f) Rozporządzenia RODO w celu organizacji Szkolenie BHP w ramach wizyty studyjnej w ramach projektu \"Budowa trasy tramwajowej do Wilanowa wraz z zakupem taboru oraz infrastrukturą towarzyszącą – Faza II\" (FENX.03.01-IP.02-0071/24). Prawnie uzasadniony interesy administratora stanowią: konieczność sprawnej realizacji szkolenia i późniejszej wizyty;", "dane osobowe w postaci imienia i nazwiska, stanowiska oraz danych kontaktowych w postaci adresu poczty elektronicznej, zostały pozyskane od osób których dane dotyczą;", "odbiorcami pozyskanych danych osobowych poza upoważnionymi pracownikami Administratora mogą być wyłącznie osoby lub podmioty, którym zgodnie z obowiązującymi przepisami prawa może być udostępniona odpowiednia dokumentacja;", "pozyskane dane osobowe o których mowa w pkt. 4) będą przechowywane przez okres określony w przepisach dotyczący archiwizacji dokumentów tj. nie mniej niż ……;", "podanie danych osobowych w zakresie niezbędnym do przeprowadzenia szkolenia BHP i organizacji wizyty jest dobrowolne a niepodanie danych może uniemożliwić uczestnictwo w szkoleniu i wizycie;", "osoby, których dane są przetwarzane mają prawa: prawo dostępu do treści swoich danych oraz prawo żądania ich: sprostowania, usunięcia, ograniczenia przetwarzania, oraz prawo do przenoszenia danych, a także prawo wniesienia skargi do krajowego organu nadzorczego ds. ochrony danych osobowych (Prezes Urzędu Ochrony Danych Osobowych), gdy uznają, że przetwarzanie danych osobowych ich dotyczących narusza obowiązujące przepisy prawa;", "osoby, których dane są przetwarzane mają również prawo wnieść sprzeciw – z przyczyn związanych z ich szczególną sytuacją – wobec przetwarzania dotyczących ich danych osobowych;", "w związku z przetwarzaniem danych osobowych nie będą podejmowane zautomatyzowane decyzje dotyczące osób, ani też nie będą one profilowane."], rodoFoot: "¹ Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o ochronie danych).",
-    errName: 'Wpisz imię i nazwisko.', errRole: 'Wpisz swoje stanowisko.', errEmail: 'Wpisz poprawny adres e-mail.', errRodo: 'Zaznacz potwierdzenie, aby przejść dalej.',
+    errName: 'Wpisz imię i nazwisko.', errCompany: 'Wpisz nazwę firmy.', errRole: 'Wpisz swoje stanowisko.', errEmail: 'Wpisz poprawny adres e-mail.', errRodo: 'Zaznacz potwierdzenie, aby przejść dalej.',
     next: 'Dalej', back: 'Wstecz', nextModule: 'Następny moduł', toTest: 'Przejdź do testu',
     moduleOf: (i, n) => `Moduł ${i} z ${n}`, test: 'Test', zoom: 'Powiększ', close: 'Zamknij',
     qOf: (i, n) => `Pytanie ${i} z ${n}`, ok: 'Dobrze!', bad: 'Niestety nie.', seeResult: 'Zobacz wynik',
@@ -403,9 +409,10 @@ const T = {
     need: 'Do zaliczenia potrzebujesz co najmniej 8 poprawnych odpowiedzi.', retry: 'Rozwiąż test ponownie', review: 'Wróć do modułów',
     declTitle: 'Oświadczenie', declText: 'Oświadczam, że zapoznałem/zapoznałam się z instruktażem BHP, znam przedstawione zasady i zobowiązuję się ich przestrzegać podczas pobytu na budowie.',
     getPass: 'Odbierz potwierdzenie', passKicker: 'Potwierdzenie instruktażu BHP', passTitleCard: 'Instruktaż zaliczony',
-    lRole: 'Stanowisko', lDate: 'Data i godzina', lScore: 'Wynik', lNo: 'Numer', none: '—',
+    lCompany: 'Firma', lRole: 'Stanowisko', lDate: 'Data i godzina', lScore: 'Wynik', lNo: 'Numer', none: '—',
     liveNote: 'Ekran na żywo – pokaż go przedstawicielowi budowy przed wejściem na teren budowy.',
-    protoNote: 'Prototyp: w wersji docelowej dane, wynik i oświadczenie trafią automatycznie do rejestru w Microsoft 365 (Forms / Excel).',
+    regTitle: 'Ostatni krok: zapisz się w rejestrze', regText: 'Otworzy się formularz Tramwajów Warszawskich z Twoimi danymi i wynikiem. Sprawdź je i kliknij „Prześlij”.', regBtn: 'Zapisz w rejestrze',
+    regDoneTitle: 'Formularz rejestru otwarty w nowej karcie', regDoneText: 'Kliknij w nim „Prześlij” – bez tego wizyta nie trafi do rejestru. Potem wróć tutaj.', regAgain: 'Otwórz formularz ponownie',
     finish: 'Zakończ', photoNote: 'Zdjęcia są przykładowe – pokazują typowe zagrożenia, a nie aktualny stan budowy.', bandTest: 'Test wiedzy', sideTitle: 'Twój postęp', sidePass: 'Potwierdzenie', sideCard: (i, n) => `Karta ${i} z ${n}`, sideDone: 'Ukończony', sideBack: 'Wróć do modułu'
   },
   en: {
@@ -421,10 +428,10 @@ const T = {
     partnersLabel: 'Based on the OHS information training prepared by:',
     start: "Let's start", protoFoot: 'App prototype – presentation version',
     detailsKicker: 'Step 1', detailsTitle: 'Your details', detailsSub: 'We need them for the register of trained visitors.',
-    fName: 'Full name', fRole: 'Job title', fEmail: 'E-mail address', fEmailHint: 'E.g. john.smith@company.com',
+    fName: 'Full name', fCompany: 'Company', fRole: 'Job title', fEmail: 'E-mail address', fEmailHint: 'E.g. john.smith@company.com',
     rodoCheck: 'I confirm that I have read the personal data information notice.', rodoShow: 'GDPR information notice',
     rodoTitle: "Information notice of Tramwaje Warszawskie sp. z o.o. for persons invited to the OHS training as part of the study visit concerning the project “Construction of the tram route to Wilanów, including the purchase of rolling stock and associated infrastructure – Phase II” (FENX.03.01-IP.02-0071/24)", rodoItems: ["the controller of personal data is Tramwaje Warszawskie sp. z o.o., ul. Siedmiogrodzka 20, 01-232 Warszawa, Poland, contact details: e-mail: tw@tw.waw.pl, tel.: +48 22 534 43 30;", "Tramwaje Warszawskie sp. z o.o. has appointed a Data Protection Officer, contact details: e-mail: abi@tw.waw.pl;", "the personal data obtained will be processed by the controller on the basis of Article 6(1)(c) GDPR¹ in order to comply with legal obligations, including those concerning the archiving of documentation, and on the basis of Article 6(1)(f) GDPR in order to organise the OHS training as part of the study visit under the project “Construction of the tram route to Wilanów, including the purchase of rolling stock and associated infrastructure – Phase II” (FENX.03.01-IP.02-0071/24). The legitimate interests of the controller are: the need to carry out the training and the subsequent visit efficiently;", "personal data in the form of name and surname, job title and contact details in the form of an e-mail address have been obtained from the data subjects;", "apart from authorised employees of the Controller, the recipients of the personal data obtained may only be persons or entities to whom the relevant documentation may be disclosed in accordance with applicable law;", "the personal data referred to in point 4) will be stored for the period specified in the regulations on document archiving, i.e. not less than ……;", "providing personal data to the extent necessary to conduct the OHS training and organise the visit is voluntary, but failure to provide the data may prevent participation in the training and the visit;", "data subjects have the right of access to their data and the right to request its rectification, erasure or restriction of processing, the right to data portability, and the right to lodge a complaint with the national data protection supervisory authority (President of the Personal Data Protection Office, UODO) if they consider that the processing of their personal data infringes applicable law;", "data subjects also have the right to object – on grounds relating to their particular situation – to the processing of their personal data;", "no automated decisions will be made concerning data subjects in connection with the processing of personal data, nor will they be profiled."], rodoFoot: "¹ Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation).",
-    errName: 'Enter your full name.', errRole: 'Enter your job title.', errEmail: 'Enter a valid e-mail address.', errRodo: 'Tick the confirmation to continue.',
+    errName: 'Enter your full name.', errCompany: 'Enter your company name.', errRole: 'Enter your job title.', errEmail: 'Enter a valid e-mail address.', errRodo: 'Tick the confirmation to continue.',
     next: 'Next', back: 'Back', nextModule: 'Next module', toTest: 'Go to the test',
     moduleOf: (i, n) => `Module ${i} of ${n}`, test: 'Test', zoom: 'Enlarge', close: 'Close',
     qOf: (i, n) => `Question ${i} of ${n}`, ok: 'Correct!', bad: 'Not quite.', seeResult: 'See your score',
@@ -432,9 +439,10 @@ const T = {
     need: 'You need at least 8 correct answers to pass.', retry: 'Retake the test', review: 'Back to the modules',
     declTitle: 'Declaration', declText: 'I declare that I have completed the OHS induction, understand the rules presented and undertake to follow them while on the construction site.',
     getPass: 'Get your confirmation', passKicker: 'OHS induction confirmation', passTitleCard: 'Induction passed',
-    lRole: 'Job title', lDate: 'Date and time', lScore: 'Score', lNo: 'Number', none: '—',
+    lCompany: 'Company', lRole: 'Job title', lDate: 'Date and time', lScore: 'Score', lNo: 'Number', none: '—',
     liveNote: 'Live screen – show it to the site representative before entering the site.',
-    protoNote: 'Prototype: in the final version, your details, score and declaration are sent automatically to the register in Microsoft 365 (Forms / Excel).',
+    regTitle: 'Last step: sign the register', regText: 'A Tramwaje Warszawskie form will open with your details and score. Check them and click “Submit”.', regBtn: 'Sign the register',
+    regDoneTitle: 'The register form is open in a new tab', regDoneText: 'Click “Submit” there – otherwise your visit will not be recorded. Then come back here.', regAgain: 'Open the form again',
     finish: 'Finish', photoNote: 'The photos are examples of typical hazards and do not show the current state of the site.', bandTest: 'Knowledge test', sideTitle: 'Your progress', sidePass: 'Confirmation', sideCard: (i, n) => `Card ${i} of ${n}`, sideDone: 'Completed', sideBack: 'Back to module'
   }
 };
@@ -624,9 +632,9 @@ function setUnlocked() { try { sessionStorage.setItem('bhp-dostep', ACCESS_HASH)
 /* ---------- Stan ---------- */
 const state = {
   lang: 'pl', view: 'gate', gateErr: null, gateFails: 0, gateUntil: 0,
-  person: { name: '', role: '', email: '', rodo: false }, errors: {},
+  person: { name: '', company: '', role: '', email: '', rodo: false }, errors: {},
   mod: 0, card: 0, reached: 0,
-  quiz: null, result: null, declared: false, pass: null
+  quiz: null, result: null, declared: false, pass: null, regOpened: false
 };
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -732,6 +740,9 @@ function viewDetails() {
       <div class="field"><label for="f-name">${esc(x.fName)}</label>
         <input type="text" id="f-name" autocomplete="name" value="${esc(p.name)}" aria-invalid="${!!e.name}">
         ${e.name ? `<span class="err">${esc(x.errName)}</span>` : ''}</div>
+      <div class="field"><label for="f-company">${esc(x.fCompany)}</label>
+        <input type="text" id="f-company" autocomplete="organization" value="${esc(p.company)}" aria-invalid="${!!e.company}">
+        ${e.company ? `<span class="err">${esc(x.errCompany)}</span>` : ''}</div>
       <div class="field"><label for="f-role">${esc(x.fRole)}</label>
         <input type="text" id="f-role" autocomplete="organization-title" value="${esc(p.role)}" aria-invalid="${!!e.role}">
         ${e.role ? `<span class="err">${esc(x.errRole)}</span>` : ''}</div>
@@ -852,7 +863,7 @@ function viewResult() {
 }
 
 function viewPass() {
-  const x = t(), p = state.pass;
+  const x = t(), p = state.pass, link = regLink(p);
   const dt = new Date(p.at).toLocaleString(state.lang === 'pl' ? 'pl-PL' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   return `<section class="screen narrow"><div class="pad section stack-lg">
       <article class="pass" aria-labelledby="pass-name">
@@ -860,7 +871,8 @@ function viewPass() {
         <div class="pass-body">
           <div class="pass-name" id="pass-name">${esc(p.name)}</div>
           <dl class="kv">
-            <div style="grid-column:1/-1"><dt>${esc(x.lRole)}</dt><dd>${esc(p.role)}</dd></div>
+            <div><dt>${esc(x.lCompany)}</dt><dd>${esc(p.company)}</dd></div>
+            <div><dt>${esc(x.lRole)}</dt><dd>${esc(p.role)}</dd></div>
             <div><dt>${esc(x.lDate)}</dt><dd>${esc(dt)}</dd></div>
             <div><dt>${esc(x.lScore)}</dt><dd>${p.score}/${QUESTIONS.length}</dd></div>
             <div style="grid-column:1/-1"><dt>${esc(x.lNo)}</dt><dd class="mono">${esc(p.no)}</dd></div>
@@ -869,9 +881,13 @@ function viewPass() {
           <div class="pass-logos"><img src="img/logo-tw.svg" alt="Tramwaje Warszawskie"><img src="img/logo-zue.png" alt="Grupa ZUE"><img src="img/logo-fabe.png" alt="FABE Polska"></div>
         </div>
       </article>
-      <p class="proto">${esc(x.protoNote)}</p>
+      ${state.regOpened
+        ? `<div class="reg done" role="status"><p class="reg-title">${esc(x.regDoneTitle)}</p><p>${esc(x.regDoneText)}</p><a href="${esc(link)}" target="_blank" rel="noopener" data-act="reg">${esc(x.regAgain)}</a></div>`
+        : `<div class="reg"><p class="reg-title">${esc(x.regTitle)}</p><p>${esc(x.regText)}</p></div>`}
     </div>
-    <div class="actions"><button class="btn btn-primary" type="button" data-act="finish">${esc(x.finish)}</button></div></section>`;
+    <div class="actions">${state.regOpened
+      ? `<button class="btn btn-primary" type="button" data-act="finish">${esc(x.finish)}</button>`
+      : `<a class="btn btn-primary" href="${esc(link)}" target="_blank" rel="noopener" data-act="reg">${esc(x.regBtn)} ${ICON.arrowR}</a>`}</div></section>`;
 }
 
 /* Panel postępu (widoczny tylko na dużych ekranach) */
@@ -922,6 +938,29 @@ function prevCard() {
   else { state.view = 'details'; }
   render();
 }
+/* Rejestr: formularz Microsoft Forms „Rejestr instruktażu BHP – goście budowy” (konto TW).
+   Link z wpisanymi odpowiedziami; klucze r… to identyfikatory pytań z „Pobierz wstępnie wypełniony adres URL”. */
+const REG = {
+  url: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx',
+  id: 'vgTUQkYK6Ee0Iw_2SLVr5OSPOO85AUdPltTThqwi98lUQVhLRUxEOEdJWlM3VTVYNVhST05LVlBTQy4u',
+  q: {
+    name: 'r77a7d4ade7364236bb2eceb9ac5054c1', company: 'raa49c4f642934a70add048cec489ffa7',
+    role: 'r9d1f04322da84bd588bbe7531eeab106', email: 'rad16b06bb0b34c7ebed3a9d6e76f12be',
+    at: 'r8f84174e1c4e48bca8ff4cca5c83ed20', score: 'rc49c301943ba415ebc9a608a43db2af4',
+    no: 'rb3610759a415417fa4da78233a4c9b37', lang: 'rc800220d953f45cba5f1757a42b7510d',
+    decl: 'r9e323eef7f67428a8e4aba878226d136'
+  }
+};
+function regLink(p) {
+  const d = new Date(p.at), z = n => String(n).padStart(2, '0');
+  const at = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  const v = {
+    [REG.q.name]: p.name.trim(), [REG.q.company]: p.company.trim(), [REG.q.role]: p.role.trim(), [REG.q.email]: p.email.trim(),
+    [REG.q.at]: at, [REG.q.score]: `${p.score}/${QUESTIONS.length}`, [REG.q.no]: p.no,
+    [REG.q.lang]: state.lang.toUpperCase(), [REG.q.decl]: '"Tak / Yes"'
+  };
+  return REG.url + '?id=' + REG.id + Object.entries(v).map(([k, s]) => `&${k}=${encodeURIComponent(s)}`).join('');
+}
 function newNumber(d) {
   const p = n => String(n).padStart(2, '0');
   const abc = 'ABCDEFGHJKLMNPRSTUVWXYZ23456789'; let s = '';
@@ -955,11 +994,14 @@ const ACT = {
     if (!state.declared) return;
     const at = new Date();
     state.pass = { ...state.person, score: state.result.score, at: at.toISOString(), no: newNumber(at) };
+    state.regOpened = false;
     go('pass');
   },
+  // Link otwiera formularz w nowej karcie (domyślne działanie <a>); widok odświeżamy po kliknięciu.
+  reg: () => { setTimeout(() => { state.regOpened = true; render(false); }, 0); },
   finish: () => {
-    state.person = { name: '', role: '', email: '', rodo: false }; state.errors = {};
-    state.mod = 0; state.card = 0; state.reached = 0; state.quiz = null; state.result = null; state.pass = null; state.declared = false;
+    state.person = { name: '', company: '', role: '', email: '', rodo: false }; state.errors = {};
+    state.mod = 0; state.card = 0; state.reached = 0; state.quiz = null; state.result = null; state.pass = null; state.declared = false; state.regOpened = false;
     go('start');
   }
 };
@@ -975,6 +1017,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const id = e.target.id, p = state.person;
   if (id === 'f-name') p.name = e.target.value;
+  if (id === 'f-company') p.company = e.target.value;
   if (id === 'f-role') p.role = e.target.value;
   if (id === 'f-email') p.email = e.target.value;
 });
@@ -999,6 +1042,7 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   const p = state.person, er = {};
   if (p.name.trim().length < 3) er.name = true;
+  if (!p.company.trim()) er.company = true;
   if (!p.role.trim()) er.role = true;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email.trim())) er.email = true;
   if (!p.rodo) er.rodo = true;
