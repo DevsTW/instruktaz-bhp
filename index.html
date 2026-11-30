@@ -210,10 +210,14 @@ details.rodo p { margin-top: 8px; }
 
 .ppe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 18px; }
 .ppe div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 8px 12px; display: grid; justify-items: center; gap: 8px; text-align: center; font-weight: 600; font-size: 14.5px; line-height: 1.2; }
-.ppe svg { width: 64px; height: 64px; }
+.ppe img { width: 100%; max-width: 128px; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 10px; cursor: zoom-in; }
 
-.evac { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; padding: 20px 18px; }
-.evac svg { width: 120px; height: 120px; }
+.legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.legend li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; }
+.legend svg { width: 34px; height: 22px; }
+.sign-lead { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+.sign-lead svg { width: 64px; height: 64px; }
+.steps { display: grid; gap: 12px; padding: 14px; border-radius: 12px; background: var(--surface-2); }
 .seq { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: q; }
 .seq li { counter-increment: q; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-weight: 600; font-size: 15.5px; line-height: 1.3; }
 .seq li::before { content: counter(q); width: 26px; height: 26px; border-radius: 50%; background: var(--iso-green); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
@@ -333,9 +337,7 @@ details.rodo p { margin-top: 8px; }
   .story .gallery { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; align-content: center; gap: 12px; padding: 20px; border-bottom: 0; border-right: 1px solid var(--line); }
   .story .gallery.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .story .ppe { padding: 36px; gap: 16px; }
-  .story .ppe svg { width: 84px; height: 84px; }
-  .story .evac { grid-template-columns: 1fr; justify-items: center; gap: 28px; padding: 40px; }
-  .story .evac svg { width: 170px; height: 170px; }
+  .story .ppe img { max-width: 180px; }
 }
 </style>
 </head>
@@ -376,9 +378,6 @@ const ICON = {
   badge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>',
   flagPL: '<svg class="flag" viewBox="0 0 3 2"><rect width="3" height="1" fill="#fff"/><rect y="1" width="3" height="1" fill="#DC143C"/></svg>',
   flagEN: '<svg class="flag" viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>',
-  helmet: '<svg viewBox="0 0 64 64"><path d="M11 42C11 25 20 15 32 15s21 10 21 27z" fill="#1F5BC0"/><path d="M29 15.3h6V42h-6z" fill="#4E82DA"/><rect x="5" y="41" width="54" height="7" rx="3.5" fill="#174A9C"/></svg>',
-  vest: '<svg viewBox="0 0 64 64"><path d="M21 9h7l4 10 4-10h7l10 10-4 8-2-2v31H17V25l-2 2-4-8z" fill="#FFD60A" stroke="#C9A800" stroke-width="1.2" stroke-linejoin="round"/><rect x="17" y="37" width="30" height="4.5" fill="#B8C0C9"/><rect x="17" y="46" width="30" height="4.5" fill="#B8C0C9"/></svg>',
-  boot: '<svg viewBox="0 0 64 64"><path d="M12 14h17l2 20 17 4c6 1.4 9 5.4 9 10v3H12z" fill="#2E353E"/><path d="M41 37.5c5 1.3 8 4 8.6 8.5H38z" fill="#F08A1C"/><rect x="10" y="50" width="49" height="7" rx="2" fill="#12161C"/><path d="M14 20h14M14 25h14" stroke="#5B6470" stroke-width="2"/><text x="17" y="44" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="10" fill="#FFD60A">S3</text></svg>',
   assembly: '<svg viewBox="0 0 120 120" role="img" aria-label="Znak miejsca zbiórki"><rect width="120" height="120" rx="10" fill="#00843D"/><g fill="#fff"><circle cx="60" cy="50" r="7"/><path d="M50 60h20v24H50z"/><circle cx="43" cy="56" r="5.5"/><path d="M36 64h14v18H36z"/><circle cx="77" cy="56" r="5.5"/><path d="M70 64h14v18H70z"/></g><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14l16 16M14 26V14h12"/><path d="M106 14L90 30M94 14h12v12"/><path d="M14 106l16-16M14 94v12h12"/><path d="M106 106L90 90M94 106h12V94"/></g></svg>'
 };
 
@@ -410,7 +409,7 @@ const T = {
     getPass: 'Dalej: zapis w rejestrze', passKicker: 'Potwierdzenie instruktażu BHP', passTitleCard: 'Instruktaż zaliczony',
     lCompany: 'Firma', lRole: 'Stanowisko', lDate: 'Data i godzina', lScore: 'Wynik', lNo: 'Numer', none: '—',
     liveNote: 'Ekran na żywo – pokaż go przedstawicielowi budowy przed wejściem na teren budowy.',
-    regKicker: 'Ostatni krok', regTitle: 'Zapisz się w rejestrze', regText: 'Twoje dane i wynik są już wpisane w formularzu. Sprawdź je, przewiń do końca i kliknij „Prześlij”.',
+    regKicker: 'Ostatni krok', regTitle: 'Zapisz się w rejestrze', regText: 'Twoje dane i wynik są już wpisane w formularzu. Niczego nie zmieniaj – przewiń do końca i kliknij „Prześlij”. Zmienione dane nie przejdą weryfikacji w rejestrze.',
     regFrame: 'Formularz rejestru instruktażu BHP', regLoading: 'Ładowanie formularza…', regFallback: 'Formularz się nie wyświetla?', regOpen: 'Otwórz go w nowej karcie',
     regDone: 'Wysłane – pokaż potwierdzenie', regBack: 'Formularz rejestru nie został wysłany?', regBackLink: 'Wróć do niego', sideReg: 'Rejestr',
     finish: 'Zakończ', photoNote: 'Zdjęcia są przykładowe – pokazują typowe zagrożenia, a nie aktualny stan budowy.', bandTest: 'Test wiedzy', sideTitle: 'Twój postęp', sidePass: 'Potwierdzenie', sideCard: (i, n) => `Karta ${i} z ${n}`, sideDone: 'Ukończony', sideBack: 'Wróć do modułu'
@@ -441,7 +440,7 @@ const T = {
     getPass: 'Next: sign the register', passKicker: 'OHS induction confirmation', passTitleCard: 'Induction passed',
     lCompany: 'Company', lRole: 'Job title', lDate: 'Date and time', lScore: 'Score', lNo: 'Number', none: '—',
     liveNote: 'Live screen – show it to the site representative before entering the site.',
-    regKicker: 'Last step', regTitle: 'Sign the register', regText: 'Your details and score are already filled in. Check them, scroll to the end and click “Submit”.',
+    regKicker: 'Last step', regTitle: 'Sign the register', regText: 'Your details and score are already filled in. Do not change anything – scroll to the end and click “Submit”. Changed details will fail verification in the register.',
     regFrame: 'OHS induction register form', regLoading: 'Loading the form…', regFallback: 'Form not showing?', regOpen: 'Open it in a new tab',
     regDone: 'Submitted – show my confirmation', regBack: 'Haven’t submitted the register form?', regBackLink: 'Go back to it', sideReg: 'Register',
     finish: 'Finish', photoNote: 'The photos are examples of typical hazards and do not show the current state of the site.', bandTest: 'Knowledge test', sideTitle: 'Your progress', sidePass: 'Confirmation', sideCard: (i, n) => `Card ${i} of ${n}`, sideDone: 'Completed', sideBack: 'Back to module'
@@ -457,7 +456,11 @@ const MODULES = [
     { media: { type: 'diagram', src: 'img/mapa-budowy.jpg', alt: { pl: 'Mapa terenu budowy tunelu przy Parku Pięciu Sióstr', en: 'Map of the tunnel construction site next to Park Pięciu Sióstr' } },
       title: { pl: 'Gdzie jesteś', en: 'Where you are' },
       lead: { pl: 'Tunel powstaje przy Parku Pięciu Sióstr, między Al. Jerozolimskimi a ul. Bitwy Warszawskiej 1920 r.', en: 'The tunnel is being built next to Park Pięciu Sióstr, between Aleje Jerozolimskie and Bitwy Warszawskiej 1920 r. Street.' },
-      bullets: { pl: ['pomarańczowy obszar – budowa tunelu tramwajowego,', 'pomarańczowe linie i znak z pieszym – zamknięte ścieżki,', 'czerwona linia – zamknięta jezdnia ul. Bitwy Warszawskiej 1920 r.,', 'niebieska linia – ruch dwukierunkowy na drugiej jezdni.'], en: ['orange area – tram tunnel construction,', 'orange lines and pedestrian sign – closed footpaths,', 'red line – closed carriageway of Bitwy Warszawskiej 1920 r. Street,', 'blue line – two-way traffic on the other carriageway.'] } },
+      legend: [
+        { k: 'area', t: { pl: 'pomarańczowy obszar – budowa tunelu tramwajowego', en: 'orange area – tram tunnel construction' } },
+        { k: 'path', t: { pl: 'pomarańczowe linie i znak z pieszym – zamknięte ścieżki', en: 'orange lines and pedestrian sign – closed footpaths' } },
+        { k: 'red', t: { pl: 'czerwona linia – zamknięta jezdnia ul. Bitwy Warszawskiej 1920 r.', en: 'red line – closed carriageway of Bitwy Warszawskiej 1920 r. Street' } },
+        { k: 'blue', t: { pl: 'niebieska linia – ruch dwukierunkowy na drugiej jezdni', en: 'blue line – two-way traffic on the other carriageway' } } ] },
     { media: { type: 'photo', src: 'img/kable-wykop.jpg', tag: { pl: 'Budowa', en: 'On site' }, alt: { pl: 'Wykop z przewodami w tunelu', en: 'Excavation with cables in the tunnel' } },
       title: { pl: 'Budowa ciągle się zmienia', en: 'A construction site changes constantly' },
       lead: { pl: 'Warunki pracy i zagrożenia mogą zmieniać się z dnia na dzień.', en: 'Working conditions and hazards can change from day to day.' },
@@ -472,10 +475,11 @@ const MODULES = [
   ]},
   { title: { pl: 'Ewakuacja', en: 'Evacuation' }, cards: [
     { media: { type: 'diagram', src: 'img/mapa-ewakuacja.jpg', alt: { pl: 'Mapa z miejscem zbiórki przy wejściu na budowę', en: 'Map with the assembly point at the site entrance' } },
-      title: { pl: 'Miejsce zbiórki', en: 'Assembly point' },
-      lead: { pl: 'Miejsce zbiórki jest przy wejściu na teren budowy, od strony ul. Bitwy Warszawskiej 1920 r. Na mapie oznacza je zielony znak.', en: 'The assembly point is at the site entrance, on the Bitwy Warszawskiej 1920 r. Street side. It is marked with the green sign on the map.' } },
-    { media: { type: 'evac' },
-      title: { pl: 'Gdy ogłoszono ewakuację', en: 'When evacuation is announced' },
+      title: { pl: 'Miejsce zbiórki i ewakuacja', en: 'Assembly point and evacuation' },
+      sign: { pl: 'Miejsce zbiórki jest przy wejściu na teren budowy, od strony ul. Bitwy Warszawskiej 1920 r. Na mapie oznacza je ten zielony znak.', en: 'The assembly point is at the site entrance, on the Bitwy Warszawskiej 1920 r. Street side. It is marked on the map with this green sign.' },
+      steps: { title: { pl: 'Gdy ogłoszono ewakuację:', en: 'When evacuation is announced:' },
+        pl: ['Natychmiast opuść strefę prac.', 'Idź na miejsce zbiórki przy wejściu na budowę.', 'Zostań tam do odwołania ewakuacji.'],
+        en: ['Leave the work area immediately.', 'Go to the assembly point at the site entrance.', 'Stay there until the evacuation is called off.'] },
       callout: { pl: 'Nie wracaj po swoje rzeczy i nie czekaj na potwierdzenie.', en: 'Do not go back for your belongings and do not wait for confirmation.' } },
     { media: { type: 'diagram', src: 'img/mapa-wyjsc.jpg', alt: { pl: 'Zdjęcie satelitarne budowy z zaznaczonymi trzema wyjściami ewakuacyjnymi', en: 'Satellite view of the site with the three emergency exits marked' } },
       title: { pl: 'Gdzie są wyjścia ewakuacyjne', en: 'Where the emergency exits are' },
@@ -776,14 +780,18 @@ function mediaHTML(m) {
   }
   if (m.type === 'ppe') {
     const n = state.lang === 'pl' ? ['Kask ochronny', 'Kamizelka odblaskowa', 'Obuwie ochronne S3'] : ['Protective helmet', 'Reflective vest', 'S3 safety footwear'];
-    return `<div class="media"><div class="ppe"><div>${ICON.helmet}${n[0]}</div><div>${ICON.vest}${n[1]}</div><div>${ICON.boot}${n[2]}</div></div></div>`;
-  }
-  if (m.type === 'evac') {
-    const s = state.lang === 'pl' ? ['Natychmiast opuść strefę prac.', 'Idź na miejsce zbiórki przy wejściu na budowę.', 'Zostań tam do odwołania ewakuacji.'] : ['Leave the work area immediately.', 'Go to the assembly point at the site entrance.', 'Stay there until the evacuation is called off.'];
-    return `<div class="media"><div class="evac">${ICON.assembly}<ol class="seq">${s.map(v => `<li>${esc(v)}</li>`).join('')}</ol></div></div>`;
+    const f = ['img/ppe-kask.jpg', 'img/ppe-kamizelka.jpg', 'img/ppe-obuwie.jpg'];
+    return `<div class="media"><div class="ppe">${n.map((v, i) => `<div><img src="${f[i]}" alt="" data-zoom="${f[i]}">${v}</div>`).join('')}</div></div>`;
   }
   return '';
 }
+/* Znaczniki legendy w kolorach z mapy budowy (slajd 2) */
+const LEGEND_SW = {
+  area: '<svg viewBox="0 0 34 22" aria-hidden="true"><rect x="3" y="3" width="28" height="16" rx="3" fill="#EBBD72" stroke="#D9923A" stroke-width="1.6"/></svg>',
+  path: '<svg viewBox="0 0 34 22" aria-hidden="true"><path d="M2 15h15" stroke="#E8952F" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="11" r="8" fill="#fff" stroke="#D81810" stroke-width="2.2"/><circle cx="25" cy="7.4" r="1.6" fill="#111"/><path d="M25 9.6v6" stroke="#111" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  red: '<svg viewBox="0 0 34 22" aria-hidden="true"><path d="M4 11h26" stroke="#E01A10" stroke-width="6" stroke-linecap="round"/></svg>',
+  blue: '<svg viewBox="0 0 34 22" aria-hidden="true"><path d="M4 11h26" stroke="#1482B8" stroke-width="3.5" stroke-linecap="round"/></svg>'
+};
 
 function viewModule() {
   const x = t(), m = MODULES[state.mod], c = m.cards[state.card];
@@ -797,6 +805,9 @@ function viewModule() {
         <div class="card-meta"><div class="dots" aria-hidden="true">${m.cards.map((_, i) => `<i class="${i === state.card ? 'on' : ''}"></i>`).join('')}</div></div>
         <h2 data-focus tabindex="-1">${esc(L(c.title))}</h2>
         ${c.lead ? `<p class="lead">${esc(L(c.lead))}</p>` : ''}
+        ${c.sign ? `<div class="sign-lead">${ICON.assembly}<p class="lead">${esc(L(c.sign))}</p></div>` : ''}
+        ${c.legend ? `<ul class="legend">${c.legend.map(g => `<li>${LEGEND_SW[g.k]}<span>${esc(L(g.t))}</span></li>`).join('')}</ul>` : ''}
+        ${c.steps ? `<div class="steps"><b>${esc(L(c.steps.title))}</b><ol class="seq">${c.steps[state.lang].map(v => `<li>${esc(v)}</li>`).join('')}</ol></div>` : ''}
         ${list(c.bullets)}${list(c.ticks, 'ticks')}${list(c.crosses, 'crosses')}
         ${c.zones ? `<div class="zones">${c.zones.map(z => `<div class="zone" style="--c:${z.c}"><span><b>${esc(L(z.t))}</b>${esc(L(z.d))}</span></div>`).join('')}</div>` : ''}
         ${c.callout ? `<div class="callout ${c.danger ? 'danger' : ''}">${esc(L(c.callout))}</div>` : ''}
@@ -966,20 +977,25 @@ const REG = {
   }
 };
 function regLink(p, embed = false) {
-  const d = new Date(p.at), z = n => String(n).padStart(2, '0');
-  const at = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
   const v = {
     [REG.q.name]: p.name.trim(), [REG.q.company]: p.company.trim(), [REG.q.role]: p.role.trim(), [REG.q.email]: p.email.trim(),
-    [REG.q.at]: at, [REG.q.score]: `${p.score}/${QUESTIONS.length}`, [REG.q.no]: p.no,
-    [REG.q.lang]: state.lang.toUpperCase(), [REG.q.decl]: '"Tak / Yes"'
+    [REG.q.at]: p.atText, [REG.q.score]: p.scoreText, [REG.q.no]: p.no,
+    [REG.q.lang]: p.lang, [REG.q.decl]: '"Tak / Yes"'
   };
   return REG.url + '?id=' + REG.id + Object.entries(v).map(([k, s]) => `&${k}=${encodeURIComponent(s)}`).join('') + (embed ? '&embed=true' : '');
 }
-function newNumber(d) {
-  const p = n => String(n).padStart(2, '0');
+/* Numer potwierdzenia = data + kod kontrolny z imienia i nazwiska, czasu zaliczenia, wyniku i języka.
+   Pól wpisanych do Forms nie da się zablokować, więc raport (raport.html) liczy kod ponownie
+   i oznacza wpis, w którym ktoś zmienił te dane. To zabezpieczenie przed ręczną zmianą, nie przed
+   kimś, kto przeczyta kod strony – ten sam algorytm jest w raport.html. */
+const SIGN_SALT = 'TW-BHP-ZACH-GROJ-2026';
+const normName = v => String(v || '').toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[^a-z0-9]/g, '');
+function stamp(d) { const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
+function signNumber(name, at, score, lang) {
+  const h = sha256hex([SIGN_SALT, normName(name), at, score, lang].join('|'));
   const abc = 'ABCDEFGHJKLMNPRSTUVWXYZ23456789'; let s = '';
-  const r = new Uint32Array(4); crypto.getRandomValues(r); r.forEach(n => s += abc[n % abc.length]);
-  return `BHP-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${s}`;
+  for (let i = 0; i < 6; i++) s += abc[parseInt(h.substr(i * 2, 2), 16) % abc.length];
+  return `BHP-${at.slice(0, 10).replace(/-/g, '')}-${s}`;
 }
 
 const ACT = {
@@ -1006,8 +1022,8 @@ const ACT = {
   review: () => { state.mod = 0; state.card = 0; go('module'); },
   getPass: () => {
     if (!state.declared) return;
-    const at = new Date();
-    state.pass = { ...state.person, score: state.result.score, at: at.toISOString(), no: newNumber(at) };
+    const d = new Date(), atText = stamp(d), scoreText = `${state.result.score}/${QUESTIONS.length}`, lang = state.lang.toUpperCase();
+    state.pass = { ...state.person, score: state.result.score, at: d.toISOString(), atText, scoreText, lang, no: signNumber(state.person.name, atText, scoreText, lang) };
     go('reg');
   },
   regDone: () => go('pass'),
