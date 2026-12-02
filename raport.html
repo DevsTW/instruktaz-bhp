@@ -60,11 +60,9 @@ input:focus, select:focus { outline: none; border-color: var(--tw-deep); box-sha
 .s-head p { margin: 1mm 0 0; color: var(--muted); font-size: 10pt; }
 .logos { display: flex; gap: 5mm; align-items: center; justify-content: flex-end; flex-shrink: 0; margin-top: 1.5mm; }
 .logos img { height: 9mm; width: auto; }
-.meta { display: flex; flex-wrap: wrap; gap: 3mm 12mm; margin: 3.5mm 0 2.5mm; font-size: 10.5pt; }
+.meta { display: flex; flex-wrap: wrap; gap: 3mm 12mm; margin: 3.5mm 0 3.5mm; font-size: 10.5pt; }
 .meta b { margin-right: 2mm; }
 .meta .fill { display: inline-block; min-width: 60mm; border-bottom: 1px solid var(--ink); }
-.decl { font-size: 9pt; margin: 0 0 3mm; line-height: 1.4; }
-.decl i { color: var(--muted); }
 table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
 th, td { border: 1px solid #9AA3AD; padding: 1.4mm 2mm; text-align: left; vertical-align: middle; }
 thead th { background: var(--tw-soft); font-weight: 700; font-size: 8.5pt; line-height: 1.2; border-bottom: 2px solid var(--tw); }
@@ -72,7 +70,7 @@ thead th small { display: block; font-weight: 500; color: var(--muted); }
 tbody tr { height: 10mm; }
 td.n { color: var(--muted); font-weight: 600; }
 td.n { text-align: center; width: 9mm; }
-th.sig { width: 55mm; }
+th.sig { width: 70mm; }
 td.no { font-family: var(--f-mono); font-size: 8.5pt; white-space: nowrap; }
 tr.off td:not(.pick) { opacity: .35; }
 .pick { width: 17mm; white-space: nowrap; }
@@ -173,7 +171,7 @@ async function fetchRows() {
     const d = await api({});
     loadedAt = new Date();
     load(d.wpisy.map(w => ({ id: w.id, name: w.imie_nazwisko, company: w.firma, role: w.stanowisko, email: w.email,
-      at: stamp(new Date(w.utworzono)), score: `${w.wynik}/${w.max_wynik}`, no: w.numer, lang: w.jezyk })), false);
+      at: stamp(new Date(w.utworzono)), no: w.numer, lang: w.jezyk })), false);
     $('#tools').hidden = false;
   } catch (e) {
     if (e.message === 'haslo') { password = ''; setStatus('Nieprawidłowe hasło.', 'err'); $('#pw').focus(); }
@@ -212,8 +210,8 @@ function render() {
     return `<tr class="${r.sel ? '' : 'off'}">
       <td class="pick"><input type="checkbox" data-pick="${esc(r.no)}" ${r.sel ? 'checked' : ''} aria-label="Uwzględnij na wydruku: ${esc(r.name)}">${sample ? '' : `<button class="del" type="button" data-del="${r.id}" title="Usuń wpis z rejestru" aria-label="Usuń wpis: ${esc(r.name)}">${TRASH}</button>`}</td>
       <td class="n">${num}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.company)}</td><td>${esc(r.role)}</td>
-      <td>${esc(fmtAt(r.at))}</td><td>${esc(r.score)}</td><td class="no">${esc(r.no)}</td><td></td></tr>`;
-  }).join('') + Array.from({ length: blank }, () => `<tr><td class="pick"></td><td class="n">${++n}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('');
+      <td>${esc(fmtAt(r.at))}</td><td class="no">${esc(r.no)}</td><td></td></tr>`;
+  }).join('') + Array.from({ length: blank }, () => `<tr><td class="pick"></td><td class="n">${++n}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('');
   const now = new Date();
   sh.innerHTML = `<div class="s-band">
       <img src="img/logo-tw-full.png" alt="Tramwaje Warszawskie – Przyjazne ludziom i miastu">
@@ -221,7 +219,7 @@ function render() {
     </div>
     <div class="s-stripe"></div>
     <div class="s-head">
-      <div><h1>Lista osób po instruktażu BHP${sample ? '<span class="sample">PRZYKŁAD – DANE WYMYŚLONE</span>' : ''}</h1>
+      <div><h1>Lista obecności na instruktażu BHP${sample ? '<span class="sample">PRZYKŁAD – DANE WYMYŚLONE</span>' : ''}</h1>
         <p><i>OHS induction for site visitors – attendance list</i></p></div>
       <div class="partners">Wykonawca / Contractor<div class="logos"><img src="img/logo-zue.png" alt="Grupa ZUE"><img src="img/logo-fabe.png" alt="FABE Polska"></div></div>
     </div>
@@ -229,16 +227,15 @@ function render() {
       <span><b>Data wizyty:</b>${visit ? esc(fmtDate(visit)) : '<span class="fill"></span>'}</span>
       <span><b>Przedstawiciel budowy:</b>${rep ? esc(rep) : '<span class="fill"></span>'}</span>
     </div>
-    <p class="decl">Podpisem potwierdzam, że przed wejściem na teren budowy odbyłem/odbyłam instruktaż BHP dla gości budowy, znam zasady bezpieczeństwa obowiązujące na budowie i będę ich przestrzegać oraz otrzymałem/otrzymałam środki ochrony indywidualnej.<br><i>By signing, I confirm that I completed the OHS induction for site visitors before entering the site, know the site safety rules and will follow them, and have received personal protective equipment.</i></p>
     <table>
       <thead><tr>
         <th class="pick"></th><th>Lp.<small>No.</small></th><th>Imię i nazwisko<small>Full name</small></th><th>Firma<small>Company</small></th><th>Stanowisko<small>Job title</small></th>
-        <th>Instruktaż zaliczony<small>Induction passed</small></th><th>Wynik<small>Score</small></th><th>Nr potwierdzenia<small>Confirmation no.</small></th>
+        <th>Instruktaż zaliczony<small>Induction passed</small></th><th>Nr potwierdzenia<small>Confirmation no.</small></th>
         <th class="sig">Podpis – odbiór środków ochrony<small>Signature – PPE received</small></th>
       </tr></thead>
       <tbody>${body}</tbody>
     </table>
-    <div class="foot"><span>Źródło: elektroniczny rejestr instruktażu BHP – wynik testu ocenia i zapisuje serwer, bez możliwości ręcznej zmiany${sample ? ' (przykład)' : ''}. Wygenerowano ${esc(now.toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }))}.</span><span class="credit">powered by Tramwaje Warszawskie · Patryk Czyżewski</span></div>`;
+    <div class="foot"><span>Źródło: elektroniczny rejestr instruktażu BHP – wpis dodaje serwer po zaliczeniu testu, bez możliwości ręcznej zmiany${sample ? ' (przykład)' : ''}. Wygenerowano ${esc(now.toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }))}.</span><span class="credit">powered by Tramwaje Warszawskie · Patryk Czyżewski</span></div>`;
   $('#print').disabled = !chosen.length && !blank;
   $('#count').className = 'status';
   $('#count').textContent = `Na wydruku: ${chosen.length} ${plural(chosen.length, 'osoba', 'osoby', 'osób')}${blank ? ` + ${blank} ${plural(blank, 'pusty wiersz', 'puste wiersze', 'pustych wierszy')}` : ''}.`;
@@ -252,13 +249,13 @@ async function removeRow(id) {
 }
 function sampleRows() {
   return [
-    ['Anna Nowak', 'Grupa ZUE', 'Kierownik robót', '2026-11-28 09:14', '5/5', 'BHP-20261128-RW8BU5'],
-    ['Piotr Wiśniewski', 'FABE Polska', 'Inspektor nadzoru', '2026-11-28 10:02', '4/5', 'BHP-20261128-2L7WLG'],
-    ['John Smith', 'Example Rail Ltd.', 'Project engineer', '2026-11-29 16:45', '5/5', 'BHP-20261129-L83YVH'],
-    ['Katarzyna Zielińska', 'Tramwaje Warszawskie', 'Specjalistka ds. inwestycji', '2026-11-30 07:58', '4/5', 'BHP-20261130-CHZ84A'],
-    ['Marek Lewandowski', 'Projekt-Tor Sp. z o.o.', 'Projektant', '2026-11-30 08:21', '5/5', 'BHP-20261130-NG5HTN'],
-    ['Tomasz Kamiński', 'Grupa ZUE', 'Geodeta', '2026-11-30 08:40', '5/5', 'BHP-20261130-DARXV4']
-  ].map(([name, company, role, at, score, no], i) => ({ id: -1 - i, name, company, role, email: normName(name) + '@example.com', at, score, no }));
+    ['Anna Nowak', 'Grupa ZUE', 'Kierownik robót', '2026-11-28 09:14', 'BHP-20261128-RW8BU5'],
+    ['Piotr Wiśniewski', 'FABE Polska', 'Inspektor nadzoru', '2026-11-28 10:02', 'BHP-20261128-2L7WLG'],
+    ['John Smith', 'Example Rail Ltd.', 'Project engineer', '2026-11-29 16:45', 'BHP-20261129-L83YVH'],
+    ['Katarzyna Zielińska', 'Tramwaje Warszawskie', 'Specjalistka ds. inwestycji', '2026-11-30 07:58', 'BHP-20261130-CHZ84A'],
+    ['Marek Lewandowski', 'Projekt-Tor Sp. z o.o.', 'Projektant', '2026-11-30 08:21', 'BHP-20261130-NG5HTN'],
+    ['Tomasz Kamiński', 'Grupa ZUE', 'Geodeta', '2026-11-30 08:40', 'BHP-20261130-DARXV4']
+  ].map(([name, company, role, at, no], i) => ({ id: -1 - i, name, company, role, email: normName(name) + '@example.com', at, no }));
 }
 
 $('#login').addEventListener('submit', e => { e.preventDefault(); password = $('#pw').value.trim(); $('#pw').value = ''; fetchRows(); });
@@ -272,7 +269,7 @@ $('#sheet').addEventListener('change', e => { const no = e.target.dataset.pick; 
 $('#sheet').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) removeRow(b.dataset.del); });
 $('#print').addEventListener('click', () => {
   const t = document.title, v = $('#visit').value;
-  document.title = `Lista instruktażu BHP ${v ? fmtDate(v) : new Date().toLocaleDateString('pl-PL')}`;
+  document.title = `Lista obecności – instruktaż BHP ${v ? fmtDate(v) : new Date().toLocaleDateString('pl-PL')}`;
   window.print();
   document.title = t;
 });
