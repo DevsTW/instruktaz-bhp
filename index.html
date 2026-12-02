@@ -391,8 +391,8 @@ const T = {
     kicker: 'Dla gości budowy', heroTitle: 'Bezpiecznie na budowie tunelu tramwajowego',
     heroSub: 'Trasa tramwajowa do Wilanowa, odcinek od Dworca Zachodniego do skrzyżowania z ul. Grójecką.',
     chooseLang: 'Wybierz język instruktażu', plName: 'Polski', plSub: 'Instruktaż po polsku', enName: 'English', enSub: 'Induction in English',
-    meta: ['ok. 10 minut', '5 krótkich modułów', 'Test: 10 pytań'],
-    howTitle: 'Jak to działa', steps: ['Podajesz swoje dane', 'Przechodzisz 5 krótkich modułów ze zdjęciami z budowy', 'Rozwiązujesz test – zaliczenie od 8/10', 'Pokazujesz potwierdzenie przedstawicielowi budowy'],
+    meta: ['ok. 10 minut', '5 krótkich modułów', 'Test: 5 pytań'],
+    howTitle: 'Jak to działa', steps: ['Podajesz swoje dane', 'Przechodzisz 5 krótkich modułów ze zdjęciami z budowy', 'Rozwiązujesz test – zaliczenie od 4/5', 'Pokazujesz potwierdzenie przedstawicielowi budowy'],
     partnersLabel: 'Na podstawie szkolenia informacyjnego BHP przygotowanego przez:',
     start: 'Zaczynamy', protoFoot: 'Prototyp aplikacji – wersja do prezentacji',
     detailsKicker: 'Krok 1', detailsTitle: 'Twoje dane', detailsSub: 'Potrzebujemy ich do rejestru osób przeszkolonych.',
@@ -404,7 +404,7 @@ const T = {
     moduleOf: (i, n) => `Moduł ${i} z ${n}`, test: 'Test', zoom: 'Powiększ', close: 'Zamknij',
     qOf: (i, n) => `Pytanie ${i} z ${n}`, ok: 'Dobrze!', bad: 'Niestety nie.', seeResult: 'Zobacz wynik',
     passTitle: 'Test zaliczony', failTitle: 'Jeszcze nie tym razem', of: 'z', correctOf: (s, n) => `${s} z ${n} poprawnych odpowiedzi`,
-    need: 'Do zaliczenia potrzebujesz co najmniej 8 poprawnych odpowiedzi.', retry: 'Rozwiąż test ponownie', review: 'Wróć do modułów',
+    need: 'Do zaliczenia potrzebujesz co najmniej 4 poprawnych odpowiedzi z 5.', retry: 'Rozwiąż test ponownie', review: 'Wróć do modułów',
     declTitle: 'Oświadczenie', declText: 'Oświadczam, że zapoznałem/zapoznałam się z instruktażem BHP, znam przedstawione zasady i zobowiązuję się ich przestrzegać podczas pobytu na budowie.',
     getPass: 'Zapisz i pokaż potwierdzenie', saving: 'Zapisuję wynik…', passKicker: 'Potwierdzenie instruktażu BHP', passTitleCard: 'Instruktaż zaliczony',
     lCompany: 'Firma', lRole: 'Stanowisko', lDate: 'Data i godzina', lScore: 'Wynik', lNo: 'Numer', none: '—',
@@ -422,8 +422,8 @@ const T = {
     kicker: 'For site visitors', heroTitle: 'Stay safe on the tram tunnel construction site',
     heroSub: 'Wilanów tram route, section from Warszawa Zachodnia (West Station) to the junction with Grójecka Street.',
     chooseLang: 'Choose your language', plName: 'Polski', plSub: 'Instruktaż po polsku', enName: 'English', enSub: 'Induction in English',
-    meta: ['about 10 minutes', '5 short modules', 'Test: 10 questions'],
-    howTitle: 'How it works', steps: ['Enter your details', 'Go through 5 short modules with photos from the site', 'Take the test – pass mark 8/10', 'Show your confirmation to the site representative'],
+    meta: ['about 10 minutes', '5 short modules', 'Test: 5 questions'],
+    howTitle: 'How it works', steps: ['Enter your details', 'Go through 5 short modules with photos from the site', 'Take the test – pass mark 4/5', 'Show your confirmation to the site representative'],
     partnersLabel: 'Based on the OHS information training prepared by:',
     start: "Let's start", protoFoot: 'App prototype – presentation version',
     detailsKicker: 'Step 1', detailsTitle: 'Your details', detailsSub: 'We need them for the register of trained visitors.',
@@ -435,7 +435,7 @@ const T = {
     moduleOf: (i, n) => `Module ${i} of ${n}`, test: 'Test', zoom: 'Enlarge', close: 'Close',
     qOf: (i, n) => `Question ${i} of ${n}`, ok: 'Correct!', bad: 'Not quite.', seeResult: 'See your score',
     passTitle: 'Test passed', failTitle: 'Not this time', of: 'of', correctOf: (s, n) => `${s} of ${n} correct answers`,
-    need: 'You need at least 8 correct answers to pass.', retry: 'Retake the test', review: 'Back to the modules',
+    need: 'You need at least 4 correct answers out of 5 to pass.', retry: 'Retake the test', review: 'Back to the modules',
     declTitle: 'Declaration', declText: 'I declare that I have completed the OHS induction, understand the rules presented and undertake to follow them while on the construction site.',
     getPass: 'Save and show my confirmation', saving: 'Saving your result…', passKicker: 'OHS induction confirmation', passTitleCard: 'Induction passed',
     lCompany: 'Company', lRole: 'Job title', lDate: 'Date and time', lScore: 'Score', lNo: 'Number', none: '—',
@@ -571,38 +571,28 @@ const MODULES = [
 
 /* ---------- Test (poprawna odpowiedź zawsze pierwsza w danych; kolejność jest losowana) ---------- */
 const QUESTIONS = [
-  { q: { pl: 'Jakie środki ochrony indywidualnej musi mieć każdy gość budowy?', en: 'What personal protective equipment must every site visitor have?' },
-    a: { pl: ['Kask ochronny, kamizelkę odblaskową i obuwie ochronne S3', 'Tylko kamizelkę odblaskową', 'Żadnych, jeśli jest z przedstawicielem budowy'], en: ['A protective helmet, a reflective vest and S3 safety footwear', 'Only a reflective vest', 'None, if accompanied by a site representative'] },
-    x: { pl: 'Kask, kamizelka i obuwie S3 obowiązują każdego gościa – także w towarzystwie przedstawiciela budowy.', en: 'A helmet, a vest and S3 footwear are required for every visitor – even when accompanied.' } },
-  { q: { pl: 'Ogłoszono ewakuację. Co robisz?', en: 'Evacuation has been announced. What do you do?' },
-    a: { pl: ['Natychmiast opuszczam strefę prac i idę na miejsce zbiórki', 'Czekam na przedstawiciela budowy tam, gdzie jestem', 'Wracam po swoje rzeczy, a potem wychodzę'], en: ['I immediately leave the work area and go to the assembly point', 'I wait for the site representative where I am', 'I go back for my belongings, then leave'] },
-    x: { pl: 'Po ogłoszeniu ewakuacji nie czekasz i nie wracasz po rzeczy – od razu idziesz na miejsce zbiórki.', en: 'When evacuation is announced, do not wait or go back for your things – go straight to the assembly point.' } },
-  { q: { pl: 'Jak długo zostajesz na miejscu zbiórki?', en: 'How long do you stay at the assembly point?' },
-    a: { pl: ['Do odwołania ewakuacji', 'Około 5 minut', 'Aż uznam, że jest już bezpiecznie'], en: ['Until the evacuation is called off', 'About 5 minutes', 'Until I decide it is safe'] },
-    x: { pl: 'Zostajesz do odwołania ewakuacji – tylko wtedy wiadomo, że wszyscy są bezpieczni.', en: 'Stay until the evacuation is called off – only then is everyone accounted for.' } },
-  { q: { pl: 'Gdzie jest miejsce zbiórki?', en: 'Where is the assembly point?' },
-    a: { pl: ['Przy wejściu na teren budowy, od strony ul. Bitwy Warszawskiej 1920 r.', 'W tunelu, przy wyjściu ewakuacyjnym nr 2', 'Na przystanku przy Dworcu Zachodnim'], en: ['At the site entrance, on the Bitwy Warszawskiej 1920 r. Street side', 'In the tunnel, at emergency exit no. 2', 'At the bus stop by Warszawa Zachodnia station'] },
-    x: { pl: 'Miejsce zbiórki jest przy wejściu na teren budowy, od strony ul. Bitwy Warszawskiej 1920 r.', en: 'The assembly point is at the site entrance, on the Bitwy Warszawskiej 1920 r. Street side.' } },
-  { q: { pl: 'Na swojej drodze widzisz pracującą koparkę. Co robisz?', en: 'You see a working excavator in your path. What do you do?' },
-    a: { pl: ['Zatrzymuję się w bezpiecznej odległości, nawiązuję kontakt wzrokowy z operatorem i czekam na jego wyraźny sygnał', 'Szybko przechodzę obok – operator na pewno mnie widzi', 'Przechodzę za maszyną, tam jest bezpieczniej'], en: ['I stop at a safe distance, make eye contact with the operator and wait for a clear signal', 'I walk past quickly – the operator surely sees me', 'I walk behind the machine – it is safer there'] },
-    x: { pl: 'Zatrzymaj się, nawiąż kontakt wzrokowy i poczekaj na wyraźny sygnał operatora.', en: "Stop, make eye contact and wait for the operator's clear signal." } },
-  { q: { pl: 'Do której strefy wokół koparki nie wolno Ci wchodzić?', en: 'Which zone around an excavator must you never enter?' },
-    a: { pl: ['Do strefy 2 – bezpośrednio przy maszynie i w zasięgu jej ramienia', 'Do pola widzenia operatora', 'Mogę wejść wszędzie, jeśli mam kask'], en: ['Zone 2 – right next to the machine and within reach of its arm', "The operator's field of view", 'I can enter any zone if I wear a helmet'] },
-    x: { pl: 'Strefa 2 to obszar tuż przy maszynie i w zasięgu jej ramienia – tam nie wchodzisz.', en: 'Zone 2 is right next to the machine and within reach of its arm – never enter it.' } },
-  { q: { pl: 'Czy możesz zakładać, że operator maszyny Cię widzi?', en: 'Can you assume that the machine operator sees you?' },
-    a: { pl: ['Nie – operator może nie widzieć osoby w martwym polu maszyny', 'Tak – maszyna sama się zatrzyma, gdy ktoś jest blisko', 'Tak, jeśli mam na sobie kamizelkę odblaskową'], en: ["No – the operator may not see a person in the machine's blind spot", 'Yes – the machine stops automatically when someone is close', 'Yes, if I am wearing a reflective vest'] },
-    x: { pl: 'Operator może Cię nie widzieć, a maszyna nie zatrzyma się sama.', en: 'The operator may not see you, and the machine will not stop by itself.' } },
-  { q: { pl: 'Którędy możesz się poruszać po budowie?', en: 'How may you move around the construction site?' },
-    a: { pl: ['Tylko wyznaczonymi drogami dojścia, razem z przedstawicielem budowy', 'Najkrótszą drogą, jeśli nikt w pobliżu nie pracuje', 'Dowolnie, jeśli mam środki ochrony indywidualnej'], en: ['Only along designated access routes, together with the site representative', 'By the shortest route, if nobody is working nearby', 'Anywhere, if I wear personal protective equipment'] },
-    x: { pl: 'Poruszasz się tylko wyznaczonymi drogami dojścia i zawsze z przedstawicielem budowy.', en: 'Use designated access routes only, and always with the site representative.' } },
-  { q: { pl: 'Co z poniższych jest zabronione na budowie?', en: 'Which of the following is prohibited on site?' },
-    a: { pl: ['Poruszanie się po budowie bez opiekuna', 'Informowanie opiekuna o wyjściu z budowy', 'Korzystanie z wyznaczonych dróg dojścia'], en: ['Moving around the site unaccompanied', 'Telling the site representative that I am leaving the site', 'Using designated access routes'] },
-    x: { pl: 'Samodzielne poruszanie się po budowie jest zabronione. Pozostałe odpowiedzi to obowiązki gościa.', en: 'Moving around unaccompanied is prohibited. The other answers are things a visitor must do.' } },
-  { q: { pl: 'Zauważasz sytuację, która zagraża zdrowiu lub życiu. Co robisz?', en: 'You notice a situation that puts health or life at risk. What do you do?' },
-    a: { pl: ['Ostrzegam osoby w niebezpieczeństwie i opuszczam strefę zagrożenia', 'Robię zdjęcie i idę dalej', 'Nic – to sprawa kierownika budowy'], en: ['I warn those in danger and leave the area', 'I take a photo and carry on', "Nothing – it is the site manager's job"] },
-    x: { pl: 'Ostrzeż osoby w niebezpieczeństwie i opuść strefę zagrożenia.', en: 'Warn those in danger and leave the area.' } }
+  /* Pytania z karty odpowiedzi BHP („TEST – KARTA ODPOWIEDZI”), z poprawionymi literówkami. Klucz: 1A, 2C, 3C, 4A, 5B. */
+  { q: { pl: 'Jakie ubrania są odpowiednie do wejścia na budowę?', en: 'What clothing and equipment are appropriate for entering the construction site?' },
+    a: { pl: ['Hełm ochronny\nButy ochronne S3\nKamizelka odblaskowa', 'Hełm ochronny\nKurtka przeciwdeszczowa\nButy do biegania', 'Bluza z kapturem\nKamizelka ochronna\nKlapki'],
+         en: ['Protective helmet\nS3 safety footwear\nReflective vest', 'Protective helmet\nRain jacket\nRunning shoes', 'Hooded sweatshirt\nProtective vest\nFlip-flops'] },
+    x: { pl: 'Na budowie obowiązują: hełm ochronny, buty ochronne S3 i kamizelka odblaskowa.', en: 'A protective helmet, S3 safety footwear and a reflective vest are required on site.' } },
+  { q: { pl: 'Czego nie wnosić na budowę?', en: 'What must not be brought onto the construction site?' },
+    a: { pl: ['Materiałów powszechnie niebezpiecznych\nAlkoholu\nJedzenia', 'Telefonu komórkowego\nPapierosów\nAlkoholu', 'Alkoholu\nJedzenia\nLaptopa'],
+         en: ['Materials generally considered hazardous\nAlcohol\nFood', 'Mobile phone\nCigarettes\nAlcohol', 'Alcohol\nFood\nLaptop'] },
+    x: { pl: 'Na budowę nie wnosi się materiałów powszechnie uznawanych za niebezpieczne, alkoholu ani jedzenia.', en: 'Materials generally considered hazardous, alcohol and food must not be brought onto the site.' } },
+  { q: { pl: 'Ile jest wyjść ewakuacyjnych?', en: 'How many emergency exits are there?' },
+    a: { pl: ['3', '1', '4'], en: ['3', '1', '4'] },
+    x: { pl: 'Z tunelu prowadzą trzy wyjścia ewakuacyjne.', en: 'Three emergency exits lead out of the tunnel.' } },
+  { q: { pl: 'Do czego jest zobowiązany gość wchodzący na teren budowy?', en: 'What must a visitor do when entering the construction site?' },
+    a: { pl: ['Poruszać się w towarzystwie przedstawiciela budowy\nStosować zalecane środki ochrony indywidualnej\nPoruszać się wyznaczonymi ciągami komunikacyjnymi', 'Poruszać się po budowie samodzielnie\nStosować zalecane środki ochrony indywidualnej\nSpożywać posiłki', 'Stosować się do zaleceń przedstawiciela budowy\nZgłosić przedstawicielowi budowy opuszczenie terenu budowy\nPoruszać się poza wyznaczonymi ciągami komunikacyjnymi'],
+         en: ['Move around with the site representative\nUse the recommended personal protective equipment\nUse the designated walkways', 'Move around the site alone\nUse the recommended personal protective equipment\nEat meals', "Follow the site representative's instructions\nTell the site representative when leaving the site\nWalk outside the designated walkways"] },
+    x: { pl: 'Gość porusza się z przedstawicielem budowy, stosuje zalecane środki ochrony indywidualnej i chodzi wyznaczonymi ciągami komunikacyjnymi. W pozostałych odpowiedziach jest coś, czego robić nie wolno.', en: 'A visitor stays with the site representative, uses the recommended personal protective equipment and keeps to the designated walkways. The other answers each include something that is not allowed.' } },
+  { q: { pl: 'Czego nie można robić na budowie?', en: 'What is not allowed on the construction site?' },
+    a: { pl: ['Spożywania alkoholu\nPalenia wyrobów tytoniowych\nSpożywania posiłków', 'Palenia wyrobów tytoniowych\nSpożywania posiłków\nPoruszania się w towarzystwie przedstawiciela budowy', 'Samowolnego poruszania się po terenie budowy\nWnoszenia materiałów powszechnie niebezpiecznych\nStosowania zalecanych środków ochrony indywidualnej'],
+         en: ['Drinking alcohol\nSmoking tobacco products\nEating meals', 'Smoking tobacco products\nEating meals\nMoving around with the site representative', 'Moving around the site unaccompanied\nBringing in materials generally considered hazardous\nUsing the recommended personal protective equipment'] },
+    x: { pl: 'Na budowie nie wolno spożywać alkoholu, palić ani spożywać posiłków. Poruszanie się z przedstawicielem budowy i stosowanie środków ochrony to obowiązki gościa.', en: 'Drinking alcohol, smoking and eating are not allowed on site. Staying with the site representative and using protective equipment are things a visitor must do.' } }
 ];
-const PASS_MARK = 8;
+const PASS_MARK = 4;
 
 /* ---------- Kod dostępu ----------
    Utrudnienie dla przypadkowych osób, a nie zabezpieczenie: w pliku zapisany jest tylko skrót (SHA-256) kodu.
@@ -836,7 +826,7 @@ function viewQuiz() {
   const opts = z.perms[qi].map((orig, i) => {
     let cls = '';
     if (answered) cls = orig === 0 ? 'is-ok' : (orig === picked ? 'is-bad' : 'dim');
-    return `<button type="button" class="opt ${cls}" data-act="answer" data-o="${orig}" ${answered ? 'disabled' : ''}><span class="k">${'ABC'[i]}</span><span>${esc(L(q.a)[orig])}</span></button>`;
+    return `<button type="button" class="opt ${cls}" data-act="answer" data-o="${orig}" ${answered ? 'disabled' : ''}><span class="k">${'ABC'[i]}</span><span>${esc(L(q.a)[orig]).replace(/\n/g, '<br>')}</span></button>`;
   }).join('');
   const fb = answered ? `<div class="fb ${picked === 0 ? 'ok' : 'bad'}" role="status"><b>${esc(picked === 0 ? x.ok : x.bad)}</b><span>${esc(L(q.x))}</span></div>` : '';
   const last = z.idx === QUESTIONS.length - 1;

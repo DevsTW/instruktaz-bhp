@@ -4,11 +4,13 @@ import { corsHeaders, db, json, ORIGINS, sha256hex } from '../_shared/wspolne.ts
 
 // Ten sam skrót kodu dostępu co w index.html (kod jest w zaproszeniu, w kodzie strony jest tylko skrót).
 const ACCESS_HASH = '9dd0bc27084300bb3fa07844ceb087b5f9d6239e9f554dd86b4b559ca86bc27e';
-// Klucz odpowiedzi: numer poprawnej odpowiedzi w kolejności z danych aplikacji (QUESTIONS w index.html).
-// Zmieniając pytania w aplikacji, zmień też ten klucz.
-const KEY = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+// Klucz odpowiedzi: numer poprawnej odpowiedzi w kolejności z danych aplikacji (QUESTIONS w index.html)
+// i próg zaliczenia. Zmieniając pytania w aplikacji, zmień też ten klucz.
+// Test z karty odpowiedzi BHP: 5 pytań, zaliczenie od 4 poprawnych.
+const TESTS: Record<number, { key: number[]; pass: number }> = {
+  5: { key: [0, 0, 0, 0, 0], pass: 4 },
+};
 const OPTIONS = 3;
-const PASS_MARK = 8;
 
 const normCode = (v: unknown) => String(v ?? '').trim().toUpperCase().replace(/\s+/g, '');
 const clean = (v: unknown) => String(v ?? '').replace(/\s+/g, ' ').trim();
@@ -44,12 +46,14 @@ Deno.serve(async (req) => {
   if (b.oswiadczenie !== true) bad.push('oswiadczenie');
   if (!['PL', 'EN'].includes(lang)) bad.push('lang');
   const ans = b.odpowiedzi;
-  if (!Array.isArray(ans) || ans.length !== KEY.length || !ans.every((v) => Number.isInteger(v) && v >= 0 && v < OPTIONS)) bad.push('odpowiedzi');
+  const test = Array.isArray(ans) ? TESTS[ans.length] : undefined;
+  if (!test || !(ans as unknown[]).every((v) => Number.isInteger(v) && (v as number) >= 0 && (v as number) < OPTIONS)) bad.push('odpowiedzi');
   if (bad.length) return json({ error: 'dane', pola: bad }, 400, origin);
 
   const answers = ans as number[];
-  const score = answers.filter((v, i) => v === KEY[i]).length;
-  if (score < PASS_MARK) return json({ error: 'niezaliczony', wynik: score, max: KEY.length }, 422, origin);
+  const { key, pass } = test!;
+  const score = answers.filter((v, i) => v === key[i]).length;
+  if (score < pass) return json({ error: 'niezaliczony', wynik: score, max: key.length }, 422, origin);
 
   const sb = db();
   // Ograniczenie: najwyżej 3 zapisy z tego samego adresu e-mail w ciągu 10 minut.
@@ -62,11 +66,11 @@ Deno.serve(async (req) => {
     const now = new Date();
     const row = {
       utworzono: now.toISOString(), imie_nazwisko: p.name, firma: p.company, stanowisko: p.role, email: p.email,
-      jezyk: lang, wynik: score, max_wynik: KEY.length, numer: newNumber(now), odpowiedzi: answers,
+      jezyk: lang, wynik: score, max_wynik: key.length, numer: newNumber(now), odpowiedzi: answers,
       zgoda_rodo: true, oswiadczenie: true,
     };
     const { error } = await sb.from('rejestr').insert(row);
-    if (!error) return json({ numer: row.numer, utworzono: row.utworzono, wynik: score, max: KEY.length }, 201, origin);
+    if (!error) return json({ numer: row.numer, utworzono: row.utworzono, wynik: score, max: key.length }, 201, origin);
     if (error.code !== '23505') return json({ error: 'serwer' }, 500, origin); // 23505 = numer już istnieje, losujemy ponownie
   }
   return json({ error: 'serwer' }, 500, origin);

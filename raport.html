@@ -252,12 +252,12 @@ async function removeRow(id) {
 }
 function sampleRows() {
   return [
-    ['Anna Nowak', 'Grupa ZUE', 'Kierownik robót', '2026-11-28 09:14', '10/10', 'BHP-20261128-RW8BU5'],
-    ['Piotr Wiśniewski', 'FABE Polska', 'Inspektor nadzoru', '2026-11-28 10:02', '9/10', 'BHP-20261128-2L7WLG'],
-    ['John Smith', 'Example Rail Ltd.', 'Project engineer', '2026-11-29 16:45', '10/10', 'BHP-20261129-L83YVH'],
-    ['Katarzyna Zielińska', 'Tramwaje Warszawskie', 'Specjalistka ds. inwestycji', '2026-11-30 07:58', '8/10', 'BHP-20261130-CHZ84A'],
-    ['Marek Lewandowski', 'Projekt-Tor Sp. z o.o.', 'Projektant', '2026-11-30 08:21', '9/10', 'BHP-20261130-NG5HTN'],
-    ['Tomasz Kamiński', 'Grupa ZUE', 'Geodeta', '2026-11-30 08:40', '9/10', 'BHP-20261130-DARXV4']
+    ['Anna Nowak', 'Grupa ZUE', 'Kierownik robót', '2026-11-28 09:14', '5/5', 'BHP-20261128-RW8BU5'],
+    ['Piotr Wiśniewski', 'FABE Polska', 'Inspektor nadzoru', '2026-11-28 10:02', '4/5', 'BHP-20261128-2L7WLG'],
+    ['John Smith', 'Example Rail Ltd.', 'Project engineer', '2026-11-29 16:45', '5/5', 'BHP-20261129-L83YVH'],
+    ['Katarzyna Zielińska', 'Tramwaje Warszawskie', 'Specjalistka ds. inwestycji', '2026-11-30 07:58', '4/5', 'BHP-20261130-CHZ84A'],
+    ['Marek Lewandowski', 'Projekt-Tor Sp. z o.o.', 'Projektant', '2026-11-30 08:21', '5/5', 'BHP-20261130-NG5HTN'],
+    ['Tomasz Kamiński', 'Grupa ZUE', 'Geodeta', '2026-11-30 08:40', '5/5', 'BHP-20261130-DARXV4']
   ].map(([name, company, role, at, score, no], i) => ({ id: -1 - i, name, company, role, email: normName(name) + '@example.com', at, score, no }));
 }
 
