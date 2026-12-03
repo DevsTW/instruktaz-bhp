@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Instruktaż BHP – goście budowy</title>
 <meta name="robots" content="noindex, nofollow">
+<!-- Strona ma własny tryb jasny i ciemny: przeglądarka nie ma jej przyciemniać na siłę (Samsung Internet, Chrome). -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="theme-color" content="#FFFFFF">
 <script>
 /* Motyw jasny/ciemny: wybór z przełącznika (zapamiętany w tej przeglądarce) albo ustawienie systemu. Przed CSS, żeby strona nie mrugała. */
 (function () { var m = null; try { m = localStorage.getItem('bhp-motyw'); } catch (e) {} if (m !== 'light' && m !== 'dark') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = m; })();
@@ -36,13 +39,25 @@
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --r: 14px;
 }
-/* Tryb ciemny: data-theme ustawia skrypt w <head> (wybór z przełącznika albo ustawienie systemu). */
+/* Tryb ciemny: data-theme ustawia skrypt w <head> (wybór z przełącznika albo ustawienie systemu).
+   Ten sam zestaw jest też w @media prefers-color-scheme – po nim przeglądarki (np. Samsung Internet) poznają,
+   że strona ma własny tryb ciemny, i nie przyciemniają jej na siłę. Zmieniając kolory, zmień oba bloki. */
 :root[data-theme="dark"] {
   --bg: #0C1015; --surface: #151A21; --surface-2: #1C222A; --ink: #E8ECF1; --muted: #9AA4B1; --line: #29313B;
   --brand: #6C9DF0; --brand-ink: #0A1220; --brand-soft: #1A2A44;
   --ok: #3CC384; --ok-soft: #14301F; --bad: #F2685D; --bad-soft: #3A1C1A;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -16px rgba(0,0,0,.7);
   color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1015; --surface: #151A21; --surface-2: #1C222A; --ink: #E8ECF1; --muted: #9AA4B1; --line: #29313B;
+    --brand: #6C9DF0; --brand-ink: #0A1220; --brand-soft: #1A2A44;
+    --ok: #3CC384; --ok-soft: #14301F; --bad: #F2685D; --bad-soft: #3A1C1A;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -16px rgba(0,0,0,.7);
+    color-scheme: dark;
+  }
+  :root:not([data-theme="light"]) .logo { background: #fff; border-radius: 8px; padding: 4px 8px; }
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -69,7 +84,7 @@ button { font: inherit; color: inherit; }
 
 /* Top bar */
 .top {
-  position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--surface) 92%, transparent);
+  position: sticky; top: 0; z-index: 5; background: var(--surface);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
@@ -147,7 +162,7 @@ p { margin: 0; }
 /* Bottom action bar */
 .actions {
   position: sticky; bottom: 0; z-index: 4; margin-top: auto;
-  background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: var(--surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--line);
   padding: 12px max(18px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
   display: flex; gap: 10px;
@@ -170,6 +185,7 @@ input[type="text"]:focus, input[type="email"]:focus { outline: none; border-colo
 .err { color: var(--bad); font-size: 14px; font-weight: 600; }
 .check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; cursor: pointer; font-size: 15.5px; }
 .check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--brand); }
+:root[data-theme="light"] .check input { color-scheme: light; } /* jasne pole wyboru, gdy ktoś wybrał tryb jasny na telefonie w trybie ciemnym */
 #f-code { font-family: var(--f-mono); font-size: 20px; letter-spacing: .14em; text-transform: uppercase; }
 details.rodo { font-size: 14px; color: var(--muted); background: var(--surface-2); border-radius: 12px; padding: 10px 14px; }
 details.rodo summary { cursor: pointer; font-weight: 600; color: var(--ink); }
@@ -343,6 +359,12 @@ details.rodo p { margin-top: 8px; }
   .story .gallery.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .story .ppe { padding: 36px; gap: 16px; }
   .story .ppe img { max-width: 180px; }
+}
+/* Półprzezroczysty nagłówek i dolny pasek tylko tam, gdzie przeglądarka zna color-mix.
+   Starsze (np. Samsung Internet < 22) zostają przy pełnym tle – inaczej tekst przewijałby się pod paskami. */
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .top { background: color-mix(in srgb, var(--surface) 92%, transparent); }
+  .actions { background: color-mix(in srgb, var(--surface) 94%, transparent); }
 }
 </style>
 </head>
@@ -1148,6 +1170,7 @@ const savedTheme = () => { try { const m = localStorage.getItem('bhp-motyw'); re
 function syncTheme() {
   const dark = document.documentElement.dataset.theme === 'dark', label = dark ? t().themeLight : t().themeDark, b = $('#theme');
   b.innerHTML = dark ? ICON.sun : ICON.moon; b.setAttribute('aria-label', label); b.title = label;
+  $('#theme-color').setAttribute('content', dark ? '#151A21' : '#FFFFFF'); // kolor paska przeglądarki (Samsung Internet, Chrome na Androidzie)
 }
 function setTheme(m) { document.documentElement.dataset.theme = m; try { localStorage.setItem('bhp-motyw', m); } catch (e) {} syncTheme(); }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if (!savedTheme()) { document.documentElement.dataset.theme = e.matches ? 'dark' : 'light'; syncTheme(); } });
