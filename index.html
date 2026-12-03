@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Instruktaż BHP – goście budowy</title>
 <meta name="robots" content="noindex, nofollow">
+<script>
+/* Motyw jasny/ciemny: wybór z przełącznika (zapamiętany w tej przeglądarce) albo ustawienie systemu. Przed CSS, żeby strona nie mrugała. */
+(function () { var m = null; try { m = localStorage.getItem('bhp-motyw'); } catch (e) {} if (m !== 'light' && m !== 'dark') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = m; })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -32,14 +36,13 @@
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --r: 14px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0C1015; --surface: #151A21; --surface-2: #1C222A; --ink: #E8ECF1; --muted: #9AA4B1; --line: #29313B;
-    --brand: #6C9DF0; --brand-ink: #0A1220; --brand-soft: #1A2A44;
-    --ok: #3CC384; --ok-soft: #14301F; --bad: #F2685D; --bad-soft: #3A1C1A;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -16px rgba(0,0,0,.7);
-    color-scheme: dark;
-  }
+/* Tryb ciemny: data-theme ustawia skrypt w <head> (wybór z przełącznika albo ustawienie systemu). */
+:root[data-theme="dark"] {
+  --bg: #0C1015; --surface: #151A21; --surface-2: #1C222A; --ink: #E8ECF1; --muted: #9AA4B1; --line: #29313B;
+  --brand: #6C9DF0; --brand-ink: #0A1220; --brand-soft: #1A2A44;
+  --ok: #3CC384; --ok-soft: #14301F; --bad: #F2685D; --bad-soft: #3A1C1A;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -16px rgba(0,0,0,.7);
+  color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -79,7 +82,9 @@ button { font: inherit; color: inherit; }
 .top-title { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; flex: 1; }
 .logo { height: 40px; width: auto; max-width: 132px; object-fit: contain; flex: none; }
 .logo:not([hidden]) + .mark + .top-title { padding-left: 12px; border-left: 1px solid var(--line); }
-@media (prefers-color-scheme: dark) { .logo { background: #fff; border-radius: 8px; padding: 4px 8px; } }
+:root[data-theme="dark"] .logo { background: #fff; border-radius: 8px; padding: 4px 8px; }
+.theme { width: 36px; height: 36px; padding: 0; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+.theme svg { width: 18px; height: 18px; }
 .top-title b { font-family: var(--f-display); font-weight: 700; font-size: 19px; letter-spacing: .01em; }
 .top-title span { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lang { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; flex: none; }
@@ -223,8 +228,9 @@ details.rodo p { margin-top: 8px; }
 .seq li::before { content: counter(q); width: 26px; height: 26px; border-radius: 50%; background: var(--iso-green); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
 
 .zones { display: grid; gap: 8px; }
-.zone { display: grid; grid-template-columns: 18px 1fr; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 15.5px; }
-.zone::before { content: ""; width: 18px; border-radius: 5px; background: var(--c); }
+.zone { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 15.5px; border-left: 5px solid var(--c); }
+.zbadge { width: 38px; height: 38px; border-radius: 10px; background: var(--c); color: var(--ci, #fff); display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 22px; line-height: 1; }
+.zbadge svg { width: 22px; height: 22px; }
 .zone b { display: block; }
 
 /* Quiz */
@@ -351,6 +357,7 @@ details.rodo p { margin-top: 8px; }
         <button type="button" data-lang="pl" aria-pressed="true">PL</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
+      <button class="theme" type="button" id="theme"></button>
     </header>
     <div class="band" id="band" hidden>
       <div class="band-row" id="band-row"></div>
@@ -368,6 +375,9 @@ details.rodo p { margin-top: 8px; }
 "use strict";
 /* ---------- Ikony i rysunki ---------- */
 const ICON = {
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
   download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
   arrowR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   arrowL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
@@ -402,6 +412,7 @@ const T = {
     errName: 'Wpisz imię i nazwisko.', errCompany: 'Wpisz nazwę firmy.', errRole: 'Wpisz swoje stanowisko.', errEmail: 'Wpisz poprawny adres e-mail.', errRodo: 'Zaznacz potwierdzenie, aby przejść dalej.',
     next: 'Dalej', back: 'Wstecz', nextModule: 'Następny moduł', toTest: 'Przejdź do testu',
     moduleOf: (i, n) => `Moduł ${i} z ${n}`, test: 'Test', zoom: 'Powiększ', close: 'Zamknij',
+    themeDark: 'Włącz tryb ciemny', themeLight: 'Włącz tryb jasny',
     qOf: (i, n) => `Pytanie ${i} z ${n}`, pickOne: 'Test jednokrotnego wyboru – tylko jedna odpowiedź jest poprawna.', ok: 'Dobrze!', bad: 'Niestety nie.', seeResult: 'Zobacz wynik',
     passTitle: 'Test zaliczony', failTitle: 'Jeszcze nie tym razem', of: 'z', correctOf: (s, n) => `${s} z ${n} poprawnych odpowiedzi`,
     need: 'Do zaliczenia potrzebujesz co najmniej 4 poprawnych odpowiedzi z 5. W każdym pytaniu poprawna jest tylko jedna odpowiedź.', retry: 'Rozwiąż test ponownie', review: 'Wróć do modułów',
@@ -433,6 +444,7 @@ const T = {
     errName: 'Enter your full name.', errCompany: 'Enter your company name.', errRole: 'Enter your job title.', errEmail: 'Enter a valid e-mail address.', errRodo: 'Tick the confirmation to continue.',
     next: 'Next', back: 'Back', nextModule: 'Next module', toTest: 'Go to the test',
     moduleOf: (i, n) => `Module ${i} of ${n}`, test: 'Test', zoom: 'Enlarge', close: 'Close',
+    themeDark: 'Switch to dark mode', themeLight: 'Switch to light mode',
     qOf: (i, n) => `Question ${i} of ${n}`, pickOne: 'Single-choice test – only one answer is correct.', ok: 'Correct!', bad: 'Not quite.', seeResult: 'See your score',
     passTitle: 'Test passed', failTitle: 'Not this time', of: 'of', correctOf: (s, n) => `${s} of ${n} correct answers`,
     need: 'You need at least 4 correct answers out of 5 to pass. Each question has only one correct answer.', retry: 'Retake the test', review: 'Back to the modules',
@@ -518,8 +530,8 @@ const MODULES = [
       title: { pl: 'Strefy wokół koparki', en: 'Zones around an excavator' },
       zones: [
         { c: 'var(--zone-green)', t: { pl: 'Pole widzenia operatora (zielone)', en: "Operator's field of view (green)" }, d: { pl: 'Stąd najbezpieczniej podchodzić. Daj znak i poczekaj, aż operator opuści ramię, podniesie dźwignię bezpieczeństwa i wyłączy silnik.', en: 'The safest way to approach. Signal and wait until the operator lowers the arm, raises the safety lever and switches off the engine.' } },
-        { c: 'var(--zone-orange)', t: { pl: 'Strefa 1 (pomarańczowa)', en: 'Zone 1 (orange)' }, d: { pl: 'Zasygnalizuj zamiar operatorowi i poczekaj na potwierdzenie. Wchodź tylko, gdy nie możesz podejść w polu widzenia operatora.', en: "Signal your intention and wait for confirmation. Enter only if you cannot approach within the operator's field of view." } },
-        { c: 'var(--zone-red)', t: { pl: 'Strefa 2 (czerwona)', en: 'Zone 2 (red)' }, d: { pl: 'Bezpośrednio przy maszynie i w zasięgu ramienia. Nie wchodź.', en: 'Right next to the machine and within reach of the arm. Do not enter.' } } ],
+        { c: 'var(--zone-orange)', ci: '#12161C', n: '1', t: { pl: 'Strefa 1 (pomarańczowa)', en: 'Zone 1 (orange)' }, d: { pl: 'Zasygnalizuj zamiar operatorowi i poczekaj na potwierdzenie. Wchodź tylko, gdy nie możesz podejść w polu widzenia operatora.', en: "Signal your intention and wait for confirmation. Enter only if you cannot approach within the operator's field of view." } },
+        { c: 'var(--zone-red)', n: '2', t: { pl: 'Strefa 2 (czerwona)', en: 'Zone 2 (red)' }, d: { pl: 'Bezpośrednio przy maszynie i w zasięgu ramienia. Nie wchodź.', en: 'Right next to the machine and within reach of the arm. Do not enter.' } } ],
       callout: { pl: 'W razie wątpliwości nie wchodź w strefę pracy koparki.', en: "If in doubt, do not enter the excavator's operating area." },
       extra: { pl: 'Wyjątek od zakazu wejścia do strefy 2 jest możliwy tylko wtedy, gdy zasady wejścia w strefę pracy ciężkiego sprzętu określają wdrożone dokumenty ORZ (ocena ryzyka zawodowego) i IBWR (instrukcja bezpiecznego wykonywania robót).', en: 'An exception to the Zone 2 ban is possible only if the implemented ORZ (occupational risk assessment) and IBWR (safe work instructions) documents define rules for entering the operating area of heavy equipment.' } }
   ]},
@@ -801,7 +813,7 @@ function viewModule() {
         ${c.legend ? `<ul class="legend">${c.legend.map(g => `<li>${LEGEND_SW[g.k]}<span>${esc(L(g.t))}</span></li>`).join('')}</ul>` : ''}
         ${c.steps ? `<div class="steps"><b>${esc(L(c.steps.title))}</b><ol class="seq">${c.steps[state.lang].map(v => `<li>${esc(v)}</li>`).join('')}</ol></div>` : ''}
         ${list(c.bullets)}${list(c.ticks, 'ticks')}${list(c.crosses, 'crosses')}
-        ${c.zones ? `<div class="zones">${c.zones.map(z => `<div class="zone" style="--c:${z.c}"><span><b>${esc(L(z.t))}</b>${esc(L(z.d))}</span></div>`).join('')}</div>` : ''}
+        ${c.zones ? `<div class="zones">${c.zones.map(z => `<div class="zone" style="--c:${z.c}${z.ci ? `;--ci:${z.ci}` : ''}"><span class="zbadge" aria-hidden="true">${z.n ? esc(z.n) : ICON.eye}</span><span><b>${esc(L(z.t))}</b>${esc(L(z.d))}</span></div>`).join('')}</div>` : ''}
         ${c.callout ? `<div class="callout ${c.danger ? 'danger' : ''}">${esc(L(c.callout))}</div>` : ''}
         ${c.extra ? `<p class="note">${esc(L(c.extra))}</p>` : ''}
         ${c.note ? `<p class="note">${esc(x.photoNote)}</p>` : ''}
@@ -920,6 +932,7 @@ function render(focus = true) {
   const x = t();
   $('#t-brand').textContent = x.brand; $('#t-sub').textContent = x.sub;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+  syncTheme();
   $('#lb-close').textContent = x.close;
   const views = { gate: viewGate, start: viewStart, details: viewDetails, module: viewModule, quiz: viewQuiz, result: viewResult, pass: viewPass };
   $('#main').classList.toggle('still', !focus);
@@ -1130,7 +1143,17 @@ const ACT = {
   }
 };
 
+/* Przełącznik trybu jasny/ciemny. Bez zapisanego wyboru strona idzie za ustawieniem systemu. */
+const savedTheme = () => { try { const m = localStorage.getItem('bhp-motyw'); return m === 'light' || m === 'dark' ? m : null; } catch (e) { return null; } };
+function syncTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark', label = dark ? t().themeLight : t().themeDark, b = $('#theme');
+  b.innerHTML = dark ? ICON.sun : ICON.moon; b.setAttribute('aria-label', label); b.title = label;
+}
+function setTheme(m) { document.documentElement.dataset.theme = m; try { localStorage.setItem('bhp-motyw', m); } catch (e) {} syncTheme(); }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if (!savedTheme()) { document.documentElement.dataset.theme = e.matches ? 'dark' : 'light'; syncTheme(); } });
+
 document.addEventListener('click', e => {
+  if (e.target.closest('#theme')) { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); return; }
   const z = e.target.closest('[data-zoom]');
   if (z) { openLightbox(z.dataset.zoom); return; }
   const b = e.target.closest('[data-act], .lang button');
