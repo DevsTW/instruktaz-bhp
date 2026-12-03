@@ -24,7 +24,7 @@
   --hivis-ink: #12161C;
   --ok: #12925A;  --ok-soft: #E2F3EA;
   --bad: #D2382D; --bad-soft: #FBE6E4;
-  --zone-green: #2FA35B; --zone-orange: #F08A1C; --zone-red: #D93A2E;
+  --zone-green: #2FA35B; --zone-orange: #F5981F; --zone-red: #BB1829; /* jak na schemacie img/strefy-koparki.jpg */
   --iso-green: #00843D; --white: #FFFFFF;
   --shadow: 0 1px 2px rgba(18,22,28,.06), 0 12px 32px -12px rgba(18,22,28,.22);
   --f-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
@@ -223,8 +223,8 @@ details.rodo p { margin-top: 8px; }
 .seq li::before { content: counter(q); width: 26px; height: 26px; border-radius: 50%; background: var(--iso-green); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
 
 .zones { display: grid; gap: 8px; }
-.zone { display: grid; grid-template-columns: 14px 1fr; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 15.5px; }
-.zone::before { content: ""; width: 14px; border-radius: 4px; background: var(--c); }
+.zone { display: grid; grid-template-columns: 18px 1fr; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 15.5px; }
+.zone::before { content: ""; width: 18px; border-radius: 5px; background: var(--c); }
 .zone b { display: block; }
 
 /* Quiz */
@@ -392,24 +392,24 @@ const T = {
     heroSub: 'Trasa tramwajowa do Wilanowa, odcinek od Dworca Zachodniego do skrzyżowania z ul. Grójecką.',
     chooseLang: 'Wybierz język instruktażu', plName: 'Polski', plSub: 'Instruktaż po polsku', enName: 'English', enSub: 'Induction in English',
     meta: ['ok. 10 minut', '5 krótkich modułów', 'Test: 5 pytań'],
-    howTitle: 'Jak to działa', steps: ['Podajesz swoje dane', 'Przechodzisz 5 krótkich modułów ze zdjęciami z budowy', 'Rozwiązujesz test – zaliczenie od 4/5', 'Pokazujesz potwierdzenie przedstawicielowi budowy'],
+    howTitle: 'Jak to działa', steps: ['Podajesz swoje dane', 'Przechodzisz 5 krótkich modułów ze zdjęciami z budowy', 'Rozwiązujesz test jednokrotnego wyboru – zaliczenie od 4/5', 'Pokazujesz potwierdzenie przedstawicielowi budowy'],
     partnersLabel: 'Na podstawie szkolenia informacyjnego BHP przygotowanego przez:',
     start: 'Zaczynamy', protoFoot: 'Prototyp aplikacji – wersja do prezentacji',
-    detailsKicker: 'Krok 1', detailsTitle: 'Twoje dane', detailsSub: 'Potrzebujemy ich do rejestru osób przeszkolonych.',
+    detailsKicker: 'Krok 1', detailsTitle: 'Twoje dane', detailsSub: 'Potrzebujemy ich do potwierdzenia instruktażu i listy obecności.',
     fName: 'Imię i nazwisko', fCompany: 'Firma', fRole: 'Stanowisko', fEmail: 'Adres e-mail', fEmailHint: 'Np. jan.kowalski@firma.pl',
     rodoCheck: 'Potwierdzam zapoznanie się z klauzulą informacyjną o przetwarzaniu danych osobowych.', rodoShow: 'Klauzula informacyjna RODO',
     rodoTitle: "Klauzula informacyjna Tramwaje Warszawskie sp. z o. o. kierowana do osób zaproszonych na Szkolenie BHP w ramach wizyty studyjnej dotyczącej projektu \"Budowa trasy tramwajowej do Wilanowa wraz z zakupem taboru oraz infrastrukturą towarzyszącą – Faza II\" (FENX.03.01-IP.02-0071/24)", rodoItems: ["administratorem danych osobowych jest Tramwaje Warszawskie sp. z o. o., ul. Siedmiogrodzka 20, 01-232 Warszawa, dane kontaktowe: e-mail: tw@tw.waw.pl, tel.: 22 534 43 30;", "w Tramwaje Warszawskie sp. z o. o. wyznaczono Inspektora ochrony danych, dane kontaktowe: e-mail: abi@tw.waw.pl;", "pozyskane dane osobowe przetwarzane będą przez administratora na podstawie art. 6. ust. 1 lit. c) RODO¹ w celu dopełnienia przepisów prawa, w tym dotyczących archiwizacji dokumentacji, oraz na podstawie art. 6. ust. 1 lit. f) Rozporządzenia RODO w celu organizacji Szkolenie BHP w ramach wizyty studyjnej w ramach projektu \"Budowa trasy tramwajowej do Wilanowa wraz z zakupem taboru oraz infrastrukturą towarzyszącą – Faza II\" (FENX.03.01-IP.02-0071/24). Prawnie uzasadniony interesy administratora stanowią: konieczność sprawnej realizacji szkolenia i późniejszej wizyty;", "dane osobowe w postaci imienia i nazwiska, stanowiska oraz danych kontaktowych w postaci adresu poczty elektronicznej, zostały pozyskane od osób których dane dotyczą;", "odbiorcami pozyskanych danych osobowych poza upoważnionymi pracownikami Administratora mogą być wyłącznie osoby lub podmioty, którym zgodnie z obowiązującymi przepisami prawa może być udostępniona odpowiednia dokumentacja;", "pozyskane dane osobowe o których mowa w pkt. 4) będą przechowywane przez okres określony w przepisach dotyczący archiwizacji dokumentów tj. nie mniej niż ……;", "podanie danych osobowych w zakresie niezbędnym do przeprowadzenia szkolenia BHP i organizacji wizyty jest dobrowolne a niepodanie danych może uniemożliwić uczestnictwo w szkoleniu i wizycie;", "osoby, których dane są przetwarzane mają prawa: prawo dostępu do treści swoich danych oraz prawo żądania ich: sprostowania, usunięcia, ograniczenia przetwarzania, oraz prawo do przenoszenia danych, a także prawo wniesienia skargi do krajowego organu nadzorczego ds. ochrony danych osobowych (Prezes Urzędu Ochrony Danych Osobowych), gdy uznają, że przetwarzanie danych osobowych ich dotyczących narusza obowiązujące przepisy prawa;", "osoby, których dane są przetwarzane mają również prawo wnieść sprzeciw – z przyczyn związanych z ich szczególną sytuacją – wobec przetwarzania dotyczących ich danych osobowych;", "w związku z przetwarzaniem danych osobowych nie będą podejmowane zautomatyzowane decyzje dotyczące osób, ani też nie będą one profilowane."], rodoFoot: "¹ Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o ochronie danych).",
     errName: 'Wpisz imię i nazwisko.', errCompany: 'Wpisz nazwę firmy.', errRole: 'Wpisz swoje stanowisko.', errEmail: 'Wpisz poprawny adres e-mail.', errRodo: 'Zaznacz potwierdzenie, aby przejść dalej.',
     next: 'Dalej', back: 'Wstecz', nextModule: 'Następny moduł', toTest: 'Przejdź do testu',
     moduleOf: (i, n) => `Moduł ${i} z ${n}`, test: 'Test', zoom: 'Powiększ', close: 'Zamknij',
-    qOf: (i, n) => `Pytanie ${i} z ${n}`, ok: 'Dobrze!', bad: 'Niestety nie.', seeResult: 'Zobacz wynik',
+    qOf: (i, n) => `Pytanie ${i} z ${n}`, pickOne: 'Test jednokrotnego wyboru – tylko jedna odpowiedź jest poprawna.', ok: 'Dobrze!', bad: 'Niestety nie.', seeResult: 'Zobacz wynik',
     passTitle: 'Test zaliczony', failTitle: 'Jeszcze nie tym razem', of: 'z', correctOf: (s, n) => `${s} z ${n} poprawnych odpowiedzi`,
-    need: 'Do zaliczenia potrzebujesz co najmniej 4 poprawnych odpowiedzi z 5.', retry: 'Rozwiąż test ponownie', review: 'Wróć do modułów',
+    need: 'Do zaliczenia potrzebujesz co najmniej 4 poprawnych odpowiedzi z 5. W każdym pytaniu poprawna jest tylko jedna odpowiedź.', retry: 'Rozwiąż test ponownie', review: 'Wróć do modułów',
     declTitle: 'Oświadczenie', declText: 'Oświadczam, że zapoznałem/zapoznałam się z instruktażem BHP, znam przedstawione zasady i zobowiązuję się ich przestrzegać podczas pobytu na budowie.',
     getPass: 'Zapisz i pokaż potwierdzenie', saving: 'Zapisuję wynik…', passKicker: 'Potwierdzenie instruktażu BHP', passTitleCard: 'Instruktaż zaliczony',
     lCompany: 'Firma', lRole: 'Stanowisko', lDate: 'Data i godzina', lScore: 'Wynik', lNo: 'Numer', none: '—',
     liveNote: 'Ekran na żywo – pokaż go przedstawicielowi budowy przed wejściem na teren budowy.',
-    saveNote: 'Wynik zapiszemy w rejestrze budowy razem z Twoimi danymi.', savedNote: 'Zapisano w rejestrze budowy',
+    saveNote: 'Zapiszemy Twoje dane i wynik testu.', savedNote: 'Wynik zapisany',
     pdfBtn: 'Pobierz PDF', pdfMaking: 'Przygotowuję PDF…', pdfErr: 'Nie udało się przygotować pliku PDF. Spróbuj ponownie.', pdfHint: 'Pobierz potwierdzenie jako PDF, zanim klikniesz „Zakończ” – potem zniknie z ekranu.',
     saveErr: { net: 'Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.', kod: 'Kod dostępu nie został przyjęty. Odśwież stronę i wpisz kod z zaproszenia.', limit: 'Za dużo prób zapisu z tego adresu e-mail. Spróbuj ponownie za kilka minut.', niezaliczony: 'Serwer nie potwierdził zaliczenia testu. Rozwiąż test ponownie.', dane: 'Serwer nie przyjął Twoich danych. Wróć do początku i sprawdź je.', inny: 'Nie udało się zapisać wyniku. Spróbuj ponownie za chwilę.' },
     finish: 'Zakończ', photoNote: 'Zdjęcia są przykładowe – pokazują typowe zagrożenia, a nie aktualny stan budowy.', bandTest: 'Test wiedzy', sideTitle: 'Twój postęp', sidePass: 'Potwierdzenie', sideCard: (i, n) => `Karta ${i} z ${n}`, sideDone: 'Ukończony', sideBack: 'Wróć do modułu'
@@ -423,24 +423,24 @@ const T = {
     heroSub: 'Wilanów tram route, section from Warszawa Zachodnia (West Station) to the junction with Grójecka Street.',
     chooseLang: 'Choose your language', plName: 'Polski', plSub: 'Instruktaż po polsku', enName: 'English', enSub: 'Induction in English',
     meta: ['about 10 minutes', '5 short modules', 'Test: 5 questions'],
-    howTitle: 'How it works', steps: ['Enter your details', 'Go through 5 short modules with photos from the site', 'Take the test – pass mark 4/5', 'Show your confirmation to the site representative'],
+    howTitle: 'How it works', steps: ['Enter your details', 'Go through 5 short modules with photos from the site', 'Take the single-choice test – pass mark 4/5', 'Show your confirmation to the site representative'],
     partnersLabel: 'Based on the OHS information training prepared by:',
     start: "Let's start", protoFoot: 'App prototype – presentation version',
-    detailsKicker: 'Step 1', detailsTitle: 'Your details', detailsSub: 'We need them for the register of trained visitors.',
+    detailsKicker: 'Step 1', detailsTitle: 'Your details', detailsSub: 'We need them for your induction confirmation and the attendance list.',
     fName: 'Full name', fCompany: 'Company', fRole: 'Job title', fEmail: 'E-mail address', fEmailHint: 'E.g. john.smith@company.com',
     rodoCheck: 'I confirm that I have read the personal data information notice.', rodoShow: 'GDPR information notice',
     rodoTitle: "Information notice of Tramwaje Warszawskie sp. z o.o. for persons invited to the OHS training as part of the study visit concerning the project “Construction of the tram route to Wilanów, including the purchase of rolling stock and associated infrastructure – Phase II” (FENX.03.01-IP.02-0071/24)", rodoItems: ["the controller of personal data is Tramwaje Warszawskie sp. z o.o., ul. Siedmiogrodzka 20, 01-232 Warszawa, Poland, contact details: e-mail: tw@tw.waw.pl, tel.: +48 22 534 43 30;", "Tramwaje Warszawskie sp. z o.o. has appointed a Data Protection Officer, contact details: e-mail: abi@tw.waw.pl;", "the personal data obtained will be processed by the controller on the basis of Article 6(1)(c) GDPR¹ in order to comply with legal obligations, including those concerning the archiving of documentation, and on the basis of Article 6(1)(f) GDPR in order to organise the OHS training as part of the study visit under the project “Construction of the tram route to Wilanów, including the purchase of rolling stock and associated infrastructure – Phase II” (FENX.03.01-IP.02-0071/24). The legitimate interests of the controller are: the need to carry out the training and the subsequent visit efficiently;", "personal data in the form of name and surname, job title and contact details in the form of an e-mail address have been obtained from the data subjects;", "apart from authorised employees of the Controller, the recipients of the personal data obtained may only be persons or entities to whom the relevant documentation may be disclosed in accordance with applicable law;", "the personal data referred to in point 4) will be stored for the period specified in the regulations on document archiving, i.e. not less than ……;", "providing personal data to the extent necessary to conduct the OHS training and organise the visit is voluntary, but failure to provide the data may prevent participation in the training and the visit;", "data subjects have the right of access to their data and the right to request its rectification, erasure or restriction of processing, the right to data portability, and the right to lodge a complaint with the national data protection supervisory authority (President of the Personal Data Protection Office, UODO) if they consider that the processing of their personal data infringes applicable law;", "data subjects also have the right to object – on grounds relating to their particular situation – to the processing of their personal data;", "no automated decisions will be made concerning data subjects in connection with the processing of personal data, nor will they be profiled."], rodoFoot: "¹ Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation).",
     errName: 'Enter your full name.', errCompany: 'Enter your company name.', errRole: 'Enter your job title.', errEmail: 'Enter a valid e-mail address.', errRodo: 'Tick the confirmation to continue.',
     next: 'Next', back: 'Back', nextModule: 'Next module', toTest: 'Go to the test',
     moduleOf: (i, n) => `Module ${i} of ${n}`, test: 'Test', zoom: 'Enlarge', close: 'Close',
-    qOf: (i, n) => `Question ${i} of ${n}`, ok: 'Correct!', bad: 'Not quite.', seeResult: 'See your score',
+    qOf: (i, n) => `Question ${i} of ${n}`, pickOne: 'Single-choice test – only one answer is correct.', ok: 'Correct!', bad: 'Not quite.', seeResult: 'See your score',
     passTitle: 'Test passed', failTitle: 'Not this time', of: 'of', correctOf: (s, n) => `${s} of ${n} correct answers`,
-    need: 'You need at least 4 correct answers out of 5 to pass.', retry: 'Retake the test', review: 'Back to the modules',
+    need: 'You need at least 4 correct answers out of 5 to pass. Each question has only one correct answer.', retry: 'Retake the test', review: 'Back to the modules',
     declTitle: 'Declaration', declText: 'I declare that I have completed the OHS induction, understand the rules presented and undertake to follow them while on the construction site.',
     getPass: 'Save and show my confirmation', saving: 'Saving your result…', passKicker: 'OHS induction confirmation', passTitleCard: 'Induction passed',
     lCompany: 'Company', lRole: 'Job title', lDate: 'Date and time', lScore: 'Score', lNo: 'Number', none: '—',
     liveNote: 'Live screen – show it to the site representative before entering the site.',
-    saveNote: 'We will save your result and details in the site register.', savedNote: 'Saved in the site register',
+    saveNote: 'We will save your details and test result.', savedNote: 'Result saved',
     pdfBtn: 'Download PDF', pdfMaking: 'Preparing the PDF…', pdfErr: 'The PDF could not be prepared. Please try again.', pdfHint: 'Download your confirmation as a PDF before you click “Finish” – it will then disappear from the screen.',
     saveErr: { net: 'Cannot reach the server. Check your internet connection and try again.', kod: 'The access code was not accepted. Reload the page and enter the code from your invitation.', limit: 'Too many attempts from this e-mail address. Try again in a few minutes.', niezaliczony: 'The server did not confirm that you passed. Please retake the test.', dane: 'The server did not accept your details. Go back to the start and check them.', inny: 'Your result could not be saved. Please try again in a moment.' },
     finish: 'Finish', photoNote: 'The photos are examples of typical hazards and do not show the current state of the site.', bandTest: 'Knowledge test', sideTitle: 'Your progress', sidePass: 'Confirmation', sideCard: (i, n) => `Card ${i} of ${n}`, sideDone: 'Completed', sideBack: 'Back to module'
@@ -517,9 +517,9 @@ const MODULES = [
     { media: { type: 'diagram', src: 'img/strefy-koparki.jpg', alt: { pl: 'Schemat stref wokół koparki', en: 'Diagram of the zones around an excavator' } },
       title: { pl: 'Strefy wokół koparki', en: 'Zones around an excavator' },
       zones: [
-        { c: 'var(--zone-green)', t: { pl: 'Pole widzenia operatora', en: "Operator's field of view" }, d: { pl: 'Stąd najbezpieczniej podchodzić. Daj znak i poczekaj, aż operator opuści ramię, podniesie dźwignię bezpieczeństwa i wyłączy silnik.', en: 'The safest way to approach. Signal and wait until the operator lowers the arm, raises the safety lever and switches off the engine.' } },
-        { c: 'var(--zone-orange)', t: { pl: 'Strefa 1', en: 'Zone 1' }, d: { pl: 'Zasygnalizuj zamiar operatorowi i poczekaj na potwierdzenie. Wchodź tylko, gdy nie możesz podejść w polu widzenia operatora.', en: "Signal your intention and wait for confirmation. Enter only if you cannot approach within the operator's field of view." } },
-        { c: 'var(--zone-red)', t: { pl: 'Strefa 2', en: 'Zone 2' }, d: { pl: 'Bezpośrednio przy maszynie i w zasięgu ramienia. Nie wchodź.', en: 'Right next to the machine and within reach of the arm. Do not enter.' } } ],
+        { c: 'var(--zone-green)', t: { pl: 'Pole widzenia operatora (zielone)', en: "Operator's field of view (green)" }, d: { pl: 'Stąd najbezpieczniej podchodzić. Daj znak i poczekaj, aż operator opuści ramię, podniesie dźwignię bezpieczeństwa i wyłączy silnik.', en: 'The safest way to approach. Signal and wait until the operator lowers the arm, raises the safety lever and switches off the engine.' } },
+        { c: 'var(--zone-orange)', t: { pl: 'Strefa 1 (pomarańczowa)', en: 'Zone 1 (orange)' }, d: { pl: 'Zasygnalizuj zamiar operatorowi i poczekaj na potwierdzenie. Wchodź tylko, gdy nie możesz podejść w polu widzenia operatora.', en: "Signal your intention and wait for confirmation. Enter only if you cannot approach within the operator's field of view." } },
+        { c: 'var(--zone-red)', t: { pl: 'Strefa 2 (czerwona)', en: 'Zone 2 (red)' }, d: { pl: 'Bezpośrednio przy maszynie i w zasięgu ramienia. Nie wchodź.', en: 'Right next to the machine and within reach of the arm. Do not enter.' } } ],
       callout: { pl: 'W razie wątpliwości nie wchodź w strefę pracy koparki.', en: "If in doubt, do not enter the excavator's operating area." },
       extra: { pl: 'Wyjątek od zakazu wejścia do strefy 2 jest możliwy tylko wtedy, gdy zasady wejścia w strefę pracy ciężkiego sprzętu określają wdrożone dokumenty ORZ (ocena ryzyka zawodowego) i IBWR (instrukcja bezpiecznego wykonywania robót).', en: 'An exception to the Zone 2 ban is possible only if the implemented ORZ (occupational risk assessment) and IBWR (safe work instructions) documents define rules for entering the operating area of heavy equipment.' } }
   ]},
@@ -835,6 +835,7 @@ function viewQuiz() {
       <div class="stack" style="gap:10px">
         <p class="kicker" style="color:var(--brand)">${esc(x.qOf(z.idx + 1, QUESTIONS.length))}</p>
         <p class="q-title" data-focus tabindex="-1">${esc(L(q.q))}</p>
+        <p class="muted">${esc(x.pickOne)}</p>
       </div>
       <div class="opts">${opts}</div>
       ${fb}
@@ -1028,9 +1029,9 @@ async function drawConfirmation(p) {
   // Oświadczenie
   c.strokeStyle = LINE; c.beginPath(); c.moveTo(M, y); c.lineTo(W - M, y); c.stroke(); y += 40;
   c.fillStyle = INK; c.font = '400 24px Barlow';
-  y = drawLines(c, `Osoba wymieniona powyżej odbyła instruktaż BHP dla gości budowy i zaliczyła test wiedzy. Wynik został zapisany w elektronicznym rejestrze instruktażu BHP pod numerem ${p.no}.`, M, y, CW, 33);
+  y = drawLines(c, `Osoba wymieniona powyżej odbyła instruktaż BHP dla gości budowy i zaliczyła test wiedzy. Wynik został zapisany w aplikacji instruktażu BHP pod numerem ${p.no}.`, M, y, CW, 33);
   c.fillStyle = MUT; c.font = '400 21px Barlow';
-  y = drawLines(c, `The person named above has completed the OHS induction for site visitors and passed the knowledge test. The result is recorded in the electronic OHS induction register under number ${p.no}.`, M, y + 6, CW, 29);
+  y = drawLines(c, `The person named above has completed the OHS induction for site visitors and passed the knowledge test. The result is recorded in the OHS induction app under number ${p.no}.`, M, y + 6, CW, 29);
   // Przypomnienie
   y += 22;
   const remPl = 'Pokaż to potwierdzenie przedstawicielowi budowy przed wejściem na teren budowy. Na budowie obowiązują: kask ochronny, kamizelka odblaskowa i obuwie ochronne S3.';
@@ -1047,7 +1048,7 @@ async function drawConfirmation(p) {
   for (const img of [logoTw, logoZue, logoFabe]) { if (!img) continue; const h = 66, w = h * (img.naturalWidth || img.width) / (img.naturalHeight || img.height); c.drawImage(img, lx, fy + 34, w, h); lx += w + 56; }
   c.fillStyle = '#9AA3AD'; c.font = '500 17px Barlow'; c.textAlign = 'right'; c.fillText('powered by Tramwaje Warszawskie · Patryk Czyżewski', W - M, fy + 74); c.textAlign = 'left';
   c.fillStyle = MUT; c.font = '400 18px Barlow';
-  drawLines(c, `Dokument wygenerowany automatycznie przez aplikację instruktażu BHP, ${new Date().toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}. Numer potwierdzenia można sprawdzić w rejestrze instruktażu BHP.`, M, H - 66, CW, 24);
+  drawLines(c, `Dokument wygenerowany automatycznie przez aplikację instruktażu BHP, ${new Date().toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}. Numer potwierdzenia można sprawdzić w aplikacji instruktażu BHP.`, M, H - 66, CW, 24);
   return cv;
 }
 function jpegToPdf(jpeg, wPx, hPx) {
